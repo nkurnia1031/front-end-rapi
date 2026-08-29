@@ -1,0 +1,29 @@
+{
+  "data": {
+    "data": [
+      {
+        "id": "INC-FIXTURE-001",
+        "title": "Fixture kejadian tersanitasi",
+        "category": "flood",
+        "status": "reported",
+        "severityLevel": "medium",
+        "location": {
+          "province": "Riau",
+          "city": "Dumai",
+          "district": "Dumai Kota",
+          "fullAddress": "Alamat fixture, bukan data nyata",
+          "latitude": 1.6667,
+          "longitude": 101.45
+        }
+      }
+    ],
+    "meta": {
+      "page": 2,
+      "limit": 10,
+      "total": 11,
+      "totalPages": 2,
+      "offset": 10
+    }
+  },
+  "message": "fixture"
+}
