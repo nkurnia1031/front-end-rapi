@@ -28,6 +28,18 @@ import { getImpactItemLabel, getIncidentImpactData, getIncidentImpactSummary } f
 export const DUMAI_CENTER: [number, number] = [1.6667, 101.45]
 export const DEFAULT_ZOOM = 13
 
+const DEFAULT_OSM_TILE_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+const DEFAULT_SATELLITE_TILE_URL = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+const OSM_ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors'
+const ESRI_ATTRIBUTION = 'Tiles &copy; <a href="https://www.esri.com/" target="_blank" rel="noopener noreferrer">Esri</a>'
+const OSM_TILE_URL = process.env.NEXT_PUBLIC_BASEMAP_OSM_TILE_URL?.trim() || DEFAULT_OSM_TILE_URL
+const SATELLITE_TILE_URL = process.env.NEXT_PUBLIC_BASEMAP_SATELLITE_TILE_URL?.trim() || DEFAULT_SATELLITE_TILE_URL
+
+type BasemapConfig = {
+  url: string
+  attribution: string
+}
+
 function getMapAnimationDuration(): number {
   if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return 0
   return 0.8
@@ -496,6 +508,7 @@ export default function DisasterMap({
   const isInitializing = useRef(false)
   const [isMapReady, setIsMapReady] = useState(false)
   const [mapError, setMapError] = useState<string | null>(null)
+  const [tileError, setTileError] = useState(false)
 
   const overlapOffsets = useMemo(() => {
     const groups = new Map<string, string[]>()
@@ -526,14 +539,42 @@ export default function DisasterMap({
     return offsets
   }, [customMarkers, evacuationPoints, incidents, shelters])
 
-  const getLayerUrl = useCallback((layer: string): string => {
-    const layers: Record<string, string> = {
-      light: "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
-      dark: "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
-      satellite: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-      streets: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+  const getLayerConfig = useCallback((layer: string): BasemapConfig => {
+    const layers: Record<string, BasemapConfig> = {
+      light: { url: OSM_TILE_URL, attribution: OSM_ATTRIBUTION },
+      // OSM raster has one standard style; retain this option for state compatibility.
+      dark: { url: OSM_TILE_URL, attribution: OSM_ATTRIBUTION },
+      satellite: { url: SATELLITE_TILE_URL, attribution: ESRI_ATTRIBUTION },
+      streets: { url: OSM_TILE_URL, attribution: OSM_ATTRIBUTION },
     }
     return layers[layer] || layers.light
+  }, [])
+
+  const applyTileLayerConfig = useCallback((layer: string) => {
+    const tileLayer = tileLayerRef.current
+    if (!tileLayer) return
+
+    const config = getLayerConfig(layer)
+    const map = mapInstanceRef.current
+    const previousAttribution = tileLayer.options.attribution
+
+    if (map && previousAttribution && previousAttribution !== config.attribution) {
+      map.attributionControl.removeAttribution(previousAttribution)
+    }
+
+    tileLayer.options.attribution = config.attribution
+    if (map && previousAttribution !== config.attribution) {
+      map.attributionControl.addAttribution(config.attribution)
+    }
+    tileLayer.setUrl(config.url)
+  }, [getLayerConfig])
+
+  const handleTileError = useCallback(() => {
+    setTileError(true)
+  }, [])
+
+  const handleTileLoad = useCallback(() => {
+    setTileError(false)
   }, [])
 
   // Render incident markers
@@ -626,8 +667,8 @@ export default function DisasterMap({
   // Basemap changes must not recreate the Leaflet map or its marker layer groups.
   useEffect(() => {
     currentLayerRef.current = currentLayer
-    tileLayerRef.current?.setUrl(getLayerUrl(currentLayer))
-  }, [currentLayer, getLayerUrl])
+    applyTileLayerConfig(currentLayer)
+  }, [applyTileLayerConfig, currentLayer])
 
   // Initialize the map
   const initMap = useCallback(async () => {
@@ -635,6 +676,7 @@ export default function DisasterMap({
     isInitializing.current = true
 
     setMapError(null)
+    setTileError(false)
     try {
       const leafletModule = await import("leaflet")
       L = leafletModule.default
@@ -645,10 +687,14 @@ export default function DisasterMap({
         zoomControl: false,
       })
 
-      tileLayerRef.current = L.tileLayer(getLayerUrl(currentLayerRef.current), {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> contributors',
+      const initialLayerConfig = getLayerConfig(currentLayerRef.current)
+      tileLayerRef.current = L.tileLayer(initialLayerConfig.url, {
+        attribution: initialLayerConfig.attribution,
         maxZoom: 19,
-      }).addTo(map)
+      })
+        .on("tileerror", handleTileError)
+        .on("tileload", handleTileLoad)
+        .addTo(map)
 
       incidentLayerRef.current = L.layerGroup().addTo(map)
       shelterLayerRef.current = L.layerGroup().addTo(map)
@@ -685,9 +731,7 @@ export default function DisasterMap({
           }),
           changeLayer: (layer: string) => {
             currentLayerRef.current = layer
-            if (tileLayerRef.current) {
-              tileLayerRef.current.setUrl(getLayerUrl(layer))
-            }
+            applyTileLayerConfig(layer)
           },
           flyTo: (lat: number, lng: number, zoom = 15) => {
             map.flyTo([lat, lng], zoom, { duration: getMapAnimationDuration() })
@@ -699,7 +743,7 @@ export default function DisasterMap({
     } finally {
       isInitializing.current = false
     }
-  }, [onMapClick, onMapReady, getLayerUrl])
+  }, [applyTileLayerConfig, getLayerConfig, handleTileError, handleTileLoad, onMapClick, onMapReady])
 
   // Initialize map once
   useEffect(() => {
@@ -767,6 +811,13 @@ useEffect(() => {
         className="absolute inset-0"
         style={{ zIndex: 0 }}
       />
+      {tileError && !mapError && (
+        <div className="pointer-events-none absolute inset-x-3 top-3 z-[1000] flex justify-center sm:justify-start">
+          <div role="status" className="rounded-full border border-amber-200 bg-amber-50/95 px-3 py-2 text-center text-xs font-medium text-amber-900 shadow-sm">
+            Background peta sebagian gagal dimuat. Marker dan data tetap tersedia.
+          </div>
+        </div>
+      )}
       {mapError && (
         <div className="layer-map-panel absolute inset-0 flex items-center justify-center bg-surface-subtle/95 p-6 text-center">
           <div role="alert" className="max-w-sm rounded-xl border border-border bg-card p-5 shadow-overlay">

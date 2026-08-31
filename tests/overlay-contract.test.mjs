@@ -16,6 +16,7 @@ const mapEntitiesSource = await readFile(new URL("../components/map-entities-pan
 const shelterSource = await readFile(new URL("../components/shelter-form.tsx", import.meta.url), "utf8")
 const evacuationSource = await readFile(new URL("../components/evacuation-point-form.tsx", import.meta.url), "utf8")
 const dashboardSource = await readFile(new URL("../app/dashboard/page.tsx", import.meta.url), "utf8")
+const mapSource = await readFile(new URL("../components/disaster-map.tsx", import.meta.url), "utf8")
 
 test("shared modal lifecycle traps Tab, closes on Escape, and restores focus", () => {
   assert.match(hookSource, /event\.key === "Escape"/)
@@ -78,4 +79,15 @@ test("detail, delete, and map overlays have bounded responsive roots", () => {
   assert.match(evacuationSource, /const deleteDialogRef = useModalA11y<HTMLDivElement>\(/)
   assert.match(dashboardSource, /w-full max-w-\[380px\][\s\S]*?role="dialog" aria-modal="false"/)
   assert.match(dashboardSource, /const customMarkerDialogRef = useModalA11y<HTMLDivElement>\(/)
+})
+
+test("basemap uses the public OSM raster contract without Carto", () => {
+  assert.doesNotMatch(mapSource, /basemaps\.cartocdn\.com/)
+  assert.match(mapSource, /https:\/\/tile\.openstreetmap\.org\/\{z\}\/\{x\}\/\{y\}\.png/)
+  assert.match(mapSource, /NEXT_PUBLIC_BASEMAP_OSM_TILE_URL/)
+  assert.match(mapSource, /OpenStreetMap<\/a> contributors/)
+  assert.match(mapSource, /\.on\("tileerror", handleTileError\)/)
+  assert.match(mapSource, /\.on\("tileload", handleTileLoad\)/)
+  assert.match(mapSource, /applyTileLayerConfig\(currentLayer\)/)
+  assert.match(mapSource, /tileLayer\.setUrl\(config\.url\)/)
 })

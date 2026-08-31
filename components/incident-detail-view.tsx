@@ -318,6 +318,7 @@ export function IncidentDetailView({ incidentId, incident: initialIncident, onCl
       <div className="flex h-full items-center justify-center p-6" role="alert">
         <div className="max-w-md text-center">
           <AlertTriangle className="mx-auto mb-3 h-10 w-10 text-red-500" />
+          <h1 className="text-lg font-semibold text-foreground">Detail kejadian tidak tersedia</h1>
           <p className="text-sm font-semibold text-foreground">{error || "Kejadian tidak ditemukan."}</p>
           <button
             type="button"

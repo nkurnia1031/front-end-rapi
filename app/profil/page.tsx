@@ -30,9 +30,9 @@ export default function ProfilPage() {
           onLogout={handleLogout}
           isLoggingIn={isLoggingIn}
         />
-        <div className="flex flex-1 items-center justify-center">
+        <main id="main-content" className="flex flex-1 items-center justify-center">
           <p className="text-muted-foreground">Silakan masuk untuk melihat profil Anda.</p>
-        </div>
+        </main>
       </div>
     )
   }
@@ -48,9 +48,12 @@ export default function ProfilPage() {
           onLogout={handleLogout}
           isLoggingIn={isLoggingIn}
         />
-        <div className="flex flex-1 items-center justify-center p-6">
-          <p className="text-sm text-muted-foreground">Akun viewer hanya dapat melihat peta dan detail kejadian.</p>
-        </div>
+        <main id="main-content" className="flex flex-1 items-center justify-center p-6">
+          <section aria-labelledby="viewer-profile-title" className="w-full max-w-xl rounded-lg border border-border bg-card p-6 text-center">
+            <h1 id="viewer-profile-title" className="text-xl font-bold text-foreground">Profil Saya</h1>
+            <p className="mt-2 text-sm text-muted-foreground">Akun viewer hanya dapat melihat peta dan detail kejadian.</p>
+          </section>
+        </main>
       </div>
     )
   }
@@ -65,7 +68,7 @@ export default function ProfilPage() {
         onLogout={handleLogout}
         isLoggingIn={isLoggingIn}
       />
-      <div className="flex flex-1 flex-col overflow-hidden">
+      <main id="main-content" className="flex flex-1 flex-col overflow-hidden">
         <div className="flex flex-1 items-center justify-center p-6">
           <div className="w-full max-w-xl rounded-lg border border-border bg-card p-6">
             <div className="mb-5">
@@ -102,7 +105,7 @@ export default function ProfilPage() {
             </Link>
           </div>
         </div>
-      </div>
+      </main>
     </div>
   )
 }

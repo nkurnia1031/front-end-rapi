@@ -52,7 +52,7 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-[100dvh] items-center justify-center bg-background px-4 py-8">
+    <main id="main-content" className="flex min-h-[100dvh] items-center justify-center bg-background px-4 py-8">
       <div className="w-full max-w-md">
         {/* Logo/Header */}
         <div className="mb-8 text-center">
@@ -165,6 +165,6 @@ export default function LoginPage() {
           <p>Akses dan sesi Anda diproses melalui layanan autentikasi aplikasi.</p>
         </div>
       </div>
-    </div>
+    </main>
   )
 }
