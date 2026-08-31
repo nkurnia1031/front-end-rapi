@@ -207,10 +207,21 @@ function createEvacuationMarkerIcon(status: EvacuationPointStatus, selected = fa
 // CUSTOM MARKER HELPERS
 // =============================================
 
+function safeCustomMarkerColor(value: unknown): string {
+  const color = String(value ?? "")
+  return /^#[0-9a-f]{3,8}$/i.test(color) ? color : "#64748b"
+}
+
+function customMarkerIconText(markerType?: CustomMarkerType): string {
+  if (markerType?.iconType === "emoji" && markerType.icon) return markerType.icon
+  if (markerType?.iconType === "color") return "•"
+  return "◇"
+}
+
 function createCustomMarkerIcon(markerType?: CustomMarkerType, selected = false, offset: MarkerOffset = { x: 0, y: 0 }): L.DivIcon | null {
   if (!L) return null
-  const color = markerType?.color || "#7c3aed"
-  const icon = markerType?.icon || "*"
+  const color = safeCustomMarkerColor(markerType?.color)
+  const icon = escapeHtml(customMarkerIconText(markerType))
   const radius = markerType?.markerShape === "square" ? "7px" : markerType?.markerShape === "teardrop" ? "50% 50% 50% 0" : "50%"
   const rotate = markerType?.markerShape === "teardrop" ? "rotate(-45deg)" : "none"
   const iconRotate = markerType?.markerShape === "teardrop" ? "translate(-50%,-50%) rotate(45deg)" : "translate(-50%,-50%)"
@@ -381,29 +392,37 @@ function buildEvacuationPopup(point: EvacuationPoint): string {
 }
 
 function buildCustomMarkerPopup(marker: CustomMarker, markerType?: CustomMarkerType): string {
-  const description = getPreviewText(marker.description)
+  const color = safeCustomMarkerColor(markerType?.color)
+  const icon = escapeHtml(customMarkerIconText(markerType))
+  const title = escapeHtml(marker.title)
+  const description = escapeHtml(getPreviewText(marker.description))
+  const typeName = escapeHtml(markerType?.name || "Jenis marker tidak tersedia")
+  const eventDetail = escapeHtml(JSON.stringify(String(marker.id)))
   const attributes = Object.entries(marker.attributeValues || {})
     .slice(0, 4)
-    .map(([key, value]) => `<div style="font-size:11px;color:#555;"><strong>${key}:</strong> ${String(value || "-")}</div>`)
+    .map(([key, value]) => {
+      const textValue = value === undefined || value === null || value === "" ? "Belum ada data" : String(value)
+      return `<div style="font-size:11px;color:#555;"><strong>${escapeHtml(key)}:</strong> ${escapeHtml(textValue)}</div>`
+    })
     .join("")
 
   return `
     <div style="min-width:220px;font-family:system-ui,sans-serif;">
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
-        <span style="font-size:16px;background:${markerType?.color || "#7c3aed"};color:white;width:24px;height:24px;display:flex;align-items:center;justify-content:center;border-radius:6px;">
-          ${markerType?.icon || "*"}
+        <span style="font-size:16px;background:${color};color:white;width:24px;height:24px;display:flex;align-items:center;justify-content:center;border-radius:6px;">
+          ${icon}
         </span>
-        <strong style="font-size:14px;color:#4c1d95;">${marker.title}</strong>
+        <strong style="font-size:14px;color:#4c1d95;">${title}</strong>
       </div>
       <div style="display:flex;gap:6px;margin-bottom:8px;">
         ${getStatusBadge(marker.status, CUSTOM_MARKER_STATUS_LABELS as unknown as Record<string, string>)}
         <span style="background:#f3e8ff;color:#6d28d9;padding:2px 8px;border-radius:9999px;font-size:11px;font-weight:600;">
-          ${markerType?.name || "Marker Kustom"}
+          ${typeName}
         </span>
       </div>
       ${description ? `<p style="font-size:12px;color:#555;margin:0 0 6px;">${description}</p>` : ""}
       ${attributes}
-      <button onclick="window.dispatchEvent(new CustomEvent('select-custom-marker', { detail: '${marker.id}' }))"
+      <button onclick="window.dispatchEvent(new CustomEvent('select-custom-marker', { detail: ${eventDetail} }))"
         style="margin-top:8px;width:100%;padding:6px;background:#6d28d9;color:white;border:none;border-radius:6px;cursor:pointer;font-size:12px;font-weight:600;">
         Lihat Marker
       </button>

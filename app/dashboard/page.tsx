@@ -38,6 +38,7 @@ import { CustomMarkerForm } from "@/components/custom-marker-form"
 import { DefaultSessionIndicator } from "@/components/default-session-indicator"
 import { MapControls, MapControlsHorizontal } from "@/components/map-controls"
 import type { MapControlMethods } from "@/components/disaster-map"
+import { useModalA11y } from "@/hooks/use-modal-a11y"
 import { cn } from "@/lib/utils"
 import { Edit3, Home, MapPin, MapPinned, Navigation2, Phone, X } from "lucide-react"
 
@@ -104,7 +105,7 @@ function EntityDetailPanel({
   onClose: () => void
 }) {
   return (
-    <div className="flex h-full w-[380px] flex-col overflow-hidden rounded-xl border border-border bg-card shadow-2xl">
+    <div className="flex h-full w-full max-w-[380px] flex-col overflow-hidden rounded-xl border border-border bg-card shadow-2xl" role="dialog" aria-modal="false" aria-labelledby="entity-detail-title">
       <div className="flex items-start justify-between gap-3 border-b border-border px-5 py-4">
         <div className="flex min-w-0 gap-3">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
@@ -112,7 +113,7 @@ function EntityDetailPanel({
           </div>
           <div className="min-w-0">
             <p className="text-xs font-medium text-muted-foreground">{subtitle}</p>
-            <h3 className="truncate text-base font-bold text-foreground">{title}</h3>
+            <h3 id="entity-detail-title" className="truncate text-base font-bold text-foreground">{title}</h3>
           </div>
         </div>
         <button onClick={onClose} className="rounded-lg p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground" aria-label="Tutup detail">
@@ -180,6 +181,11 @@ export default function HomePage() {
   const [selectedCustomMarker, setSelectedCustomMarker] = useState<CustomMarker | null>(null)
   const [showCustomMarkerForm, setShowCustomMarkerForm] = useState(false)
   const [editingCustomMarker, setEditingCustomMarker] = useState<CustomMarker | null>(null)
+  const closeCustomMarkerForm = useCallback(() => {
+    setShowCustomMarkerForm(false)
+    setEditingCustomMarker(null)
+  }, [])
+  const customMarkerDialogRef = useModalA11y<HTMLDivElement>(closeCustomMarkerForm, { enabled: showCustomMarkerForm })
 
   // Map controls
   const [mapControls, setMapControls] = useState<MapControlMethods | null>(null)
@@ -896,19 +902,21 @@ export default function HomePage() {
           )}
 
           {showCustomMarkerForm && session?.user.role === "admin" && (
-            <div className="fixed inset-0 z-[1100] flex items-center justify-center bg-foreground/50 p-4 backdrop-blur-sm">
+            <div ref={customMarkerDialogRef} className="fixed inset-0 z-[1100] flex items-center justify-center bg-foreground/50 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="dashboard-custom-marker-title" aria-describedby="dashboard-custom-marker-description">
               <div className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl bg-card shadow-2xl">
                 <div className="flex items-center justify-between border-b border-border px-5 py-4">
                   <div>
-                    <h3 className="text-base font-bold text-foreground">
+                    <h3 id="dashboard-custom-marker-title" className="text-base font-bold text-foreground">
                       {editingCustomMarker ? "Update Marker Kustom" : "Tambah Marker Kustom"}
                     </h3>
-                    <p className="text-xs text-muted-foreground">
+                    <p id="dashboard-custom-marker-description" className="text-xs text-muted-foreground">
                       Form ini tersambung langsung ke marker Dashboard.
                     </p>
                   </div>
                   <button
-                    onClick={() => { setShowCustomMarkerForm(false); setEditingCustomMarker(null) }}
+                    type="button"
+                    onClick={closeCustomMarkerForm}
+                    aria-label="Tutup form marker kustom"
                     className="rounded-lg px-3 py-1.5 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
                   >
                     Tutup
@@ -919,7 +927,7 @@ export default function HomePage() {
                     marker={editingCustomMarker || undefined}
                     markerTypes={customMarkerTypes}
                     onSubmit={handleSubmitCustomMarker}
-                    onCancel={() => { setShowCustomMarkerForm(false); setEditingCustomMarker(null) }}
+                    onCancel={closeCustomMarkerForm}
                     initialCoords={reportCoords}
                     userId={session.user.id}
                   />

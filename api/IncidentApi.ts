@@ -1,9 +1,24 @@
 import { ApiRepository, BaseService } from "./BaseApi"
 import type { Incident } from "@/types/entities"
+import { normalizeIncident } from "@/lib/incident-contract"
 
 class IncidentRepository extends ApiRepository<Incident> {
   constructor() {
     super("Incidents")
+  }
+
+  override async getAll(params: Record<string, string | number | boolean | undefined> = {}): Promise<Incident[]> {
+    const incidents = await super.getAll(params)
+    return incidents.map(normalizeIncident)
+  }
+
+  override async create(entity: Incident): Promise<Incident> {
+    return normalizeIncident(await super.create(entity))
+  }
+
+  override async update(id: string, partial: Partial<Incident>): Promise<Incident | undefined> {
+    const incident = await super.update(id, partial)
+    return incident ? normalizeIncident(incident) : undefined
   }
 
   async getByStatus(status: Incident["status"]): Promise<Incident[]> {

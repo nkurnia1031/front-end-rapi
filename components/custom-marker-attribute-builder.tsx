@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Trash2, Plus } from "lucide-react"
+import { ArrowDown, ArrowUp, Trash2, Plus } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -16,6 +16,7 @@ import { Checkbox } from "@/components/ui/checkbox"
 import type { CustomMarkerAttribute, CustomMarkerAttributeType } from "@/types/entities"
 import { CUSTOM_MARKER_ATTRIBUTE_TYPES } from "@/types/entities"
 import { cn } from "@/lib/utils"
+import { isValidCustomMarkerAttributeKey } from "@/lib/custom-marker-validation"
 
 interface CustomMarkerAttributeBuilderProps {
   attributes: CustomMarkerAttribute[]
@@ -50,7 +51,16 @@ export function CustomMarkerAttributeBuilder({
     if (editingIndex === index) setEditingIndex(null)
   }
 
-  const isValidKey = (key: string) => /^[a-zA-Z_][a-zA-Z0-9_]*$/.test(key)
+  const moveAttribute = (index: number, direction: -1 | 1) => {
+    const targetIndex = index + direction
+    if (targetIndex < 0 || targetIndex >= attributes.length) return
+
+    const reordered = [...attributes]
+    const [moved] = reordered.splice(index, 1)
+    reordered.splice(targetIndex, 0, moved)
+    onChange(reordered)
+    setEditingIndex(targetIndex)
+  }
 
   return (
     <div className="space-y-4">
@@ -76,7 +86,7 @@ export function CustomMarkerAttributeBuilder({
         ) : (
           attributes.map((attr, index) => (
             <div
-              key={index}
+              key={`${attr.key}-${index}`}
               className="space-y-3 p-4 border border-border rounded-lg bg-card hover:bg-muted/50 transition-colors"
             >
               <div className="flex items-start justify-between gap-4">
@@ -89,10 +99,13 @@ export function CustomMarkerAttributeBuilder({
                       value={attr.key}
                       onChange={(e) => updateAttribute(index, { key: e.target.value })}
                       className={cn(
-                        !isValidKey(attr.key) && attr.key && "border-red-500"
+                        (!isValidCustomMarkerAttributeKey(attr.key.trim()) || !attr.key.trim()) && "border-red-500"
                       )}
                     />
-                    {attr.key && !isValidKey(attr.key) && (
+                    {!attr.key.trim() && (
+                      <p className="text-xs text-red-500">Kunci wajib diisi.</p>
+                    )}
+                    {attr.key.trim() && !isValidCustomMarkerAttributeKey(attr.key.trim()) && (
                       <p className="text-xs text-red-500">
                         Kunci harus diawali huruf atau garis bawah, lalu hanya berisi huruf, angka, dan garis bawah.
                       </p>
@@ -107,6 +120,9 @@ export function CustomMarkerAttributeBuilder({
                       value={attr.label}
                       onChange={(e) => updateAttribute(index, { label: e.target.value })}
                     />
+                    {!attr.label.trim() && (
+                      <p className="text-xs text-red-500">Label wajib diisi.</p>
+                    )}
                   </div>
 
                   {/* Type Selector */}
@@ -170,6 +186,9 @@ export function CustomMarkerAttributeBuilder({
                           })
                         }
                       />
+                      {(!attr.options || attr.options.every((option) => !option.trim())) && (
+                        <p className="text-xs text-red-500">Tambahkan minimal satu opsi.</p>
+                      )}
                     </div>
                   )}
 
@@ -188,17 +207,41 @@ export function CustomMarkerAttributeBuilder({
                   </div>
                 </div>
 
-                <Button
-                  type="button"
-                  onClick={() => removeAttribute(index)}
-                  variant="ghost"
-                  size="sm"
-                  className="text-red-600 hover:bg-red-50 hover:text-red-700"
-                  title="Hapus atribut"
-                  aria-label="Hapus atribut"
-                >
-                  <Trash2 className="h-4 w-4" />
-                </Button>
+                <div className="flex shrink-0 flex-col gap-1">
+                  <Button
+                    type="button"
+                    onClick={() => moveAttribute(index, -1)}
+                    variant="ghost"
+                    size="icon"
+                    disabled={index === 0}
+                    title="Pindahkan atribut ke atas"
+                    aria-label="Pindahkan atribut ke atas"
+                  >
+                    <ArrowUp className="h-4 w-4" />
+                  </Button>
+                  <Button
+                    type="button"
+                    onClick={() => moveAttribute(index, 1)}
+                    variant="ghost"
+                    size="icon"
+                    disabled={index === attributes.length - 1}
+                    title="Pindahkan atribut ke bawah"
+                    aria-label="Pindahkan atribut ke bawah"
+                  >
+                    <ArrowDown className="h-4 w-4" />
+                  </Button>
+                  <Button
+                    type="button"
+                    onClick={() => removeAttribute(index)}
+                    variant="ghost"
+                    size="icon"
+                    className="text-red-600 hover:bg-red-50 hover:text-red-700"
+                    title="Hapus atribut"
+                    aria-label="Hapus atribut"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
+                </div>
               </div>
             </div>
           ))

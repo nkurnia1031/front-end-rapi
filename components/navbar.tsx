@@ -473,12 +473,14 @@ export default function Navbar({
                 ref={mobileMenuTriggerRef}
                 className="focus-ring flex size-10 items-center justify-center rounded-sm text-muted-foreground transition-colors duration-[var(--motion-fast)] hover:bg-surface-subtle hover:text-foreground lg:hidden"
                 aria-label="Buka navigasi"
+                aria-controls={showMobileMenu ? "mobile-navigation-sheet" : undefined}
               >
                 <Menu className="size-5" aria-hidden="true" />
               </button>
             </SheetTrigger>
             <SheetContent
               side="right"
+              id="mobile-navigation-sheet"
               className="gap-0 p-0 lg:hidden"
               onCloseAutoFocus={(event) => {
                 event.preventDefault()

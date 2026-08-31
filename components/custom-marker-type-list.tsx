@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import type { CustomMarkerType } from "@/types/entities"
+import { CUSTOM_MARKER_SHAPE_LABELS } from "@/types/entities"
 
 interface CustomMarkerTypeListProps {
   types: CustomMarkerType[]
@@ -68,7 +69,7 @@ export function CustomMarkerTypeList({
             <div className="grid grid-cols-2 gap-2 text-sm">
               <div>
                 <p className="text-muted-foreground">Bentuk</p>
-                <p className="font-medium capitalize">{type.markerShape}</p>
+                <p className="font-medium">{CUSTOM_MARKER_SHAPE_LABELS[type.markerShape]}</p>
               </div>
               <div>
                 <p className="text-muted-foreground">Atribut</p>
@@ -93,6 +94,7 @@ export function CustomMarkerTypeList({
                 size="sm"
                 className="flex-1 gap-2"
                 title="Edit jenis marker"
+                aria-label="Edit jenis marker"
               >
                 <Edit2 className="h-4 w-4" />
                 Edit

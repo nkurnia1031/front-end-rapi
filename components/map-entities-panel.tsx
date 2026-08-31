@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, type ReactNode } from "react"
+import { useId, useState, type ReactNode } from "react"
 import {
   Search,
   Plus,
@@ -159,6 +159,7 @@ export function MapEntitiesPanel({
 }: MapEntitiesPanelProps) {
   const [activeTab, setActiveTab] = useState<EntityType>("incidents")
   const [searchQuery, setSearchQuery] = useState("")
+  const searchInputId = useId()
 
   const isAdmin = session?.user.role === "admin"
   const canReport = session?.user.role === "admin" || session?.user.role === "member"
@@ -231,7 +232,7 @@ export function MapEntitiesPanel({
   }
 
   const summary = (
-    <div className="flex items-center gap-2 overflow-x-auto border-b border-border bg-surface-subtle px-3 py-2 text-xs">
+    <div className="flex min-w-0 flex-wrap items-center gap-2 border-b border-border bg-surface-subtle px-3 py-2 text-xs">
       {entityOptions.map((option) => (
         <span key={option.value} className="inline-flex shrink-0 items-center gap-1.5 rounded-sm bg-surface px-2 py-1 text-muted-foreground">
           <span className="text-primary">{option.icon}</span>
@@ -338,9 +339,9 @@ export function MapEntitiesPanel({
         <div className="flex flex-col gap-2 px-4 py-3">
           <div className="relative">
             <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-            <label htmlFor="map-entities-search" className="sr-only">Cari data peta</label>
+            <label htmlFor={searchInputId} className="sr-only">Cari data peta</label>
             <Input
-              id="map-entities-search"
+              id={searchInputId}
               placeholder="Cari..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}

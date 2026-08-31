@@ -45,10 +45,24 @@ export function CustomMarkerTypePreview({
                   <div className="text-center">
                     <p className="text-sm text-muted-foreground mb-4">Tampilan standar</p>
                     <div
-                      className={`inline-flex items-center justify-center w-16 h-16 rounded-full border-2 border-background shadow-lg`}
-                      style={{ backgroundColor: markerType.color }}
+                      className={`inline-flex h-16 w-16 items-center justify-center border-2 border-background shadow-lg ${
+                        markerType.markerShape === "circle"
+                          ? "rounded-full"
+                          : markerType.markerShape === "teardrop"
+                            ? "rounded-[50%_50%_50%_0]"
+                            : "rounded-md"
+                      }`}
+                      style={{
+                        backgroundColor: markerType.color,
+                        transform: markerType.markerShape === "teardrop" ? "rotate(-45deg)" : undefined,
+                      }}
                     >
-                      <span className="text-4xl">{markerType.icon}</span>
+                      <span
+                        className="text-4xl"
+                        style={{ transform: markerType.markerShape === "teardrop" ? "rotate(45deg)" : undefined }}
+                      >
+                        {markerType.icon}
+                      </span>
                     </div>
                   </div>
 

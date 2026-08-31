@@ -12,7 +12,10 @@ import {
 import { buildListRequestParams, normalizeListMeta } from "../api/BaseApi.ts"
 import { EntityFactory } from "../api/EntityFactory.ts"
 import {
+  incidentCountFromInput,
+  aggregateIncidentVictims,
   incidentLocationFromInput,
+  normalizeIncident,
   incidentVictimsSummaryFromInput,
 } from "../lib/incident-contract.ts"
 import {
@@ -101,6 +104,67 @@ test("incident builders preserve explicit zero coordinates and victim counts", (
     totalEvacuated: 0,
     totalInjured: 0,
     totalDeceased: 0,
+  })
+})
+
+test("incident counts normalize runtime API values without losing zero", () => {
+  assert.equal(incidentCountFromInput("3"), 3)
+  assert.equal(incidentCountFromInput("10"), 10)
+  assert.equal(incidentCountFromInput(0), 0)
+  assert.equal(incidentCountFromInput(null), 0)
+  assert.equal(incidentCountFromInput(""), 0)
+  assert.equal(incidentCountFromInput("not-a-number"), 0)
+  assert.equal(incidentCountFromInput(-4), 0)
+  assert.equal(incidentCountFromInput(2.9), 2)
+
+  assert.deepEqual(incidentVictimsSummaryFromInput({
+    totalAffected: "3",
+    totalEvacuated: "10",
+    totalInjured: null,
+  }), {
+    totalAffected: 3,
+    totalEvacuated: 10,
+    totalInjured: 0,
+    totalDeceased: 0,
+  })
+})
+
+test("incident report victim aggregation uses a numeric oracle", () => {
+  const incidents = [
+    { victimsSummary: { totalAffected: "3", totalEvacuated: "10", totalInjured: 1, totalDeceased: 0 } },
+    { victimsSummary: { totalAffected: "10", totalEvacuated: 0, totalInjured: "2", totalDeceased: "1" } },
+    { victimsSummary: { totalAffected: null, totalEvacuated: undefined, totalInjured: "invalid", totalDeceased: 2 } },
+  ]
+
+  assert.deepEqual(aggregateIncidentVictims(incidents), {
+    affected: 13,
+    evacuated: 10,
+    injured: 3,
+    deceased: 3,
+  })
+
+  assert.deepEqual(
+    aggregateIncidentVictims([...incidents].reverse()),
+    aggregateIncidentVictims(incidents),
+  )
+})
+
+test("incident payload normalization protects downstream report consumers", () => {
+  const normalized = normalizeIncident({
+    id: "INC-NUMERIC-FIXTURE",
+    victimsSummary: {
+      totalAffected: "3",
+      totalEvacuated: "10",
+      totalInjured: "2",
+      totalDeceased: "1",
+    },
+  })
+
+  assert.deepEqual(normalized.victimsSummary, {
+    totalAffected: 3,
+    totalEvacuated: 10,
+    totalInjured: 2,
+    totalDeceased: 1,
   })
 })
 

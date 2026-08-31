@@ -351,7 +351,13 @@ export function CustomMarkerManagement() {
       </Tabs>
 
       {/* Type Form Dialog */}
-      <Dialog open={showTypeForm} onOpenChange={setShowTypeForm}>
+      <Dialog
+        open={showTypeForm}
+        onOpenChange={(open) => {
+          setShowTypeForm(open)
+          if (!open) setEditingType(undefined)
+        }}
+      >
         <DialogContent className="h-[100dvh] max-h-[100dvh] w-full max-w-2xl overflow-y-auto rounded-none p-4 sm:h-auto sm:max-h-[90vh] sm:rounded-lg">
           <DialogHeader>
             <DialogTitle>
@@ -363,20 +369,28 @@ export function CustomMarkerManagement() {
                 : "Tentukan jenis marker baru dengan atribut kustom"}
             </DialogDescription>
           </DialogHeader>
-          <CustomMarkerTypeForm
-            type={editingType}
-            onSubmit={handleSaveType}
-            onCancel={() => {
-              setShowTypeForm(false)
-              setEditingType(undefined)
-            }}
-            isLoading={isSubmitting}
-          />
+          {showTypeForm && (
+            <CustomMarkerTypeForm
+              type={editingType}
+              onSubmit={handleSaveType}
+              onCancel={() => {
+                setShowTypeForm(false)
+                setEditingType(undefined)
+              }}
+              isLoading={isSubmitting}
+            />
+          )}
         </DialogContent>
       </Dialog>
 
       {/* Marker Form Dialog */}
-      <Dialog open={showMarkerForm} onOpenChange={setShowMarkerForm}>
+      <Dialog
+        open={showMarkerForm}
+        onOpenChange={(open) => {
+          setShowMarkerForm(open)
+          if (!open) setEditingMarker(undefined)
+        }}
+      >
         <DialogContent className="h-[100dvh] max-h-[100dvh] w-full max-w-2xl overflow-y-auto rounded-none p-4 sm:h-auto sm:max-h-[90vh] sm:rounded-lg">
           <DialogHeader>
             <DialogTitle>
@@ -388,16 +402,18 @@ export function CustomMarkerManagement() {
                 : "Buat marker baru pada peta"}
             </DialogDescription>
           </DialogHeader>
-          <CustomMarkerForm
-            marker={editingMarker}
-            markerTypes={markerTypes}
-            onSubmit={handleSaveMarker}
-            onCancel={() => {
-              setShowMarkerForm(false)
-              setEditingMarker(undefined)
-            }}
-            isLoading={isSubmitting}
-          />
+          {showMarkerForm && (
+            <CustomMarkerForm
+              marker={editingMarker}
+              markerTypes={markerTypes}
+              onSubmit={handleSaveMarker}
+              onCancel={() => {
+                setShowMarkerForm(false)
+                setEditingMarker(undefined)
+              }}
+              isLoading={isSubmitting}
+            />
+          )}
         </DialogContent>
       </Dialog>
 
@@ -408,6 +424,7 @@ export function CustomMarkerManagement() {
             <AlertDialogTitle>Hapus jenis marker?</AlertDialogTitle>
             <AlertDialogDescription>
               Jenis marker &quot;{deleteConfirmType?.name}&quot; akan dihapus dan tidak dapat dipulihkan.
+              Marker yang masih merujuk tipe ini akan tetap tersimpan, tetapi perlu tipe pengganti agar tampil dengan benar.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogCancel disabled={isSubmitting}>Batal</AlertDialogCancel>

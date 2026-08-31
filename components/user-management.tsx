@@ -1,6 +1,6 @@
 "use client"
 
-import { useCallback, useEffect, useMemo, useState } from "react"
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react"
 import { ChevronLeft, ChevronRight, ExternalLink, Link2Off, Loader2, Plus, RefreshCw, Save, Search, Shield, SlidersHorizontal, UserCog, Users, X } from "lucide-react"
 import { toast } from "sonner"
 import type { AuthSession, Member, User, UserRole } from "@/types/entities"
@@ -91,11 +91,14 @@ function SearchableMemberSelect({
   selected: MemberOption | null
   onChange: (option: MemberOption | null) => void
 }) {
+  const listboxId = useId()
+  const rootRef = useRef<HTMLDivElement>(null)
   const [query, setQuery] = useState("")
   const [options, setOptions] = useState<MemberOption[]>([])
   const [isOpen, setIsOpen] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState("")
+  const [highlightedIndex, setHighlightedIndex] = useState(-1)
 
   useEffect(() => {
     let isMounted = true
@@ -149,19 +152,71 @@ function SearchableMemberSelect({
   }, [isOpen, query])
 
   const displayValue = isOpen ? query : selected?.label || (value ? `Member ${value}` : "")
+  const selectOption = (option: MemberOption) => {
+    onChange(option)
+    setIsOpen(false)
+    setQuery("")
+    setHighlightedIndex(-1)
+  }
 
   return (
-    <div className="relative">
+    <div ref={rootRef} className="relative">
       <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
       <input
+        role="combobox"
+        aria-label="Anggota yang terhubung"
+        aria-autocomplete="list"
+        aria-controls={isOpen ? listboxId : undefined}
+        aria-expanded={isOpen}
+        aria-activedescendant={highlightedIndex >= 0 ? `${listboxId}-option-${highlightedIndex}` : undefined}
+        data-modal-escape-boundary={isOpen ? "true" : undefined}
         value={displayValue}
         onFocus={() => {
           setIsOpen(true)
           setQuery("")
+          setHighlightedIndex(-1)
+        }}
+        onBlur={(event) => {
+          if (!rootRef.current?.contains(event.relatedTarget as Node | null)) {
+            setIsOpen(false)
+            setQuery("")
+            setHighlightedIndex(-1)
+          }
         }}
         onChange={(event) => {
           setIsOpen(true)
           setQuery(event.target.value)
+          setHighlightedIndex(-1)
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") {
+            event.preventDefault()
+            event.stopPropagation()
+            setIsOpen(false)
+            setQuery("")
+            setHighlightedIndex(-1)
+            return
+          }
+
+          if (!isOpen && (event.key === "ArrowDown" || event.key === "Enter")) {
+            event.preventDefault()
+            setIsOpen(true)
+            setQuery("")
+            return
+          }
+
+          if (options.length === 0) return
+
+          if (event.key === "ArrowDown") {
+            event.preventDefault()
+            setHighlightedIndex((current) => (current + 1) % options.length)
+          } else if (event.key === "ArrowUp") {
+            event.preventDefault()
+            setHighlightedIndex((current) => (current <= 0 ? options.length - 1 : current - 1))
+          } else if (event.key === "Enter" && highlightedIndex >= 0) {
+            event.preventDefault()
+            selectOption(options[highlightedIndex])
+          }
         }}
         placeholder="Cari nama, callsign, KTA, email, atau telepon..."
         className="h-9 w-full rounded-lg border border-input bg-background pl-9 pr-9 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-ring"
@@ -171,8 +226,10 @@ function SearchableMemberSelect({
           type="button"
           onClick={() => {
             onChange(null)
+            setIsOpen(false)
             setQuery("")
             setOptions([])
+            setHighlightedIndex(-1)
           }}
           className="absolute right-2 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"
           aria-label="Lepas relasi anggota"
@@ -182,30 +239,30 @@ function SearchableMemberSelect({
       )}
 
       {isOpen && (
-        <div className="absolute z-20 mt-1 max-h-64 w-full overflow-y-auto rounded-lg border border-border bg-popover p-1 shadow-lg">
+        <div id={listboxId} role="listbox" aria-label="Hasil pencarian anggota" aria-busy={isLoading} className="absolute z-20 mt-1 max-h-64 w-full overflow-y-auto rounded-lg border border-border bg-popover p-1 shadow-lg">
           {query.trim().length < 2 ? (
-            <div className="px-3 py-2 text-xs text-muted-foreground">Ketik minimal 2 karakter untuk mencari anggota.</div>
+            <div role="status" className="px-3 py-2 text-xs text-muted-foreground">Ketik minimal 2 karakter untuk mencari anggota.</div>
           ) : isLoading ? (
-            <div className="flex items-center gap-2 px-3 py-2 text-xs text-muted-foreground">
+            <div role="status" className="flex items-center gap-2 px-3 py-2 text-xs text-muted-foreground">
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
               Mencari anggota...
             </div>
           ) : error ? (
-            <div className="px-3 py-2 text-xs text-red-600">{error}</div>
+            <div role="alert" className="px-3 py-2 text-xs text-red-600">{error}</div>
           ) : options.length === 0 ? (
-            <div className="px-3 py-2 text-xs text-muted-foreground">Tidak ada anggota ditemukan.</div>
+            <div role="status" className="px-3 py-2 text-xs text-muted-foreground">Tidak ada anggota ditemukan.</div>
           ) : (
-            options.map((option) => (
+            options.map((option, index) => (
               <button
                 key={option.id}
                 type="button"
+                id={`${listboxId}-option-${index}`}
+                role="option"
+                aria-selected={index === highlightedIndex}
                 onMouseDown={(event) => event.preventDefault()}
-                onClick={() => {
-                  onChange(option)
-                  setIsOpen(false)
-                  setQuery("")
-                }}
-                className="flex w-full flex-col rounded-md px-3 py-2 text-left text-sm hover:bg-muted"
+                onMouseEnter={() => setHighlightedIndex(index)}
+                onClick={() => selectOption(option)}
+                className={`flex w-full flex-col rounded-md px-3 py-2 text-left text-sm ${index === highlightedIndex ? "bg-muted" : "hover:bg-muted"}`}
               >
                 <span className="font-medium text-foreground">{option.name || option.label}</span>
                 <span className="text-xs text-muted-foreground">
@@ -362,6 +419,20 @@ export default function UserManagement({ session: _session }: UserManagementProp
     if (validationError) {
       toast.error(validationError)
       return
+    }
+
+    if (mode === "edit" && selectedUser) {
+      const changes: string[] = []
+      if (selectedUser.role !== form.role) {
+        changes.push(`role menjadi ${USER_ROLE_LABELS[form.role]}`)
+      }
+      if (Boolean(selectedUser.isActive) !== form.isActive) {
+        changes.push(form.isActive ? "mengaktifkan user" : "menonaktifkan user")
+      }
+
+      if (changes.length > 0 && !window.confirm(`Konfirmasi perubahan akses: ${changes.join(" dan ")}. Lanjutkan?`)) {
+        return
+      }
     }
 
     setIsSaving(true)

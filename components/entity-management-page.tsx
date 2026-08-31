@@ -23,6 +23,7 @@ import type { MemberOption } from "@/api/MemberPanelApi"
 import type { AuthSession } from "@/types/entities"
 import { useAuth } from "@/hooks/use-auth"
 import { LIST_LIMIT_OPTIONS, useListQuery } from "@/hooks/use-list-query"
+import { useModalA11y } from "@/hooks/use-modal-a11y"
 import { cn } from "@/lib/utils"
 import { SearchableMemberSelect } from "@/components/searchable-member-select"
 
@@ -45,7 +46,13 @@ export interface EntityOption {
 export interface EntityFilterConfig {
   key: string
   label: string
-  options: EntityOption[]
+  type?: "select" | "date-range"
+  options?: EntityOption[]
+}
+
+interface DateRangeDraft {
+  from: string
+  to: string
 }
 
 export interface EntityColumn<T> {
@@ -136,6 +143,35 @@ function normalizeLimit(value: unknown): ListLimit {
   if (value === "all") return "all"
   if (Number(value) === 50) return 50
   return 10
+}
+
+function emptyDateRange(): DateRangeDraft {
+  return { from: "", to: "" }
+}
+
+function parseDateRange(value: unknown): DateRangeDraft {
+  if (typeof value !== "string") return emptyDateRange()
+
+  const [from, to] = value.split(" - ").map((item) => item.trim())
+  const toInputDate = (item: string | undefined) => {
+    const match = item?.match(/^(\d{2})\/(\d{2})\/(\d{4})$/)
+    return match ? `${match[3]}-${match[2]}-${match[1]}` : ""
+  }
+
+  return { from: toInputDate(from), to: toInputDate(to) }
+}
+
+function dateRangeIsComplete(range?: DateRangeDraft): range is DateRangeDraft {
+  return Boolean(range?.from && range.to && range.from <= range.to)
+}
+
+function formatDateRange(range: DateRangeDraft) {
+  const toApiDate = (value: string) => {
+    const [year, month, day] = value.split("-")
+    return `${day}/${month}/${year}`
+  }
+
+  return `${toApiDate(range.from)} - ${toApiDate(range.to)}`
 }
 
 function defaultFormState(fields: EntityFormField[] = []): EntityFormState {
@@ -229,7 +265,7 @@ export function EntityManagementPage<T>({
   const [filterValues, setFilterValues] = useState<Record<string, string>>(
     () => {
       const values = {
-        ...Object.fromEntries(filters.map((filter) => [filter.key, "all"])),
+        ...Object.fromEntries(filters.map((filter) => [filter.key, filter.type === "date-range" ? "" : "all"])),
         ...(persisted.filters || {}),
       }
 
@@ -246,6 +282,18 @@ export function EntityManagementPage<T>({
       return values
     }
   )
+  const [dateDraftValues, setDateDraftValues] = useState<Record<string, DateRangeDraft>>(() => {
+    const params = typeof window === "undefined" ? null : new URLSearchParams(window.location.search)
+
+    return Object.fromEntries(
+      filters
+        .filter((filter) => filter.type === "date-range")
+        .map((filter) => [
+          filter.key,
+          parseDateRange(params?.get(filter.key) || persisted.filters?.[filter.key]),
+        ])
+    )
+  })
   const [isMobileFiltersOpen, setIsMobileFiltersOpen] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState("")
@@ -262,7 +310,6 @@ export function EntityManagementPage<T>({
   const [initialFormState, setInitialFormState] = useState<EntityFormState>(() => defaultFormState(formFields))
   const [formErrors, setFormErrors] = useState<Record<string, string>>({})
   const [focusReturnId, setFocusReturnId] = useState<string | null>(null)
-  const formDialogRef = useRef<HTMLFormElement>(null)
   const saveInFlightRef = useRef(false)
   const deleteInFlightRef = useRef(false)
 
@@ -324,6 +371,24 @@ export function EntityManagementPage<T>({
   const updateFilter = (key: string, value: string) => {
     setFilterValues((current) => ({ ...current, [key]: value }))
     setPage(1)
+  }
+
+  const updateDateDraft = (key: string, part: keyof DateRangeDraft, value: string) => {
+    setDateDraftValues((current) => ({
+      ...current,
+      [key]: { ...(current[key] || emptyDateRange()), [part]: value },
+    }))
+  }
+
+  const applyDateFilter = (filter: EntityFilterConfig) => {
+    const range = dateDraftValues[filter.key]
+    if (!dateRangeIsComplete(range)) return
+    updateFilter(filter.key, formatDateRange(range))
+  }
+
+  const clearDateFilter = (filter: EntityFilterConfig) => {
+    setDateDraftValues((current) => ({ ...current, [filter.key]: emptyDateRange() }))
+    updateFilter(filter.key, "")
   }
 
   const userRelationIds = useMemo(() => {
@@ -450,46 +515,16 @@ export function EntityManagementPage<T>({
     if (focusReturnId) window.setTimeout(() => document.getElementById(focusReturnId)?.focus(), 0)
   }, [focusReturnId, isFormDirty])
 
+  const formDialogRef = useModalA11y<HTMLFormElement>(closeForm, {
+    enabled: isFormOpen,
+    initialFocusSelector: 'input:not([disabled]), select:not([disabled]), textarea:not([disabled])',
+  })
+
   const completeCustomForm = useCallback(async () => {
     closeForm(true)
     setFormErrors({})
     await loadRows()
   }, [closeForm, loadRows])
-
-  useEffect(() => {
-    if (!isFormOpen) return
-
-    const focusableSelector = "button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href]"
-    const focusFirstField = window.setTimeout(() => {
-      formDialogRef.current?.querySelector<HTMLElement>(focusableSelector)?.focus()
-    }, 0)
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        event.preventDefault()
-        closeForm()
-        return
-      }
-
-      if (event.key !== "Tab" || !formDialogRef.current) return
-      const focusable = Array.from(formDialogRef.current.querySelectorAll<HTMLElement>(focusableSelector))
-      if (focusable.length === 0) return
-      const first = focusable[0]
-      const last = focusable[focusable.length - 1]
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault()
-        last.focus()
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault()
-        first.focus()
-      }
-    }
-
-    document.addEventListener("keydown", handleKeyDown)
-    return () => {
-      window.clearTimeout(focusFirstField)
-      document.removeEventListener("keydown", handleKeyDown)
-    }
-  }, [closeForm, isFormOpen])
 
   useEffect(() => {
     if (typeof window === "undefined" || rows.length === 0) return
@@ -591,6 +626,11 @@ export function EntityManagementPage<T>({
     setDeleteTarget(row)
   }
 
+  const cancelDelete = useCallback(() => {
+    setDeleteTarget(null)
+    if (focusReturnId) window.setTimeout(() => document.getElementById(focusReturnId)?.focus(), 0)
+  }, [focusReturnId])
+
   const confirmDelete = async () => {
     if (!deleteTarget || !service.delete) return
     if (deleteInFlightRef.current) return
@@ -616,6 +656,15 @@ export function EntityManagementPage<T>({
       setIsDeleting(false)
     }
   }
+
+  const detailDialogRef = useModalA11y<HTMLDivElement>(
+    () => setDetailRow(null),
+    { enabled: Boolean(detailRow) },
+  )
+  const deleteDialogRef = useModalA11y<HTMLDivElement>(
+    cancelDelete,
+    { enabled: Boolean(deleteTarget) },
+  )
 
   const canGoPrevious = meta.page > 1 && !isLoading
   const canGoNext = meta.limit !== "all" && meta.page < meta.totalPages && !isLoading
@@ -689,21 +738,71 @@ export function EntityManagementPage<T>({
               ))}
             </select>
             <div id="management-filters" className={cn("grid grid-cols-1 gap-2 lg:contents", !isMobileFiltersOpen && "hidden lg:contents")}>
-              {filters.map((filter) => (
-                <select
-                  key={filter.key}
-                  value={filterValues[filter.key] || "all"}
-                  onChange={(event) => updateFilter(filter.key, event.target.value)}
-                  className="h-9 rounded-lg border border-input bg-background px-2 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-ring"
-                >
-                  <option value="all">{filter.label}</option>
-                  {filter.options.map((option) => (
-                    <option key={option.value} value={option.value}>
-                      {option.label}
-                    </option>
-                  ))}
-                </select>
-              ))}
+              {filters.map((filter) => {
+                if (filter.type === "date-range") {
+                  const draft = dateDraftValues[filter.key] || emptyDateRange()
+                  const isApplied = Boolean(filterValues[filter.key])
+
+                  return (
+                    <div key={filter.key} className="flex flex-wrap items-end gap-2 rounded-lg border border-border bg-muted/20 p-2 lg:flex-nowrap lg:border-0 lg:bg-transparent lg:p-0">
+                      <label className="min-w-[132px] flex-1 text-[11px] font-semibold text-muted-foreground">
+                        {filter.label} mulai
+                        <input
+                          type="date"
+                          aria-label={`${filter.label} mulai`}
+                          value={draft.from}
+                          onChange={(event) => updateDateDraft(filter.key, "from", event.target.value)}
+                          className="mt-1 h-9 w-full rounded-lg border border-input bg-background px-2 text-sm font-normal text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-ring"
+                        />
+                      </label>
+                      <label className="min-w-[132px] flex-1 text-[11px] font-semibold text-muted-foreground">
+                        {filter.label} akhir
+                        <input
+                          type="date"
+                          aria-label={`${filter.label} akhir`}
+                          value={draft.to}
+                          min={draft.from || undefined}
+                          onChange={(event) => updateDateDraft(filter.key, "to", event.target.value)}
+                          className="mt-1 h-9 w-full rounded-lg border border-input bg-background px-2 text-sm font-normal text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-ring"
+                        />
+                      </label>
+                      <button
+                        type="button"
+                        onClick={() => applyDateFilter(filter)}
+                        disabled={!dateRangeIsComplete(draft)}
+                        className="h-9 rounded-lg border border-primary/30 bg-primary/10 px-3 text-xs font-semibold text-primary transition-colors hover:bg-primary/15 disabled:cursor-not-allowed disabled:opacity-50"
+                      >
+                        Terapkan
+                      </button>
+                      {isApplied && (
+                        <button
+                          type="button"
+                          onClick={() => clearDateFilter(filter)}
+                          className="h-9 rounded-lg px-2 text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
+                        >
+                          Hapus
+                        </button>
+                      )}
+                    </div>
+                  )
+                }
+
+                return (
+                  <select
+                    key={filter.key}
+                    value={filterValues[filter.key] || "all"}
+                    onChange={(event) => updateFilter(filter.key, event.target.value)}
+                    className="h-9 rounded-lg border border-input bg-background px-2 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-ring"
+                  >
+                    <option value="all">{filter.label}</option>
+                    {filter.options?.map((option) => (
+                      <option key={option.value} value={option.value}>
+                        {option.label}
+                      </option>
+                    ))}
+                  </select>
+                )
+              })}
             </div>
           </div>
         </div>
@@ -1094,7 +1193,7 @@ export function EntityManagementPage<T>({
 
       {detailRow && renderDetail && (
         <div className="fixed inset-0 z-[1050] flex items-start justify-end bg-foreground/40 p-0 backdrop-blur-sm md:items-center md:p-4">
-          <div className="relative h-full max-h-[100dvh] w-full max-w-3xl overflow-hidden bg-card shadow-2xl md:max-h-[92vh] md:rounded-xl">
+          <div ref={detailDialogRef} className="relative h-full max-h-[100dvh] w-full max-w-3xl overflow-hidden bg-card shadow-2xl md:max-h-[92vh] md:rounded-xl" role="dialog" aria-modal="true" aria-label="Detail data">
             <button
               type="button"
               onClick={() => setDetailRow(null)}
@@ -1111,6 +1210,7 @@ export function EntityManagementPage<T>({
       {deleteTarget && (
         <div className="fixed inset-0 z-[1150] flex items-center justify-center bg-foreground/50 p-4" role="presentation">
           <div
+            ref={deleteDialogRef}
             role="alertdialog"
             aria-modal="true"
             aria-labelledby="management-delete-title"
@@ -1125,7 +1225,7 @@ export function EntityManagementPage<T>({
               <button
                 type="button"
                 autoFocus
-                onClick={() => setDeleteTarget(null)}
+                onClick={cancelDelete}
                 disabled={isDeleting}
                 className="h-9 rounded-lg border border-border px-4 text-sm font-medium text-foreground hover:bg-muted disabled:opacity-50"
               >

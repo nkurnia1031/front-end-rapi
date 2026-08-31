@@ -3,6 +3,7 @@ import { apiFetch, getAuthToken, getLoginApiPath, setAuthToken } from "./BaseApi
 import { getMemberService } from "./MemberApi"
 
 const SESSION_STORAGE_KEY = "rapi.auth.session"
+const AUTH_REFRESH_TIMEOUT_MS = 10_000
 
 interface LoginPayload {
   token: string
@@ -145,15 +146,30 @@ class AuthService {
       return null
     }
 
+    const controller = new AbortController()
+    let timeoutId: number | undefined
+    const timeout = new Promise<never>((_, reject) => {
+      timeoutId = window.setTimeout(() => {
+        controller.abort()
+        reject(new Error("Verifikasi sesi melewati batas waktu."))
+      }, AUTH_REFRESH_TIMEOUT_MS)
+    })
+
     try {
-      const envelope = await apiFetch<{ status: boolean; data: LoginPayload }>(getLoginApiPath(), {
-        method: "GET",
-      })
+      const envelope = await Promise.race([
+        apiFetch<{ status: boolean; data: LoginPayload }>(getLoginApiPath(), {
+          method: "GET",
+          signal: controller.signal,
+        }),
+        timeout,
+      ])
       this.setSession(await this.withLinkedMember(envelope.data))
       return this.currentSession
     } catch {
       this.setSession(null)
       return null
+    } finally {
+      if (timeoutId !== undefined) window.clearTimeout(timeoutId)
     }
   }
 

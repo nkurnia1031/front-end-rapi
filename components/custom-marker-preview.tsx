@@ -7,6 +7,14 @@ import { Separator } from "@/components/ui/separator"
 import type { CustomMarker, CustomMarkerType } from "@/types/entities"
 import { CUSTOM_MARKER_ATTRIBUTE_TYPE_LABELS, CUSTOM_MARKER_STATUS_LABELS } from "@/types/entities"
 
+function formatAttributeValue(value: unknown, type: keyof typeof CUSTOM_MARKER_ATTRIBUTE_TYPE_LABELS): string {
+  if (value === undefined || value === null || (typeof value === "string" && value.trim() === "")) {
+    return "Belum ada data"
+  }
+  if (type === "boolean") return value ? "Ya" : "Tidak"
+  return String(value)
+}
+
 function formatCoordinate(value: unknown): string {
   const coordinate = typeof value === "number" ? value : Number(value)
   return Number.isFinite(coordinate) ? coordinate.toFixed(6) : "-"
@@ -25,17 +33,32 @@ export function CustomMarkerPreview({
   open,
   onOpenChange,
 }: CustomMarkerPreviewProps) {
-  if (!marker || !markerType) return null
+  if (!marker) return null
+
+  const resolvedMarkerType = markerType ?? ({
+    id: marker.markerTypeId,
+    name: "Jenis marker tidak tersedia",
+    description: "Definisi jenis marker ini sudah tidak tersedia.",
+    iconType: "emoji",
+    icon: "?",
+    color: "#64748b",
+    markerShape: "circle",
+    attributes: [],
+    isActive: false,
+    createdBy: marker.createdBy,
+    createdAt: marker.createdAt,
+    updatedAt: marker.updatedAt,
+  } satisfies CustomMarkerType)
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="h-[100dvh] max-h-[100dvh] w-full max-w-2xl overflow-y-auto rounded-none p-4 sm:h-auto sm:max-h-[80vh] sm:rounded-lg">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-3">
-            <span className="text-3xl">{markerType.icon}</span>
+            <span className="text-3xl">{resolvedMarkerType.icon}</span>
             <span>{marker.title}</span>
           </DialogTitle>
-          <DialogDescription>{markerType.name}</DialogDescription>
+          <DialogDescription>{resolvedMarkerType.name}</DialogDescription>
         </DialogHeader>
 
         <div className="space-y-6 py-4">
@@ -57,33 +80,33 @@ export function CustomMarkerPreview({
                         className={`inline-flex items-center justify-center mx-auto`}
                         style={{
                           width: "60px",
-                          height: markerType.markerShape === "teardrop" ? "80px" : "60px",
+                          height: resolvedMarkerType.markerShape === "teardrop" ? "80px" : "60px",
                         }}
                       >
                         {/* Shape wrapper */}
-                        {markerType.markerShape === "circle" && (
+                        {resolvedMarkerType.markerShape === "circle" && (
                           <div
                             className="w-16 h-16 rounded-full border-2 border-white shadow-lg flex items-center justify-center"
-                            style={{ backgroundColor: markerType.color }}
+                            style={{ backgroundColor: resolvedMarkerType.color }}
                           >
-                            <span className="text-3xl">{markerType.icon}</span>
+                            <span className="text-3xl">{resolvedMarkerType.icon}</span>
                           </div>
                         )}
-                        {markerType.markerShape === "square" && (
+                        {resolvedMarkerType.markerShape === "square" && (
                           <div
                             className="w-16 h-16 border-2 border-white shadow-lg flex items-center justify-center"
-                            style={{ backgroundColor: markerType.color }}
+                            style={{ backgroundColor: resolvedMarkerType.color }}
                           >
-                            <span className="text-3xl">{markerType.icon}</span>
+                            <span className="text-3xl">{resolvedMarkerType.icon}</span>
                           </div>
                         )}
-                        {markerType.markerShape === "teardrop" && (
+                        {resolvedMarkerType.markerShape === "teardrop" && (
                           <div
                             className="relative flex items-center justify-center"
                             style={{
                               width: "50px",
                               height: "70px",
-                              backgroundColor: markerType.color,
+                              backgroundColor: resolvedMarkerType.color,
                               borderRadius: "50% 50% 50% 0",
                               transform: "rotate(-45deg)",
                               boxShadow: "0 4px 8px rgba(0,0,0,0.2)",
@@ -94,7 +117,7 @@ export function CustomMarkerPreview({
                             }}
                           >
                             <div style={{ transform: "rotate(45deg)", fontSize: "24px" }}>
-                              {markerType.icon}
+                              {resolvedMarkerType.icon}
                             </div>
                           </div>
                         )}
@@ -103,7 +126,7 @@ export function CustomMarkerPreview({
                       {/* Marker Info Popup */}
                       <div className="bg-white rounded-lg shadow-lg p-4 border border-gray-200 max-w-xs mx-auto">
                         <p className="font-bold text-foreground text-sm">{marker.title}</p>
-                        <p className="text-xs text-muted-foreground">{markerType.name}</p>
+                        <p className="text-xs text-muted-foreground">{resolvedMarkerType.name}</p>
                       </div>
                     </div>
                   </div>
@@ -115,9 +138,9 @@ export function CustomMarkerPreview({
                 <div className="w-full space-y-3">
                   <div>
                     <p className="text-sm text-muted-foreground">Lokasi</p>
-                    <p className="text-sm font-medium">{marker.location.city}, {marker.location.district}</p>
+                    <p className="text-sm font-medium">{marker.location?.city || "Kota belum tercatat"}, {marker.location?.district || "Kecamatan belum tercatat"}</p>
                     <p className="text-xs text-muted-foreground font-mono">
-                      {formatCoordinate(marker.location.latitude)}, {formatCoordinate(marker.location.longitude)}
+                      {formatCoordinate(marker.location?.latitude)}, {formatCoordinate(marker.location?.longitude)}
                     </p>
                   </div>
                   <div>
@@ -135,7 +158,7 @@ export function CustomMarkerPreview({
               <CardTitle className="text-base">Detail marker</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <p className="text-sm text-muted-foreground">Status</p>
                   <Badge
@@ -147,7 +170,7 @@ export function CustomMarkerPreview({
                 </div>
                 <div>
                     <p className="text-sm text-muted-foreground">Jenis marker</p>
-                  <Badge variant="outline">{markerType.name}</Badge>
+                  <Badge variant="outline">{resolvedMarkerType.name}</Badge>
                 </div>
               </div>
               <div>
@@ -155,16 +178,16 @@ export function CustomMarkerPreview({
                 <div className="flex items-center gap-2">
                   <div
                     className="w-8 h-8 rounded border border-border shadow-sm"
-                    style={{ backgroundColor: markerType.color }}
+                    style={{ backgroundColor: resolvedMarkerType.color }}
                   />
-                  <p className="font-mono text-sm">{markerType.color}</p>
+                  <p className="font-mono text-sm">{resolvedMarkerType.color}</p>
                 </div>
               </div>
             </CardContent>
           </Card>
 
           {/* Attributes Section */}
-          {markerType.attributes.length > 0 && (
+          {resolvedMarkerType.attributes.length > 0 && (
             <Card>
               <CardHeader>
                 <CardTitle className="text-base">Atribut kustom</CardTitle>
@@ -174,7 +197,7 @@ export function CustomMarkerPreview({
               </CardHeader>
               <CardContent>
                 <div className="space-y-3">
-                  {markerType.attributes.map((attr) => (
+                  {resolvedMarkerType.attributes.map((attr) => (
                     <div
                       key={attr.key}
                       className="flex items-start justify-between p-3 rounded-lg border border-border bg-muted/30"
@@ -188,8 +211,8 @@ export function CustomMarkerPreview({
                       <div className="text-right">
                         <p className="font-medium text-sm">
                           {marker.attributeValues?.[attr.key] !== undefined
-                            ? String(marker.attributeValues[attr.key])
-                            : "—"}
+                            ? formatAttributeValue(marker.attributeValues[attr.key], attr.type)
+                            : "Belum ada data"}
                         </p>
                         <p className="text-xs text-muted-foreground capitalize">
                           {CUSTOM_MARKER_ATTRIBUTE_TYPE_LABELS[attr.type]}
@@ -219,7 +242,7 @@ export function CustomMarkerPreview({
             <CardContent className="pt-6">
               <p className="text-sm text-blue-900">
                 <strong>Catatan:</strong> Ini adalah pratinjau tampilan marker saat ditampilkan pada peta.
-                All attribute values and configuration are shown above.
+                Seluruh nilai atribut dan konfigurasi ditampilkan di atas.
               </p>
             </CardContent>
           </Card>

@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react"
 import type React from "react"
 import Link from "next/link"
-import Image from "next/image"
 import {
   Activity,
   AlertTriangle,
@@ -48,6 +47,7 @@ import { getPhotoService } from "@/api/PhotoApi"
 import { getShelterService } from "@/api/ShelterApi"
 import { getVictimService } from "@/api/VictimApi"
 import { IncidentImpactSummary } from "@/components/incident-impact-summary"
+import { PhotoLightbox, SafeIncidentImage } from "@/components/incident-detail"
 import { ProtectedIncidentVideo } from "@/components/protected-incident-video"
 import ReportForm from "@/components/report-form"
 import { saveIncidentReportForm } from "@/lib/incident-report-form-mutations"
@@ -179,6 +179,7 @@ export function IncidentDetailView({ incidentId, incident: initialIncident, onCl
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState("")
   const [isEditOpen, setIsEditOpen] = useState(false)
+  const [selectedPhoto, setSelectedPhoto] = useState<IncidentPhoto | null>(null)
 
   const targetId = incident?.id || incidentId
 
@@ -389,7 +390,7 @@ export function IncidentDetailView({ incidentId, incident: initialIncident, onCl
             )}
           </div>
         </div>
-        <div className="mt-3 flex flex-wrap gap-2" aria-label="Status kejadian">
+        <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Status kejadian">
           <span className={cn("rounded-full px-2.5 py-1 text-xs font-semibold", statusStyle(incident.status))}>
             {INCIDENT_STATUS_LABELS[incident.status]}
           </span>
@@ -628,33 +629,40 @@ export function IncidentDetailView({ incidentId, incident: initialIncident, onCl
             {photos.length === 0 ? (
               <EmptyState label="Belum ada foto atau video." />
             ) : (
-              <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-                {photos.map((photo) => (
+                <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                {photos.map((photo) => {
+                  const mediaLabel = photo.mediaType === "video" ? "Video kejadian" : "Foto kejadian"
+
+                  return (
                   <figure key={photo.id} className="overflow-hidden rounded-lg border border-border bg-card">
                     <div className="relative h-44 w-full">
-                     {photo.mediaType === "video" ? (
+                      {photo.mediaType === "video" ? (
                         <ProtectedIncidentVideo photo={photo} className="h-full w-full object-cover" />
                       ) : (
-                        <Image
-                          src={photo.url}
-                           alt={photo.caption || "Foto kejadian"}
-                          fill
-                          sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
-                          className="object-cover"
-                          crossOrigin="anonymous"
-                          unoptimized
-                          loader={({ src }) => src}
-                        />
+                        <button
+                          type="button"
+                          className="block h-full w-full cursor-zoom-in text-left"
+                          onClick={() => setSelectedPhoto(photo)}
+                          aria-label={`Buka ${photo.caption || "foto kejadian"} dalam pratinjau`}
+                        >
+                          <SafeIncidentImage
+                            photo={photo}
+                            alt={photo.caption || "Foto kejadian"}
+                            sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                            className="object-cover"
+                          />
+                        </button>
                       )}
                     </div>
                     <figcaption className="p-3">
-                       <p className="text-sm font-medium text-foreground">{photo.caption || "Foto kejadian"}</p>
+                       <p className="text-sm font-medium text-foreground">{photo.caption || mediaLabel}</p>
                       <p className="mt-1 text-xs text-muted-foreground">
                         {photo.uploadedBy} - {formatDateTime(photo.uploadedAt)}
                       </p>
                     </figcaption>
                   </figure>
-                ))}
+                  )
+                })}
               </div>
             )}
           </section>
@@ -722,6 +730,8 @@ export function IncidentDetailView({ incidentId, incident: initialIncident, onCl
           </div>
         )}
       </div>
+
+      {selectedPhoto && <PhotoLightbox photo={selectedPhoto} onClose={() => setSelectedPhoto(null)} />}
 
       {isEditOpen && session && (
         <ReportForm

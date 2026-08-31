@@ -1,6 +1,6 @@
 "use client"
 
-import { useRef, useState, useEffect } from "react"
+import { useRef, useState } from "react"
 import { Loader2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -18,6 +18,10 @@ import { CustomMarkerAttributeBuilder } from "./custom-marker-attribute-builder"
 import type { CustomMarkerType, CustomMarkerAttribute, CustomMarkerShape, CustomMarkerIconType } from "@/types/entities"
 import { CUSTOM_MARKER_SHAPES, CUSTOM_MARKER_ICON_TYPES, CUSTOM_MARKER_SHAPE_LABELS, CUSTOM_MARKER_ICON_TYPE_LABELS } from "@/types/entities"
 import { toast } from "sonner"
+import {
+  normalizeCustomMarkerAttributes,
+  validateCustomMarkerAttributes,
+} from "@/lib/custom-marker-validation"
 
 interface CustomMarkerTypeFormProps {
   type?: CustomMarkerType
@@ -29,6 +33,20 @@ interface CustomMarkerTypeFormProps {
 const EMOJI_PRESETS = ["📦", "🏥", "🚨", "💧", "🍽️", "⚠️", "📍", "🏘️", "🚑", "🔥"]
 const COLOR_PRESETS = ["#3B82F6", "#EF4444", "#F59E0B", "#06B6D4", "#8B5CF6", "#EC4899", "#10B981", "#F97316"]
 
+function createTypeFormData(type?: CustomMarkerType): Partial<CustomMarkerType> {
+  return {
+    name: type?.name ?? "",
+    description: type?.description ?? "",
+    iconType: type?.iconType ?? "emoji",
+    icon: type?.icon ?? "📦",
+    color: type?.color ?? "#3B82F6",
+    markerShape: type?.markerShape ?? "circle",
+    attributes: type?.attributes ? type.attributes.map((attribute) => ({ ...attribute })) : [],
+    isActive: type?.isActive ?? true,
+    createdBy: type?.createdBy ?? "USR-001",
+  }
+}
+
 export function CustomMarkerTypeForm({
   type,
   onSubmit,
@@ -36,17 +54,7 @@ export function CustomMarkerTypeForm({
   isLoading,
 }: CustomMarkerTypeFormProps) {
   const formRef = useRef<HTMLFormElement>(null)
-  const [formData, setFormData] = useState<Partial<CustomMarkerType>>({
-    name: type?.name ?? "",
-    description: type?.description ?? "",
-    iconType: type?.iconType ?? "emoji",
-    icon: type?.icon ?? "📦",
-    color: type?.color ?? "#3B82F6",
-    markerShape: type?.markerShape ?? "circle",
-    attributes: type?.attributes ?? [],
-    isActive: type?.isActive ?? true,
-    createdBy: type?.createdBy ?? "USR-001",
-  })
+  const [formData, setFormData] = useState<Partial<CustomMarkerType>>(() => createTypeFormData(type))
 
   const [errors, setErrors] = useState<Record<string, string>>({})
 
@@ -69,19 +77,7 @@ export function CustomMarkerTypeForm({
       newErrors.markerShape = "Bentuk wajib dipilih"
     }
 
-    // Validate attributes
-    const attrErrors: string[] = []
-    const keys = new Set<string>()
-
-    formData.attributes?.forEach((attr, idx) => {
-      if (!attr.key.trim()) attrErrors.push(`Atribut ${idx + 1}: kunci wajib diisi`)
-      if (!attr.label.trim()) attrErrors.push(`Atribut ${idx + 1}: label wajib diisi`)
-      if (keys.has(attr.key)) attrErrors.push(`Atribut ${idx + 1}: kunci duplikat`)
-      if (attr.type === "select" && (!attr.options || attr.options.length === 0)) {
-        attrErrors.push(`Atribut ${idx + 1}: tipe pilihan membutuhkan opsi`)
-      }
-      keys.add(attr.key)
-    })
+    const attrErrors = validateCustomMarkerAttributes(formData.attributes ?? [])
 
     if (attrErrors.length > 0) {
       newErrors.attributes = attrErrors.join("; ")
@@ -105,7 +101,14 @@ export function CustomMarkerTypeForm({
     }
 
     try {
-      await onSubmit(formData as any)
+      const attributes = normalizeCustomMarkerAttributes(formData.attributes ?? [])
+      await onSubmit({
+        ...formData,
+        name: formData.name?.trim() ?? "",
+        description: formData.description?.trim() ?? "",
+        icon: formData.icon?.trim() ?? "",
+        attributes,
+      } as Omit<CustomMarkerType, "id" | "createdAt" | "updatedAt">)
       toast.success(type ? "Jenis marker berhasil diperbarui" : "Jenis marker berhasil dibuat")
     } catch (error) {
       toast.error("Gagal menyimpan jenis marker")
@@ -204,7 +207,7 @@ export function CustomMarkerTypeForm({
           {formData.iconType === "emoji" && (
             <div className="space-y-2">
               <Label>Pilih emoji *</Label>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2" aria-label="Pilihan emoji">
                 {EMOJI_PRESETS.map((emoji) => (
                   <button
                     key={emoji}
@@ -215,18 +218,36 @@ export function CustomMarkerTypeForm({
                         ? "border-primary bg-primary/10"
                         : "border-border hover:border-primary/50"
                     }`}
+                    aria-label={`Pilih emoji ${emoji}`}
                   >
                     {emoji}
                   </button>
                 ))}
               </div>
               <Input
+                id="icon"
                 placeholder="Atau tempel emoji lain"
                 value={formData.icon ?? ""}
                 onChange={(e) => setFormData({ ...formData, icon: e.target.value })}
                 disabled={isLoading}
                 maxLength={2}
               />
+            </div>
+          )}
+
+          {formData.iconType === "svg" && (
+            <div className="space-y-2">
+              <Label htmlFor="icon">Referensi ikon SVG *</Label>
+              <Input
+                id="icon"
+                placeholder="Masukkan referensi ikon SVG"
+                value={formData.icon ?? ""}
+                onChange={(e) => setFormData({ ...formData, icon: e.target.value })}
+                disabled={isLoading}
+              />
+              <p className="text-xs text-muted-foreground">
+                Gunakan referensi ikon yang sudah disetujui aplikasi.
+              </p>
             </div>
           )}
 
@@ -245,6 +266,7 @@ export function CustomMarkerTypeForm({
                     }`}
                     style={{ backgroundColor: color }}
                     title={color}
+                    aria-label={`Pilih warna ${color}`}
                   />
                 ))}
               </div>

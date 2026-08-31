@@ -1,6 +1,6 @@
 "use client"
 
-import { useRef, useState, useEffect } from "react"
+import { useRef, useState } from "react"
 import { Loader2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -19,6 +19,10 @@ import type { CustomMarker, CustomMarkerType, CustomMarkerStatus, CustomMarkerAt
 import { CUSTOM_MARKER_STATUSES, CUSTOM_MARKER_STATUS_LABELS } from "@/types/entities"
 import { toast } from "sonner"
 import { cn } from "@/lib/utils"
+import {
+  defaultCustomMarkerAttributeValues,
+  hasCustomMarkerAttributeValue,
+} from "@/lib/custom-marker-validation"
 
 interface CustomMarkerFormProps {
   marker?: CustomMarker
@@ -28,6 +32,34 @@ interface CustomMarkerFormProps {
   isLoading?: boolean
   initialCoords?: { lat: number; lng: number } | null
   userId?: string
+}
+
+function createMarkerFormData(
+  marker: CustomMarker | undefined,
+  initialCoords?: { lat: number; lng: number } | null,
+  userId?: string,
+  markerTypes: CustomMarkerType[] = []
+): Partial<CustomMarker> {
+  const markerType = marker ? markerTypes.find((type) => type.id === marker.markerTypeId) : undefined
+
+  return {
+    markerTypeId: marker?.markerTypeId ?? "",
+    title: marker?.title ?? "",
+    description: marker?.description ?? "",
+    location: marker?.location ?? {
+      province: "Riau",
+      city: "Dumai",
+      district: "",
+      fullAddress: "",
+      latitude: initialCoords?.lat ?? 0,
+      longitude: initialCoords?.lng ?? 0,
+    },
+    attributeValues: marker?.attributeValues ?? defaultCustomMarkerAttributeValues(markerType?.attributes ?? []),
+    status: marker?.status ?? "active",
+    notes: marker?.notes ?? "",
+    createdBy: marker?.createdBy ?? userId ?? "USR-001",
+    updatedBy: userId ?? "USR-001",
+  }
 }
 
 export function CustomMarkerForm({
@@ -40,24 +72,9 @@ export function CustomMarkerForm({
   userId,
 }: CustomMarkerFormProps) {
   const formRef = useRef<HTMLFormElement>(null)
-  const [formData, setFormData] = useState<Partial<CustomMarker>>({
-    markerTypeId: marker?.markerTypeId ?? "",
-    title: marker?.title ?? "",
-    description: marker?.description ?? "",
-    location: marker?.location ?? {
-      province: "Riau",
-      city: "Dumai",
-      district: "",
-      fullAddress: "",
-      latitude: initialCoords?.lat ?? 0,
-      longitude: initialCoords?.lng ?? 0,
-    },
-    attributeValues: marker?.attributeValues ?? {},
-    status: marker?.status ?? "active",
-    notes: marker?.notes ?? "",
-    createdBy: marker?.createdBy ?? userId ?? "USR-001",
-    updatedBy: userId ?? "USR-001",
-  })
+  const [formData, setFormData] = useState<Partial<CustomMarker>>(() =>
+    createMarkerFormData(marker, initialCoords, userId, markerTypes)
+  )
 
   const [errors, setErrors] = useState<Record<string, string>>({})
   const selectedMarkerType = markerTypes.find((t) => t.id === formData.markerTypeId)
@@ -90,10 +107,10 @@ export function CustomMarkerForm({
 
     // Validate required attributes
     if (selectedMarkerType) {
-      selectedMarkerType.attributes.forEach((attr) => {
+      (selectedMarkerType.attributes ?? []).forEach((attr) => {
         if (attr.required) {
           const value = formData.attributeValues?.[attr.key]
-          if (value === undefined || value === "" || value === null) {
+          if (!hasCustomMarkerAttributeValue(value)) {
             newErrors[`attr_${attr.key}`] = `${attr.label} wajib diisi`
           }
         }
@@ -126,20 +143,21 @@ export function CustomMarkerForm({
     }
   }
 
-  const renderAttributeField = (attr: CustomMarkerAttribute, value: any) => {
+  const renderAttributeField = (attr: CustomMarkerAttribute, value: any, hasError: boolean) => {
     const baseProps = {
       disabled: isLoading,
       placeholder: attr.placeholder,
       value: value ?? "",
+      className: hasError ? "border-red-500" : "",
       onChange: (e: any) => {
         const newValue = attr.type === "boolean" ? e.target.checked : e.target.value
-        setFormData({
-          ...formData,
+        setFormData((current) => ({
+          ...current,
           attributeValues: {
-            ...formData.attributeValues,
+            ...current.attributeValues,
             [attr.key]: newValue,
           },
-        })
+        }))
       },
     }
 
@@ -155,17 +173,17 @@ export function CustomMarkerForm({
           <Select
             value={value ?? ""}
             onValueChange={(v) =>
-              setFormData({
-                ...formData,
+              setFormData((current) => ({
+                ...current,
                 attributeValues: {
-                  ...formData.attributeValues,
+                  ...current.attributeValues,
                   [attr.key]: v,
                 },
-              })
+              }))
             }
             disabled={isLoading}
           >
-            <SelectTrigger className="w-full">
+            <SelectTrigger className={cn("w-full", hasError && "border-red-500")}>
               <SelectValue placeholder={attr.placeholder} />
             </SelectTrigger>
             <SelectContent>
@@ -184,19 +202,17 @@ export function CustomMarkerForm({
               id={attr.key}
               disabled={isLoading}
               checked={!!value}
+              aria-invalid={hasError}
               onCheckedChange={(checked) => {
-                setFormData({
-                  ...formData,
+                setFormData((current) => ({
+                  ...current,
                   attributeValues: {
-                    ...formData.attributeValues,
+                    ...current.attributeValues,
                     [attr.key]: !!checked,
                   },
-                })
+                }))
               }}
             />
-            <Label htmlFor={attr.key} className="cursor-pointer">
-              {attr.label}
-            </Label>
           </div>
         )
       default:
@@ -217,13 +233,14 @@ export function CustomMarkerForm({
             <Label htmlFor="markerTypeId">Jenis marker *</Label>
             <Select
               value={formData.markerTypeId ?? ""}
-              onValueChange={(value) =>
-                setFormData({
-                  ...formData,
+              onValueChange={(value) => {
+                const nextMarkerType = markerTypes.find((type) => type.id === value)
+                setFormData((current) => ({
+                  ...current,
                   markerTypeId: value,
-                  attributeValues: {},
-                })
-              }
+                  attributeValues: defaultCustomMarkerAttributeValues(nextMarkerType?.attributes ?? []),
+                }))
+              }}
               disabled={isLoading || !!marker}
             >
               <SelectTrigger id="markerTypeId" className={cn("w-full", errors.markerTypeId && "border-red-500")}>
@@ -389,20 +406,20 @@ export function CustomMarkerForm({
       </Card>
 
       {/* Dynamic Attributes */}
-      {selectedMarkerType && selectedMarkerType.attributes.length > 0 && (
+      {selectedMarkerType && (selectedMarkerType.attributes ?? []).length > 0 && (
         <Card>
           <CardHeader>
             <CardTitle>Atribut kustom</CardTitle>
                   <CardDescription>Nilai atribut untuk {selectedMarkerType.name}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            {selectedMarkerType.attributes.map((attr) => (
+            {(selectedMarkerType.attributes ?? []).map((attr) => (
               <div key={attr.key} className="space-y-2">
-                <Label htmlFor={attr.key}>
+                  <Label htmlFor={attr.key}>
                   {attr.label}
                   {attr.required && <span className="text-red-500"> *</span>}
                 </Label>
-                {renderAttributeField(attr, formData.attributeValues?.[attr.key])}
+                {renderAttributeField(attr, formData.attributeValues?.[attr.key], Boolean(errors[`attr_${attr.key}`]))}
                 {errors[`attr_${attr.key}`] && (
                   <p className="text-sm text-red-500">{errors[`attr_${attr.key}`]}</p>
                 )}

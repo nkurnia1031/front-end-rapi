@@ -1625,6 +1625,11 @@ export function PhotosManagement() {
 
 const logFilters: EntityFilterConfig[] = [
   {
+    key: "created_at",
+    label: "Tanggal",
+    type: "date-range",
+  },
+  {
     key: "tipe",
     label: "Semua Tipe",
     options: [

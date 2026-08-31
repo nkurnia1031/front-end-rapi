@@ -75,6 +75,7 @@ import { updateIncidentStatus } from "@/api/IncidentStatusApi"
 import { EntityFactory } from "@/api/EntityFactory"
 import { IncidentImpactSummary } from "@/components/incident-impact-summary"
 import { cn } from "@/lib/utils"
+import { useModalA11y } from "@/hooks/use-modal-a11y"
 import { ProtectedIncidentVideo } from "@/components/protected-incident-video"
 
 // =============================================
@@ -188,8 +189,9 @@ function formatShortDate(dateStr: string): string {
 // =============================================
 function NeedHistoryModal({ need, history, onClose }: { need: Need; history: NeedDistributionHistory[]; onClose: () => void }) {
   const sorted = [...history].sort((a, b) => new Date(b.changedAt).getTime() - new Date(a.changedAt).getTime())
+  const dialogRef = useModalA11y<HTMLDivElement>(onClose)
   return (
-    <div className="fixed inset-0 z-[1100] flex items-center justify-center bg-foreground/50 p-4 backdrop-blur-sm">
+    <div ref={dialogRef} className="fixed inset-0 z-[1100] flex items-center justify-center bg-foreground/50 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label={`Riwayat ${need.itemName}`}>
       <div className="w-full max-w-md overflow-hidden rounded-xl bg-card shadow-2xl">
         <div className="flex items-center justify-between bg-primary px-4 py-3">
           <h3 className="flex items-center gap-2 text-sm font-bold text-primary-foreground"><History className="h-4 w-4" />Riwayat: {need.itemName}</h3>
@@ -235,9 +237,37 @@ function NeedHistoryModal({ need, history, onClose }: { need: Need; history: Nee
 // =============================================
 // PHOTO LIGHTBOX
 // =============================================
-function PhotoLightbox({ photo, onClose }: { photo: IncidentPhoto; onClose: () => void }) {
+export function SafeIncidentImage({ photo, alt, sizes, className }: { photo: IncidentPhoto; alt: string; sizes: string; className: string }) {
+  const [hasError, setHasError] = useState(false)
+
+  if (hasError) {
+    return (
+      <div className={cn("flex h-full w-full flex-col items-center justify-center gap-1 bg-muted px-4 text-center text-muted-foreground", className)} role="status">
+        <ImageIcon className="h-7 w-7 opacity-50" aria-hidden="true" />
+        <span className="text-xs">Foto tidak dapat dimuat.</span>
+      </div>
+    )
+  }
+
   return (
-    <div className="fixed inset-0 z-[1100] flex items-center justify-center bg-foreground/80 p-4 backdrop-blur-sm" onClick={onClose}>
+    <Image
+      src={photo.url}
+      alt={alt}
+      fill
+      sizes={sizes}
+      className={className}
+      crossOrigin="anonymous"
+      unoptimized
+      loader={({ src }) => src}
+      onError={() => setHasError(true)}
+    />
+  )
+}
+
+export function PhotoLightbox({ photo, onClose }: { photo: IncidentPhoto; onClose: () => void }) {
+  const dialogRef = useModalA11y<HTMLDivElement>(onClose)
+  return (
+    <div ref={dialogRef} className="fixed inset-0 z-[1100] flex items-center justify-center bg-foreground/80 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Pratinjau media kejadian" onClick={onClose}>
       <div className="relative max-h-[85vh] max-w-2xl overflow-hidden rounded-xl bg-card shadow-2xl" onClick={(e) => e.stopPropagation()}>
         <button onClick={onClose} className="absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-foreground/50 text-card transition-colors hover:bg-foreground/70" aria-label="Tutup">
           <X className="h-4 w-4" />
@@ -246,16 +276,7 @@ function PhotoLightbox({ photo, onClose }: { photo: IncidentPhoto; onClose: () =
           {photo.mediaType === "video" ? (
             <ProtectedIncidentVideo photo={photo} className="h-full w-full object-contain" autoPlay />
           ) : (
-            <Image
-              src={photo.url}
-              alt={photo.caption || "Foto kejadian"}
-              fill
-              sizes="90vw"
-              className="object-contain"
-              crossOrigin="anonymous"
-              unoptimized
-              loader={({ src }) => src}
-            />
+            <SafeIncidentImage photo={photo} alt={photo.caption || "Foto kejadian"} sizes="90vw" className="object-contain" />
           )}
         </div>
         {(photo.caption || photo.uploadedBy) && (
@@ -361,6 +382,7 @@ function UpdateStatusModal({
   const [photoFile, setPhotoFile] = useState<File | null>(null)
   const [photoCaption, setPhotoCaption] = useState("")
   const [photoUploadedBy, setPhotoUploadedBy] = useState("")
+  const dialogRef = useModalA11y<HTMLDivElement>(onClose)
 
   const selectedDistNeed = needs.find((n) => n.id === distNeedId)
   const maxDistQty = selectedDistNeed ? selectedDistNeed.quantityRequired - selectedDistNeed.quantityFulfilled : 0
@@ -526,10 +548,10 @@ function UpdateStatusModal({
   ]
 
   return (
-    <div className="fixed inset-0 z-[1100] flex items-center justify-center bg-foreground/50 p-4 backdrop-blur-sm">
+    <div ref={dialogRef} className="fixed inset-0 z-[1100] flex items-center justify-center bg-foreground/50 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="incident-update-title">
       <div className="flex max-h-[85vh] w-full max-w-lg flex-col overflow-hidden rounded-xl bg-card shadow-2xl">
         <div className="flex items-center justify-between bg-primary px-4 py-3">
-          <h3 className="flex items-center gap-2 text-sm font-bold text-primary-foreground">
+          <h3 id="incident-update-title" className="flex items-center gap-2 text-sm font-bold text-primary-foreground">
             <RefreshCw className="h-4 w-4" />
             Update Penanganan
           </h3>
@@ -961,7 +983,7 @@ export default function IncidentDetail({ incident, onClose, onIncidentUpdate, on
 
   return (
     <>
-      <div className="flex h-full min-w-0 w-full flex-col overflow-hidden rounded-none bg-card shadow-lg md:w-[400px] md:rounded-xl">
+      <div className="flex h-full min-w-0 w-full flex-col overflow-hidden rounded-none bg-card shadow-lg md:w-[400px] md:rounded-xl" role="dialog" aria-modal="false" aria-labelledby="incident-detail-title">
         {/* Header */}
         <div className={cn("relative px-5 py-4", severity.bg)}>
           <button onClick={onClose} className="absolute right-3 top-3 rounded-lg bg-card/10 p-1.5 text-card transition-colors hover:bg-card/20" aria-label="Tutup detail">
@@ -971,7 +993,7 @@ export default function IncidentDetail({ incident, onClose, onIncidentUpdate, on
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-card/15">{getTypeIcon(incident.category)}</div>
             <div className="min-w-0 flex-1">
               <p className="text-xs font-medium text-card/80">{incident.id}</p>
-              <h2 className="break-words text-sm font-bold leading-tight text-card">{incident.title}</h2>
+              <h2 id="incident-detail-title" className="break-words text-sm font-bold leading-tight text-card">{incident.title}</h2>
             </div>
           </div>
           <div className="mt-3 flex items-center gap-2">
@@ -1157,34 +1179,35 @@ export default function IncidentDetail({ incident, onClose, onIncidentUpdate, on
                     <div className="flex flex-col items-center py-10 text-center"><ImageIcon className="mb-2 h-8 w-8 text-muted-foreground/40" /><p className="text-sm text-muted-foreground">Belum ada foto atau video</p></div>
                   ) : (
                     <div className="grid grid-cols-2 gap-2">
-                      {photos.map((photo) => (
-                        <button
+                      {photos.map((photo) => {
+                        const mediaLabel = photo.mediaType === "video" ? "Video kejadian" : "Foto kejadian"
+
+                        return (
+                        <div
                           key={photo.id}
-                          onClick={() => setSelectedPhoto(photo)}
                           className="group relative overflow-hidden rounded-lg border border-border transition-shadow hover:shadow-md"
                         >
                           <div className="relative h-28 w-full">
                             {photo.mediaType === "video" ? (
                               <ProtectedIncidentVideo photo={photo} className="h-full w-full object-cover transition-transform group-hover:scale-105" />
                             ) : (
-                              <Image
-                                src={photo.url}
-                                alt={photo.caption || "Foto kejadian"}
-                                fill
-                                sizes="(max-width: 640px) 50vw, 200px"
-                                className="object-cover transition-transform group-hover:scale-105"
-                                crossOrigin="anonymous"
-                                unoptimized
-                                loader={({ src }) => src}
-                              />
+                              <button
+                                type="button"
+                                onClick={() => setSelectedPhoto(photo)}
+                                className="block h-full w-full cursor-zoom-in text-left"
+                                aria-label={`Buka ${photo.caption || mediaLabel} dalam pratinjau`}
+                              >
+                                <SafeIncidentImage photo={photo} alt={photo.caption || mediaLabel} sizes="(max-width: 640px) 50vw, 200px" className="object-cover transition-transform group-hover:scale-105" />
+                              </button>
                             )}
                           </div>
                           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-foreground/70 to-transparent p-2">
-                            {photo.caption && <p className="text-[10px] font-medium leading-tight text-card">{photo.caption}</p>}
+                            <p className="text-[10px] font-medium leading-tight text-card">{photo.caption || mediaLabel}</p>
                             <p className="text-[9px] text-card/70">{formatShortDate(photo.uploadedAt)}</p>
                           </div>
-                        </button>
-                      ))}
+                        </div>
+                        )
+                      })}
                     </div>
                   )}
                 </div>

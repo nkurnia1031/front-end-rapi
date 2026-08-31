@@ -10,6 +10,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Checkbox } from "@/components/ui/checkbox"
 import { SearchableMemberSelect } from "@/components/searchable-member-select"
+import { useModalA11y } from "@/hooks/use-modal-a11y"
 import { X, Save, Trash2 } from "lucide-react"
 
 function asBoolean(value: unknown) {
@@ -211,6 +212,11 @@ export function ShelterForm({ shelter, onSubmit, onDelete, onClose, initialCoord
       setIsDeleting(false)
     }
   }
+
+  const deleteDialogRef = useModalA11y<HTMLDivElement>(
+    () => setDeleteConfirmOpen(false),
+    { enabled: deleteConfirmOpen },
+  )
 
   useEffect(() => {
     const focusFirst = window.setTimeout(() => {
@@ -433,7 +439,7 @@ export function ShelterForm({ shelter, onSubmit, onDelete, onClose, initialCoord
       </div>
       {deleteConfirmOpen && shelter && (
         <div className="fixed inset-0 z-[1200] flex items-center justify-center bg-foreground/50 p-4" role="presentation">
-          <div role="alertdialog" aria-modal="true" aria-labelledby="shelter-delete-title" aria-describedby="shelter-delete-description" className="w-full max-w-md rounded-xl border border-border bg-card p-5 shadow-2xl">
+          <div ref={deleteDialogRef} role="alertdialog" aria-modal="true" aria-labelledby="shelter-delete-title" aria-describedby="shelter-delete-description" className="w-full max-w-md rounded-xl border border-border bg-card p-5 shadow-2xl">
             <h2 id="shelter-delete-title" className="text-base font-bold text-foreground">Hapus Posko?</h2>
             <p id="shelter-delete-description" className="mt-2 text-sm text-muted-foreground"><span className="font-semibold text-foreground">{shelter.name}</span> akan dihapus dan tidak dapat dipulihkan.</p>
             <div className="mt-5 flex justify-end gap-2">

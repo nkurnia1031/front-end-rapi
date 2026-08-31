@@ -59,6 +59,7 @@ import { getIncidentService } from "@/api/IncidentApi"
 import { downloadIncidentReport } from "@/api/IncidentReportExportApi"
 import { IncidentImpactSummary } from "@/components/incident-impact-summary"
 import { cn } from "@/lib/utils"
+import { aggregateIncidentVictims } from "@/lib/incident-contract"
 
 // Chart configs
 const categoryChartConfig = {
@@ -303,15 +304,7 @@ export default function IncidentReport({ session }: IncidentReportProps) {
     const completedIncidents = filteredIncidents.filter((i) => i.status === "completed").length
     const criticalIncidents = filteredIncidents.filter((i) => i.severityLevel === "high").length
 
-    const totalVictims = filteredIncidents.reduce(
-      (acc, inc) => ({
-        affected: acc.affected + inc.victimsSummary.totalAffected,
-        evacuated: acc.evacuated + inc.victimsSummary.totalEvacuated,
-        injured: acc.injured + inc.victimsSummary.totalInjured,
-        deceased: acc.deceased + inc.victimsSummary.totalDeceased,
-      }),
-      { affected: 0, evacuated: 0, injured: 0, deceased: 0 }
-    )
+    const totalVictims = aggregateIncidentVictims(filteredIncidents)
 
     // Category breakdown
     const byCategory = INCIDENT_CATEGORIES.reduce(

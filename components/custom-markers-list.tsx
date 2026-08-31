@@ -109,7 +109,7 @@ export function CustomMarkersList({
 
           return (
             <TableRow key={marker.id}>
-              <TableCell className="text-xl">{markerType?.icon}</TableCell>
+              <TableCell className="text-xl">{markerType?.icon || "•"}</TableCell>
               <TableCell className="font-medium">{marker.title}</TableCell>
               <TableCell>
                 <span className="text-sm text-muted-foreground">
@@ -118,10 +118,10 @@ export function CustomMarkersList({
               </TableCell>
               <TableCell className="text-sm">
                 <div className="text-muted-foreground">
-                  {marker.location.city}, {marker.location.district}
+                  {marker.location?.city || "Kota belum tercatat"}, {marker.location?.district || "Kecamatan belum tercatat"}
                 </div>
                 <div className="text-xs text-muted-foreground">
-                  {formatCoordinate(marker.location.latitude)}, {formatCoordinate(marker.location.longitude)}
+                  {formatCoordinate(marker.location?.latitude)}, {formatCoordinate(marker.location?.longitude)}
                 </div>
               </TableCell>
               <TableCell>
@@ -229,7 +229,7 @@ export function CustomMarkersList({
 
       <div className="flex flex-col gap-3 rounded-lg border border-border bg-card px-3 py-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs text-muted-foreground">
-          Page {meta.page} of {meta.totalPages} · {meta.total} markers
+          Halaman {meta.page} dari {meta.totalPages} - {meta.total} marker
           {meta.limit === "all" && meta.allLimitedTo ? `, dibatasi ${meta.allLimitedTo} baris` : ""}
         </p>
         <div className="flex items-center gap-2">

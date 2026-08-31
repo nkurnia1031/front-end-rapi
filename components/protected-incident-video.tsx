@@ -12,9 +12,20 @@ interface ProtectedIncidentVideoProps {
   preload?: "none" | "metadata" | "auto"
 }
 
+interface VideoState {
+  key: string
+  src: string | null
+  poster?: string
+  status: "loading" | "ready" | "error"
+}
+
 export function ProtectedIncidentVideo({ photo, className, autoPlay, muted, preload = "metadata" }: ProtectedIncidentVideoProps) {
-  const [src, setSrc] = useState<string | null>(null)
-  const [poster, setPoster] = useState<string | undefined>()
+  const mediaKey = `${photo.id}:${photo.thumbnailUrl ?? ""}`
+  const [videoState, setVideoState] = useState<VideoState>(() => ({
+    key: mediaKey,
+    src: null,
+    status: "loading",
+  }))
 
   useEffect(() => {
     let disposed = false
@@ -28,10 +39,11 @@ export function ProtectedIncidentVideo({ photo, className, autoPlay, muted, prel
       if (disposed) return
       mediaUrl = URL.createObjectURL(media)
       if (thumbnail) posterUrl = URL.createObjectURL(thumbnail)
-      setSrc(mediaUrl)
-      setPoster(posterUrl)
+      setVideoState({ key: mediaKey, src: mediaUrl, poster: posterUrl, status: "ready" })
     }).catch(() => {
-      if (!disposed) setSrc(null)
+      if (!disposed) {
+        setVideoState({ key: mediaKey, src: null, status: "error" })
+      }
     })
 
     return () => {
@@ -39,9 +51,14 @@ export function ProtectedIncidentVideo({ photo, className, autoPlay, muted, prel
       if (mediaUrl) URL.revokeObjectURL(mediaUrl)
       if (posterUrl) URL.revokeObjectURL(posterUrl)
     }
-  }, [photo.id, photo.thumbnailUrl])
+  }, [mediaKey, photo.id, photo.thumbnailUrl])
 
-  if (!src) return <div className={className} role="status">Memuat video...</div>
+  const state = videoState.key === mediaKey
+    ? videoState
+    : { key: mediaKey, src: null, poster: undefined, status: "loading" as const }
 
-  return <video src={src} poster={poster} controls autoPlay={autoPlay} muted={muted} preload={preload} className={className} aria-label={photo.caption || "Video kejadian"} />
+  if (state.status === "loading") return <div className={className} role="status" aria-live="polite">Memuat video...</div>
+  if (state.status === "error" || !state.src) return <div className={className} role="alert">Video tidak dapat dimuat. Coba refresh data atau periksa akses media.</div>
+
+  return <video src={state.src} poster={state.poster} controls autoPlay={autoPlay} muted={muted} preload={preload} className={className} aria-label={photo.caption || "Video kejadian"} onError={() => setVideoState({ key: mediaKey, src: null, status: "error" })} />
 }

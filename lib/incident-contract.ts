@@ -1,4 +1,4 @@
-import type { IncidentLocation, VictimsSummary } from "@/types/entities"
+import type { Incident, IncidentLocation, VictimsSummary } from "@/types/entities"
 
 export const DEFAULT_INCIDENT_LOCATION: IncidentLocation = {
   province: "Riau",
@@ -36,12 +36,65 @@ export function incidentVictimsSummaryFromInput(
   input: Partial<VictimsSummary> = {},
   fallback: Partial<VictimsSummary> = {},
 ): VictimsSummary {
-  const defaults = { ...DEFAULT_INCIDENT_VICTIMS_SUMMARY, ...fallback }
+  const source = input ?? {}
+  const defaults = { ...DEFAULT_INCIDENT_VICTIMS_SUMMARY, ...(fallback ?? {}) }
 
   return {
-    totalAffected: input.totalAffected ?? defaults.totalAffected,
-    totalEvacuated: input.totalEvacuated ?? defaults.totalEvacuated,
-    totalInjured: input.totalInjured ?? defaults.totalInjured,
-    totalDeceased: input.totalDeceased ?? defaults.totalDeceased,
+    totalAffected: incidentCountFromInput(source.totalAffected, defaults.totalAffected),
+    totalEvacuated: incidentCountFromInput(source.totalEvacuated, defaults.totalEvacuated),
+    totalInjured: incidentCountFromInput(source.totalInjured, defaults.totalInjured),
+    totalDeceased: incidentCountFromInput(source.totalDeceased, defaults.totalDeceased),
   }
+}
+
+/**
+ * API/database drivers may serialize integer columns as strings. Keep counts
+ * numeric at the domain boundary so aggregation cannot concatenate strings.
+ * Invalid, missing, negative, or fractional counts are treated as zero or a
+ * non-negative integer respectively because these fields represent people.
+ */
+export function incidentCountFromInput(value: unknown, fallback = 0): number {
+  const candidate = value ?? fallback
+  const parsed = typeof candidate === "number"
+    ? candidate
+    : typeof candidate === "string" && candidate.trim() !== ""
+      ? Number(candidate)
+      : Number.NaN
+
+  if (!Number.isFinite(parsed)) return 0
+  return Math.max(0, Math.trunc(parsed))
+}
+
+export function normalizeIncident(input: Incident): Incident {
+  return {
+    ...input,
+    victimsSummary: incidentVictimsSummaryFromInput(input?.victimsSummary ?? {}),
+  }
+}
+
+export interface IncidentVictimTotals {
+  affected: number
+  evacuated: number
+  injured: number
+  deceased: number
+}
+
+export function aggregateIncidentVictims(
+  incidents: Array<Pick<Incident, "victimsSummary">>,
+): IncidentVictimTotals {
+  return incidents.reduce<IncidentVictimTotals>((totals, incident) => {
+    const summary = incidentVictimsSummaryFromInput(incident.victimsSummary ?? {})
+
+    return {
+      affected: totals.affected + summary.totalAffected,
+      evacuated: totals.evacuated + summary.totalEvacuated,
+      injured: totals.injured + summary.totalInjured,
+      deceased: totals.deceased + summary.totalDeceased,
+    }
+  }, {
+    affected: 0,
+    evacuated: 0,
+    injured: 0,
+    deceased: 0,
+  })
 }

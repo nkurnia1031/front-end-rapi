@@ -83,6 +83,7 @@ import { getPhotoService } from "@/api/PhotoApi"
 import { getVictimService } from "@/api/VictimApi"
 import { incidentLocationFromInput, incidentVictimsSummaryFromInput } from "@/lib/incident-contract"
 import { cn } from "@/lib/utils"
+import { useModalA11y } from "@/hooks/use-modal-a11y"
 import { ProtectedIncidentVideo } from "@/components/protected-incident-video"
 
 // =============================================
@@ -183,53 +184,9 @@ function getReportSubmitErrorMessage(error: unknown): string {
 }
 
 function useReportSubmodalA11y(onClose: () => void) {
-  const dialogRef = useRef<HTMLDivElement>(null)
-  const onCloseRef = useRef(onClose)
-
-  useEffect(() => {
-    onCloseRef.current = onClose
-  }, [onClose])
-
-  useEffect(() => {
-    const dialog = dialogRef.current
-    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null
-    if (!dialog) return
-
-    const focusableSelector = 'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'
-    const getFocusable = () => Array.from(dialog.querySelectorAll<HTMLElement>(focusableSelector)).filter((element) => element.offsetParent !== null)
-    const initialTarget = dialog.querySelector<HTMLElement>('input:not([disabled]), select:not([disabled]), textarea:not([disabled])') || getFocusable()[0]
-    initialTarget?.focus()
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        event.preventDefault()
-        event.stopPropagation()
-        onCloseRef.current()
-        return
-      }
-      if (event.key !== "Tab") return
-
-      const focusable = getFocusable()
-      if (focusable.length === 0) return
-      const first = focusable[0]
-      const last = focusable[focusable.length - 1]
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault()
-        last.focus()
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault()
-        first.focus()
-      }
-    }
-
-    dialog.addEventListener("keydown", handleKeyDown)
-    return () => {
-      dialog.removeEventListener("keydown", handleKeyDown)
-      previousFocus?.focus()
-    }
-  }, [])
-
-  return dialogRef
+  return useModalA11y<HTMLDivElement>(onClose, {
+    initialFocusSelector: 'input:not([disabled]), select:not([disabled]), textarea:not([disabled])',
+  })
 }
 
 // =============================================
@@ -775,6 +732,12 @@ export default function ReportForm({
     onClose()
   }
 
+  const reportDialogRef = useModalA11y<HTMLDivElement>(handleRequestClose)
+  const closeConfirmRef = useModalA11y<HTMLDivElement>(
+    () => setShowCloseConfirm(false),
+    { enabled: showCloseConfirm },
+  )
+
   const removeRepeatableItem = (label: string, remove: () => void) => {
     if (!window.confirm(`Hapus ${label} yang sudah diisi?`)) return
     remove()
@@ -950,7 +913,14 @@ export default function ReportForm({
   return (
     <>
       <div className="fixed inset-0 z-[1000] flex items-center justify-center bg-foreground/50 p-0 backdrop-blur-sm sm:p-4">
-        <div className="flex min-h-[100dvh] max-h-[100dvh] w-full max-w-xl flex-col overflow-hidden rounded-none bg-card shadow-2xl sm:min-h-0 sm:max-h-[90vh] sm:rounded-2xl">
+        <div
+          ref={reportDialogRef}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="report-form-title"
+          aria-describedby="report-form-description"
+          className="flex min-h-[100dvh] max-h-[100dvh] w-full max-w-xl flex-col overflow-hidden rounded-none bg-card shadow-2xl sm:min-h-0 sm:max-h-[90vh] sm:rounded-2xl"
+        >
           {/* Header */}
           <div className="flex items-center justify-between bg-primary px-5 py-4">
             <div className="flex items-center gap-3">
@@ -958,8 +928,8 @@ export default function ReportForm({
                 <AlertTriangle className="h-5 w-5 text-primary-foreground" />
               </div>
               <div>
-                <h2 className="text-base font-bold text-primary-foreground">{isEdit ? "Edit Laporan Kejadian" : "Lapor Kejadian"}</h2>
-                <p className="text-xs text-primary-foreground/70">{isEdit ? "Perbarui data tanpa menghapus related yang tidak diubah" : "RAPI Kota Dumai"}</p>
+                <h2 id="report-form-title" className="text-base font-bold text-primary-foreground">{isEdit ? "Edit Laporan Kejadian" : "Lapor Kejadian"}</h2>
+                <p id="report-form-description" className="text-xs text-primary-foreground/70">{isEdit ? "Perbarui data tanpa menghapus related yang tidak diubah" : "RAPI Kota Dumai"}</p>
               </div>
             </div>
             <button type="button" onClick={handleRequestClose} disabled={isSubmitting} className="rounded-lg p-1.5 text-primary-foreground/70 transition-colors hover:bg-primary-foreground/10 hover:text-primary-foreground disabled:opacity-50" aria-label="Tutup form">
@@ -1524,10 +1494,17 @@ export default function ReportForm({
       {(showFacilityModal || editingFacilityIndex !== null) && <AddFacilityModal initial={editingFacilityIndex !== null ? damagedFacilities[editingFacilityIndex] : undefined} onSave={(item) => { setDamagedFacilities((previous) => editingFacilityIndex === null ? [...previous, item] : previous.map((row, index) => index === editingFacilityIndex ? item : row)); setIsDirty(true); setShowFacilityModal(false); setEditingFacilityIndex(null) }} onClose={() => { setShowFacilityModal(false); setEditingFacilityIndex(null) }} />}
       {(showLivelihoodModal || editingLivelihoodIndex !== null) && <AddLivelihoodModal initial={editingLivelihoodIndex !== null ? impactedLivelihoods[editingLivelihoodIndex] : undefined} onSave={(item) => { setImpactedLivelihoods((previous) => editingLivelihoodIndex === null ? [...previous, item] : previous.map((row, index) => index === editingLivelihoodIndex ? item : row)); setIsDirty(true); setShowLivelihoodModal(false); setEditingLivelihoodIndex(null) }} onClose={() => { setShowLivelihoodModal(false); setEditingLivelihoodIndex(null) }} />}
       {showCloseConfirm && (
-        <div className="fixed inset-0 z-[1200] flex items-center justify-center bg-foreground/50 p-4" role="dialog" aria-modal="true" aria-labelledby="report-close-title">
+        <div
+          ref={closeConfirmRef}
+          className="fixed inset-0 z-[1200] flex items-center justify-center bg-foreground/50 p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="report-close-title"
+          aria-describedby="report-close-description"
+        >
           <div className="w-full max-w-sm rounded-xl border border-border bg-card p-5 shadow-2xl">
             <h3 id="report-close-title" className="text-sm font-bold text-foreground">Buang perubahan laporan?</h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Isian dan lampiran yang belum dikirim akan hilang jika form ditutup.</p>
+            <p id="report-close-description" className="mt-2 text-sm leading-relaxed text-muted-foreground">Isian dan lampiran yang belum dikirim akan hilang jika form ditutup.</p>
             <div className="mt-4 flex gap-2">
               <button type="button" onClick={() => setShowCloseConfirm(false)} className="flex-1 rounded-lg border border-border px-3 py-2 text-sm font-medium text-foreground hover:bg-muted">Tetap di sini</button>
               <button type="button" onClick={onClose} className="flex-1 rounded-lg bg-destructive px-3 py-2 text-sm font-semibold text-destructive-foreground hover:bg-destructive/90">Buang perubahan</button>
