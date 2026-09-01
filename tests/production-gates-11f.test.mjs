@@ -14,6 +14,7 @@ const readRepoFile = (path) => readFile(new URL(path, import.meta.url), "utf8")
 const impactSource = await readRepoFile("../../api-server/app/IncidentImpact.php")
 const reportsSource = await readRepoFile("../../api-server/app/Controller/IncidentReportsController.php")
 const mediaSource = await readRepoFile("../../api-server/app/Controller/IncidentMediaController.php")
+const photosSource = await readRepoFile("../../api-server/app/Controller/PhotosController.php")
 const statusSource = await readRepoFile("../../api-server/app/Controller/IncidentStatusController.php")
 const incidentsSource = await readRepoFile("../../api-server/app/Controller/IncidentsController.php")
 const controllerSource = await readRepoFile("../../api-server/app/Controller.php")
@@ -60,6 +61,9 @@ test("incident edit preserves condition history and reconciles removed primary m
   assert.match(mutationSource, /preserveConditionHistory/)
   assert.match(mutationSource, /photoService\.delete/)
   assert.match(mutationSource, /primaryPhotoUrl !== \(incident\.photoUrl \|\| \"\"\)/)
+  assert.match(photosSource, /public function afterDelete\(\$data, \$model\)/)
+  assert.match(photosSource, /removeStoredMedia/)
+  assert.match(photosSource, /rapi-private-media/)
 })
 
 test("incident detail tolerates legacy string coordinates", () => {
@@ -71,11 +75,11 @@ test("incident detail tolerates legacy string coordinates", () => {
   assert.doesNotMatch(detailSource, /incident\.location\.longitude\.toFixed\(/)
 })
 
-test("11F media gate uses private storage, signature checks, and bounded video metadata", () => {
+test("11F media gate uses shared-host-compatible private storage and signature checks", () => {
   assert.match(reportsSource, /MAX_VIDEO_BYTES = 52428800/)
-  assert.match(reportsSource, /MAX_VIDEO_SECONDS = 120/)
-  assert.match(reportsSource, /ffprobe/)
-  assert.match(reportsSource, /ffmpeg/)
+  assert.match(reportsSource, /hasValidMediaSignature/)
+  assert.doesNotMatch(reportsSource, /ffprobe|ffmpeg|clamscan|shell_exec|exec\(/i)
+  assert.doesNotMatch(reportsSource, /MAX_VIDEO_SECONDS/)
   assert.match(reportsSource, /rapi-private-media/)
   assert.match(mediaSource, /public function Stream/)
   assert.match(mediaSource, /normalizeUploadedFile/)
@@ -127,4 +131,13 @@ test("report opens with all data, exposes search, and shows applied filter conte
   assert.match(incidentReportSource, /appliedFilterSummary/)
   assert.match(incidentReportSource, /q: filters\.q \|\| undefined/)
   assert.match(incidentReportSource, /q: exportFilters\.q \|\| undefined/)
+})
+
+test("report charts keep accessible names and readable legend text", () => {
+  assert.match(incidentReportSource, /function renderPieLabel\(/)
+  assert.match(incidentReportSource, /ChartLegendContent/)
+  assert.match(incidentReportSource, /title="Distribusi jenis kejadian"/)
+  assert.match(incidentReportSource, /title="Distribusi tingkat keparahan"/)
+  assert.match(incidentReportSource, /aria-label=\{`\$\{entry\.name\}: \$\{entry\.value\.toLocaleString\(\)\} kejadian`\}/)
+  assert.match(incidentReportSource, /aria-hidden="true"/)
 })

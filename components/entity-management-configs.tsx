@@ -729,7 +729,7 @@ export function IncidentsManagement() {
       createLabel="Buat Kejadian"
       updateLabel="Perbarui Kejadian"
       canDelete
-      renderDetail={(row, onClose, onUpdated) => <IncidentDetailView incident={row} onClose={onClose} onUpdated={onUpdated} />}
+      renderDetail={(row, _onClose, onUpdated) => <IncidentDetailView incident={row} onUpdated={onUpdated} />}
     />
   )
 }

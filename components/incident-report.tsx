@@ -19,6 +19,7 @@ import {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
+  ChartLegendContent,
   type ChartConfig,
 } from "@/components/ui/chart"
 import {
@@ -191,6 +192,34 @@ function ChartSummary({ children }: { children: ReactNode }) {
 
 function ChartEmptyState({ children = "Tidak ada data untuk rentang/filter ini." }: { children?: ReactNode }) {
   return <div className="flex h-[250px] items-center justify-center text-center text-sm text-muted-foreground" role="status">{children}</div>
+}
+
+function renderPieLabel({
+  name,
+  percent,
+  x,
+  y,
+  textAnchor,
+}: {
+  name?: string | number
+  percent?: number
+  x?: number
+  y?: number
+  textAnchor?: "end" | "start" | "middle" | "inherit"
+}) {
+  return (
+    <text
+      x={x}
+      y={y}
+      textAnchor={textAnchor}
+      fill="#1f2937"
+      fontSize={12}
+      dominantBaseline="middle"
+      aria-hidden="true"
+    >
+      {name} ({((percent || 0) * 100).toFixed(0)}%)
+    </text>
+  )
 }
 
 export default function IncidentReport({ session }: IncidentReportProps) {
@@ -687,7 +716,7 @@ export default function IncidentReport({ session }: IncidentReportProps) {
         {showFilters && (
           <div className="mb-6 rounded-xl border border-border bg-card p-4">
             <div className="mb-4 flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-foreground">Filter Data</h3>
+              <h2 className="text-sm font-semibold text-foreground">Filter Data</h2>
               {hasActiveFilters && (
                 <button
                   type="button"
@@ -895,7 +924,7 @@ export default function IncidentReport({ session }: IncidentReportProps) {
 
         {/* Victim Summary */}
         <div className="mb-6 rounded-xl border border-border bg-card p-4">
-          <h3 className="mb-4 text-sm font-bold text-foreground">Ringkasan Korban</h3>
+          <h2 className="mb-4 text-sm font-bold text-foreground">Ringkasan Korban</h2>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
             <div className="rounded-lg bg-indigo-50 p-3 text-center">
               <p className="text-2xl font-bold text-indigo-700">{stats.totalVictims.affected.toLocaleString()}</p>
@@ -903,11 +932,11 @@ export default function IncidentReport({ session }: IncidentReportProps) {
             </div>
             <div className="rounded-lg bg-amber-50 p-3 text-center">
               <p className="text-2xl font-bold text-amber-700">{stats.totalVictims.evacuated.toLocaleString()}</p>
-              <p className="text-xs text-amber-600">Dievakuasi</p>
+              <p className="text-xs text-amber-700">Dievakuasi</p>
             </div>
             <div className="rounded-lg bg-red-50 p-3 text-center">
               <p className="text-2xl font-bold text-red-700">{stats.totalVictims.injured.toLocaleString()}</p>
-              <p className="text-xs text-red-600">Luka-luka</p>
+              <p className="text-xs text-red-700">Luka-luka</p>
             </div>
             <div className="rounded-lg bg-gray-100 p-3 text-center">
               <p className="text-2xl font-bold text-gray-800">{stats.totalVictims.deceased.toLocaleString()}</p>
@@ -920,10 +949,13 @@ export default function IncidentReport({ session }: IncidentReportProps) {
         <div className="mb-6 grid gap-6 lg:grid-cols-2">
           {/* Category Distribution Pie Chart */}
           <div className="rounded-xl border border-border bg-card p-4">
-            <h3 className="mb-4 text-sm font-bold text-foreground">Distribusi Jenis Kejadian</h3>
+            <h2 className="mb-4 text-sm font-bold text-foreground">Distribusi Jenis Kejadian</h2>
             {categoryChartData.length > 0 ? (
               <ChartContainer config={categoryChartConfig} className="mx-auto h-[250px] w-full">
-                <PieChart>
+                <PieChart
+                  title="Distribusi jenis kejadian"
+                  desc="Perbandingan jumlah kejadian berdasarkan jenis kejadian pada filter aktif."
+                >
                   <ChartTooltip content={<ChartTooltipContent />} />
                   <Pie
                     data={categoryChartData}
@@ -934,14 +966,18 @@ export default function IncidentReport({ session }: IncidentReportProps) {
                     outerRadius={80}
                     innerRadius={40}
                     paddingAngle={2}
-                    label={({ name, percent }) => `${name} (${(percent * 100).toFixed(0)}%)`}
+                    label={renderPieLabel}
                     labelLine={false}
                   >
                     {categoryChartData.map((entry, index) => (
-                      <Cell key={`cell-${index}`} fill={entry.fill} />
+                      <Cell
+                        key={`cell-${index}`}
+                        fill={entry.fill}
+                        aria-label={`${entry.name}: ${entry.value.toLocaleString()} kejadian`}
+                      />
                     ))}
                   </Pie>
-                  <Legend />
+                  <Legend content={<ChartLegendContent />} />
                 </PieChart>
               </ChartContainer>
             ) : (
@@ -952,10 +988,13 @@ export default function IncidentReport({ session }: IncidentReportProps) {
 
           {/* Severity Distribution */}
           <div className="rounded-xl border border-border bg-card p-4">
-            <h3 className="mb-4 text-sm font-bold text-foreground">Distribusi Tingkat Keparahan</h3>
+            <h2 className="mb-4 text-sm font-bold text-foreground">Distribusi Tingkat Keparahan</h2>
             {severityChartData.length > 0 ? (
               <ChartContainer config={severityChartConfig} className="mx-auto h-[250px] w-full">
-                <PieChart>
+                <PieChart
+                  title="Distribusi tingkat keparahan"
+                  desc="Perbandingan jumlah kejadian berdasarkan tingkat keparahan pada filter aktif."
+                >
                   <ChartTooltip content={<ChartTooltipContent />} />
                   <Pie
                     data={severityChartData}
@@ -966,14 +1005,18 @@ export default function IncidentReport({ session }: IncidentReportProps) {
                     outerRadius={80}
                     innerRadius={40}
                     paddingAngle={2}
-                    label={({ name, percent }) => `${name} (${(percent * 100).toFixed(0)}%)`}
+                    label={renderPieLabel}
                     labelLine={false}
                   >
                     {severityChartData.map((entry, index) => (
-                      <Cell key={`cell-${index}`} fill={entry.fill} />
+                      <Cell
+                        key={`cell-${index}`}
+                        fill={entry.fill}
+                        aria-label={`${entry.name}: ${entry.value.toLocaleString()} kejadian`}
+                      />
                     ))}
                   </Pie>
-                  <Legend />
+                  <Legend content={<ChartLegendContent />} />
                 </PieChart>
               </ChartContainer>
             ) : (
@@ -984,10 +1027,15 @@ export default function IncidentReport({ session }: IncidentReportProps) {
 
           {/* Status Bar Chart */}
           <div className="rounded-xl border border-border bg-card p-4">
-            <h3 className="mb-4 text-sm font-bold text-foreground">Status Penanganan</h3>
+            <h2 className="mb-4 text-sm font-bold text-foreground">Status Penanganan</h2>
             {stats.totalIncidents > 0 ? (
               <ChartContainer config={statusChartConfig} className="h-[250px] w-full">
-                <BarChart data={statusChartData} layout="vertical">
+                <BarChart
+                  data={statusChartData}
+                  layout="vertical"
+                  title="Status penanganan kejadian"
+                  desc="Jumlah kejadian pada setiap status penanganan untuk filter aktif."
+                >
                   <CartesianGrid strokeDasharray="3 3" horizontal={true} vertical={false} />
                   <XAxis type="number" />
                   <YAxis dataKey="name" type="category" width={100} tick={{ fontSize: 12 }} />
@@ -1007,13 +1055,18 @@ export default function IncidentReport({ session }: IncidentReportProps) {
 
           {/* District Distribution */}
           <div className="rounded-xl border border-border bg-card p-4">
-            <h3 className="mb-4 text-sm font-bold text-foreground">Kejadian per Kecamatan</h3>
+            <h2 className="mb-4 text-sm font-bold text-foreground">Kejadian per Kecamatan</h2>
             {districtChartData.length > 0 ? (
               <ChartContainer
                 config={{ count: { label: "Kejadian", color: "#6366f1" } }}
                 className="h-[250px] w-full"
               >
-                <BarChart data={districtChartData} layout="vertical">
+                <BarChart
+                  data={districtChartData}
+                  layout="vertical"
+                  title="Kejadian per kecamatan"
+                  desc="Sepuluh kecamatan dengan jumlah kejadian terbanyak pada filter aktif."
+                >
                   <CartesianGrid strokeDasharray="3 3" horizontal={true} vertical={false} />
                   <XAxis type="number" />
                   <YAxis dataKey="district" type="category" width={100} tick={{ fontSize: 11 }} />
@@ -1030,13 +1083,17 @@ export default function IncidentReport({ session }: IncidentReportProps) {
 
         {/* Timeline Chart */}
         <div className="mb-6 rounded-xl border border-border bg-card p-4">
-          <h3 className="mb-4 text-sm font-bold text-foreground">Tren Kejadian (jumlah per hari)</h3>
+          <h2 className="mb-4 text-sm font-bold text-foreground">Tren Kejadian (jumlah per hari)</h2>
           {timelineChartData.length > 1 ? (
             <ChartContainer
               config={{ incidents: { label: "Kejadian", color: "#3b82f6" } }}
               className="h-[250px] w-full"
             >
-              <AreaChart data={timelineChartData}>
+              <AreaChart
+                data={timelineChartData}
+                title="Tren kejadian per hari"
+                desc="Perubahan jumlah kejadian per hari pada filter aktif."
+              >
                 <CartesianGrid strokeDasharray="3 3" />
                 <XAxis dataKey="date" tick={{ fontSize: 11 }} />
                 <YAxis />
@@ -1062,7 +1119,7 @@ export default function IncidentReport({ session }: IncidentReportProps) {
         {/* Detailed Incident List */}
         <div className="rounded-xl border border-border bg-card">
           <div className="flex items-center justify-between border-b border-border px-4 py-3">
-            <h3 className="text-sm font-bold text-foreground">Daftar Kejadian</h3>
+            <h2 className="text-sm font-bold text-foreground">Daftar Kejadian</h2>
             <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-medium text-muted-foreground">
               {filteredIncidents.length} kejadian
             </span>
@@ -1074,7 +1131,7 @@ export default function IncidentReport({ session }: IncidentReportProps) {
                 <p className="text-sm text-muted-foreground">
                   {loadError ? "Data laporan belum dapat dimuat." : hasActiveFilters ? "Tidak ada kejadian pada filter aktif." : "Belum ada data kejadian."}
                 </p>
-                <p className="text-xs text-muted-foreground/60">
+                <p className="text-xs text-muted-foreground">
                   {hasActiveFilters ? "Coba reset filter atau pilih rentang tanggal lain." : "Kejadian baru akan tampil setelah tersedia."}
                 </p>
                 {hasActiveFilters && (
@@ -1171,7 +1228,7 @@ export default function IncidentReport({ session }: IncidentReportProps) {
         <div className="mt-6 rounded-xl border border-primary/20 bg-primary/5 p-4">
           <div className="mb-3 flex items-center gap-2">
             <Shield className="h-5 w-5 text-primary" />
-            <h3 className="text-sm font-bold text-foreground">Insight untuk Pengambil Kebijakan</h3>
+            <h2 className="text-sm font-bold text-foreground">Insight untuk Pengambil Kebijakan</h2>
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {/* Most Common Incident Type */}
@@ -1200,15 +1257,15 @@ export default function IncidentReport({ session }: IncidentReportProps) {
               <div className="flex items-center gap-2">
                 <p className="text-sm font-semibold text-foreground">{responseRate}%</p>
                 {responseRate >= 70 ? (
-                  <span className="flex items-center gap-0.5 text-xs text-emerald-600">
+                  <span className="flex items-center gap-0.5 text-xs text-emerald-700">
                     <TrendingUp className="h-3 w-3" /> Baik
                   </span>
                 ) : responseRate >= 40 ? (
-                  <span className="flex items-center gap-0.5 text-xs text-amber-600">
+                  <span className="flex items-center gap-0.5 text-xs text-amber-700">
                     <Minus className="h-3 w-3" /> Sedang
                   </span>
                 ) : (
-                  <span className="flex items-center gap-0.5 text-xs text-red-600">
+                  <span className="flex items-center gap-0.5 text-xs text-red-700">
                     <TrendingDown className="h-3 w-3" /> Perlu Perbaikan
                   </span>
                 )}
@@ -1220,9 +1277,9 @@ export default function IncidentReport({ session }: IncidentReportProps) {
             {/* Critical Situations */}
             {stats.criticalIncidents > 0 && (
               <div className="rounded-lg border border-red-200 bg-red-50 p-3">
-                <p className="text-xs text-red-600">Perlu Perhatian Segera</p>
+                <p className="text-xs text-red-700">Perlu Perhatian Segera</p>
                 <p className="text-sm font-semibold text-red-700">{stats.criticalIncidents} Kejadian Kritis</p>
-                <p className="text-xs text-red-600">Tingkat keparahan tinggi yang belum selesai</p>
+                <p className="text-xs text-red-700">Tingkat keparahan tinggi yang belum selesai</p>
               </div>
             )}
             {/* Evacuation Status */}
@@ -1238,11 +1295,11 @@ export default function IncidentReport({ session }: IncidentReportProps) {
             {/* Casualties Summary */}
             {(stats.totalVictims.injured > 0 || stats.totalVictims.deceased > 0) && (
               <div className="rounded-lg border border-amber-200 bg-amber-50 p-3">
-                <p className="text-xs text-amber-600">Korban</p>
+                <p className="text-xs text-amber-700">Korban</p>
                 <p className="text-sm font-semibold text-amber-700">
                   {stats.totalVictims.injured} luka, {stats.totalVictims.deceased} meninggal
                 </p>
-                <p className="text-xs text-amber-600">Perlu penanganan medis dan dukungan</p>
+                <p className="text-xs text-amber-700">Perlu penanganan medis dan dukungan</p>
               </div>
             )}
           </div>

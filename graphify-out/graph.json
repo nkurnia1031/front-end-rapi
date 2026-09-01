@@ -10,8 +10,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "api_activitylogapi",
-      "community": 22,
-      "community_name": "incident-detail.tsx",
+      "community": 21,
+      "community_name": "ActivityLog",
       "norm_label": "activitylogapi.ts"
     },
     {
@@ -21,8 +21,8 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "api_activitylogapi_activitylogrepository",
-      "community": 46,
-      "community_name": "Need",
+      "community": 21,
+      "community_name": "ActivityLog",
       "norm_label": "activitylogrepository"
     },
     {
@@ -32,8 +32,8 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "api_activitylogapi_activitylogrepository_constructor",
-      "community": 46,
-      "community_name": "Need",
+      "community": 21,
+      "community_name": "ActivityLog",
       "norm_label": ".constructor()"
     },
     {
@@ -43,8 +43,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "api_activitylogapi_activitylogrepository_getbyincidentid",
-      "community": 46,
-      "community_name": "Need",
+      "community": 21,
+      "community_name": "ActivityLog",
       "norm_label": ".getbyincidentid()"
     },
     {
@@ -54,8 +54,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "api_activitylogapi_activitylogrepository_getbytype",
-      "community": 46,
-      "community_name": "Need",
+      "community": 21,
+      "community_name": "ActivityLog",
       "norm_label": ".getbytype()"
     },
     {
@@ -65,8 +65,8 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "api_activitylogapi_activitylogservice",
-      "community": 46,
-      "community_name": "Need",
+      "community": 21,
+      "community_name": "ActivityLog",
       "norm_label": "activitylogservice"
     },
     {
@@ -76,8 +76,8 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "api_activitylogapi_activitylogservice_constructor",
-      "community": 46,
-      "community_name": "Need",
+      "community": 21,
+      "community_name": "ActivityLog",
       "norm_label": ".constructor()"
     },
     {
@@ -87,8 +87,8 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "api_activitylogapi_activitylogservice_getbyincidentid",
-      "community": 46,
-      "community_name": "Need",
+      "community": 21,
+      "community_name": "ActivityLog",
       "norm_label": ".getbyincidentid()"
     },
     {
@@ -98,8 +98,8 @@
       "source_location": "L31",
       "_origin": "ast",
       "id": "api_activitylogapi_activitylogservice_getbytype",
-      "community": 46,
-      "community_name": "Need",
+      "community": 21,
+      "community_name": "ActivityLog",
       "norm_label": ".getbytype()"
     },
     {
@@ -109,8 +109,8 @@
       "source_location": "L35",
       "_origin": "ast",
       "id": "api_activitylogapi_activitylogservice_getcountbyincident",
-      "community": 46,
-      "community_name": "Need",
+      "community": 21,
+      "community_name": "ActivityLog",
       "norm_label": ".getcountbyincident()"
     },
     {
@@ -132,7 +132,7 @@
       "_origin": "ast",
       "id": "api_authservice",
       "community": 19,
-      "community_name": "BaseApi.ts",
+      "community_name": "AuthService.ts",
       "norm_label": "authservice.ts"
     },
     {
@@ -143,7 +143,7 @@
       "_origin": "ast",
       "id": "api_authservice_loginpayload",
       "community": 19,
-      "community_name": "BaseApi.ts",
+      "community_name": "AuthService.ts",
       "norm_label": "loginpayload"
     },
     {
@@ -165,7 +165,7 @@
       "_origin": "ast",
       "id": "api_authservice_decodejwtpayload",
       "community": 19,
-      "community_name": "BaseApi.ts",
+      "community_name": "AuthService.ts",
       "norm_label": "decodejwtpayload()"
     },
     {
@@ -176,7 +176,7 @@
       "_origin": "ast",
       "id": "api_authservice_normalizeloginpayload",
       "community": 19,
-      "community_name": "BaseApi.ts",
+      "community_name": "AuthService.ts",
       "norm_label": "normalizeloginpayload()"
     },
     {
@@ -187,7 +187,7 @@
       "_origin": "ast",
       "id": "api_authservice_authservice",
       "community": 19,
-      "community_name": "BaseApi.ts",
+      "community_name": "AuthService.ts",
       "norm_label": "authservice"
     },
     {
@@ -198,7 +198,7 @@
       "_origin": "ast",
       "id": "api_authservice_authservice_constructor",
       "community": 19,
-      "community_name": "BaseApi.ts",
+      "community_name": "AuthService.ts",
       "norm_label": ".constructor()"
     },
     {
@@ -220,7 +220,7 @@
       "_origin": "ast",
       "id": "api_authservice_authservice_notify",
       "community": 19,
-      "community_name": "BaseApi.ts",
+      "community_name": "AuthService.ts",
       "norm_label": ".notify()"
     },
     {
@@ -231,7 +231,7 @@
       "_origin": "ast",
       "id": "api_authservice_authservice_readstoredsession",
       "community": 19,
-      "community_name": "BaseApi.ts",
+      "community_name": "AuthService.ts",
       "norm_label": ".readstoredsession()"
     },
     {
@@ -242,7 +242,7 @@
       "_origin": "ast",
       "id": "api_authservice_authservice_setsession",
       "community": 19,
-      "community_name": "BaseApi.ts",
+      "community_name": "AuthService.ts",
       "norm_label": ".setsession()"
     },
     {
@@ -253,7 +253,7 @@
       "_origin": "ast",
       "id": "api_authservice_authservice_refreshsession",
       "community": 19,
-      "community_name": "BaseApi.ts",
+      "community_name": "AuthService.ts",
       "norm_label": ".refreshsession()"
     },
     {
@@ -264,7 +264,7 @@
       "_origin": "ast",
       "id": "api_authservice_authservice_login",
       "community": 19,
-      "community_name": "BaseApi.ts",
+      "community_name": "AuthService.ts",
       "norm_label": ".login()"
     },
     {
@@ -275,7 +275,7 @@
       "_origin": "ast",
       "id": "api_authservice_authservice_logout",
       "community": 19,
-      "community_name": "BaseApi.ts",
+      "community_name": "AuthService.ts",
       "norm_label": ".logout()"
     },
     {
@@ -285,8 +285,8 @@
       "source_location": "L205",
       "_origin": "ast",
       "id": "api_authservice_authservice_getsession",
-      "community": 19,
-      "community_name": "BaseApi.ts",
+      "community": 12,
+      "community_name": "AuthSession",
       "norm_label": ".getsession()"
     },
     {
@@ -297,7 +297,7 @@
       "_origin": "ast",
       "id": "api_authservice_authservice_isloggedin",
       "community": 19,
-      "community_name": "BaseApi.ts",
+      "community_name": "AuthService.ts",
       "norm_label": ".isloggedin()"
     },
     {
@@ -308,7 +308,7 @@
       "_origin": "ast",
       "id": "api_authservice_authservice_isadmin",
       "community": 19,
-      "community_name": "BaseApi.ts",
+      "community_name": "AuthService.ts",
       "norm_label": ".isadmin()"
     },
     {
@@ -319,7 +319,7 @@
       "_origin": "ast",
       "id": "api_authservice_authservice_ismember",
       "community": 19,
-      "community_name": "BaseApi.ts",
+      "community_name": "AuthService.ts",
       "norm_label": ".ismember()"
     },
     {
@@ -341,7 +341,7 @@
       "_origin": "ast",
       "id": "api_authservice_authservice_getcurrentmember",
       "community": 19,
-      "community_name": "BaseApi.ts",
+      "community_name": "AuthService.ts",
       "norm_label": ".getcurrentmember()"
     },
     {
@@ -352,7 +352,7 @@
       "_origin": "ast",
       "id": "api_authservice_authservice_withlinkedmember",
       "community": 19,
-      "community_name": "BaseApi.ts",
+      "community_name": "AuthService.ts",
       "norm_label": ".withlinkedmember()"
     },
     {
@@ -363,7 +363,7 @@
       "_origin": "ast",
       "id": "api_authservice_authservice_isusingdefaultsession",
       "community": 19,
-      "community_name": "BaseApi.ts",
+      "community_name": "AuthService.ts",
       "norm_label": ".isusingdefaultsession()"
     },
     {
@@ -374,7 +374,7 @@
       "_origin": "ast",
       "id": "api_authservice_authservice_isdefaultsessionenabled",
       "community": 19,
-      "community_name": "BaseApi.ts",
+      "community_name": "AuthService.ts",
       "norm_label": ".isdefaultsessionenabled()"
     },
     {
@@ -384,7 +384,7 @@
       "source_location": "L256",
       "_origin": "ast",
       "id": "api_authservice_authservice_registeruser",
-      "community": 19,
+      "community": 31,
       "community_name": "BaseApi.ts",
       "norm_label": ".registeruser()"
     },
@@ -396,7 +396,7 @@
       "_origin": "ast",
       "id": "api_authservice_authservice_getallmembers",
       "community": 19,
-      "community_name": "BaseApi.ts",
+      "community_name": "AuthService.ts",
       "norm_label": ".getallmembers()"
     },
     {
@@ -406,8 +406,8 @@
       "source_location": "L290",
       "_origin": "ast",
       "id": "api_authservice_getauthservice",
-      "community": 57,
-      "community_name": "getAuthService",
+      "community": 28,
+      "community_name": "useAuth",
       "norm_label": "getauthservice()"
     },
     {
@@ -417,7 +417,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "api_baseapi",
-      "community": 19,
+      "community": 31,
       "community_name": "BaseApi.ts",
       "norm_label": "baseapi.ts"
     },
@@ -440,7 +440,7 @@
       "_origin": "ast",
       "id": "api_baseapi_getbffbaseurl",
       "community": 31,
-      "community_name": "IncidentReportExportApi.ts",
+      "community_name": "BaseApi.ts",
       "norm_label": "getbffbaseurl()"
     },
     {
@@ -451,7 +451,7 @@
       "_origin": "ast",
       "id": "api_baseapi_getloginapipath",
       "community": 19,
-      "community_name": "BaseApi.ts",
+      "community_name": "AuthService.ts",
       "norm_label": "getloginapipath()"
     },
     {
@@ -461,7 +461,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "api_baseapi_getauthtoken",
-      "community": 19,
+      "community": 31,
       "community_name": "BaseApi.ts",
       "norm_label": "getauthtoken()"
     },
@@ -473,7 +473,7 @@
       "_origin": "ast",
       "id": "api_baseapi_setauthtoken",
       "community": 19,
-      "community_name": "BaseApi.ts",
+      "community_name": "AuthService.ts",
       "norm_label": "setauthtoken()"
     },
     {
@@ -582,8 +582,8 @@
       "source_location": "L52",
       "_origin": "ast",
       "id": "api_baseapi_listqueryparams",
-      "community": 49,
-      "community_name": "LogApi.ts",
+      "community": 6,
+      "community_name": "disaster-map.tsx",
       "norm_label": "listqueryparams"
     },
     {
@@ -604,8 +604,8 @@
       "source_location": "L70",
       "_origin": "ast",
       "id": "api_baseapi_listresult",
-      "community": 49,
-      "community_name": "LogApi.ts",
+      "community": 6,
+      "community_name": "disaster-map.tsx",
       "norm_label": "listresult"
     },
     {
@@ -637,7 +637,7 @@
       "source_location": "L87",
       "_origin": "ast",
       "id": "api_baseapi_apirequesterror",
-      "community": 19,
+      "community": 31,
       "community_name": "BaseApi.ts",
       "norm_label": "apirequesterror"
     },
@@ -648,7 +648,7 @@
       "source_location": "L91",
       "_origin": "ast",
       "id": "api_baseapi_apirequesterror_constructor",
-      "community": 19,
+      "community": 31,
       "community_name": "BaseApi.ts",
       "norm_label": ".constructor()"
     },
@@ -659,7 +659,7 @@
       "source_location": "L99",
       "_origin": "ast",
       "id": "api_baseapi_buildurl",
-      "community": 19,
+      "community": 31,
       "community_name": "BaseApi.ts",
       "norm_label": "buildurl()"
     },
@@ -670,7 +670,7 @@
       "source_location": "L112",
       "_origin": "ast",
       "id": "api_baseapi_buildbffurl",
-      "community": 19,
+      "community": 31,
       "community_name": "BaseApi.ts",
       "norm_label": "buildbffurl()"
     },
@@ -681,8 +681,8 @@
       "source_location": "L132",
       "_origin": "ast",
       "id": "api_baseapi_buildlistrequestparams",
-      "community": 66,
-      "community_name": "incident-contract.test.mjs",
+      "community": 20,
+      "community_name": "ApiRepository",
       "norm_label": "buildlistrequestparams()"
     },
     {
@@ -692,8 +692,8 @@
       "source_location": "L143",
       "_origin": "ast",
       "id": "api_baseapi_normalizelistmeta",
-      "community": 66,
-      "community_name": "incident-contract.test.mjs",
+      "community": 20,
+      "community_name": "ApiRepository",
       "norm_label": "normalizelistmeta()"
     },
     {
@@ -703,7 +703,7 @@
       "source_location": "L164",
       "_origin": "ast",
       "id": "api_baseapi_responsemessage",
-      "community": 19,
+      "community": 31,
       "community_name": "BaseApi.ts",
       "norm_label": "responsemessage()"
     },
@@ -714,7 +714,7 @@
       "source_location": "L168",
       "_origin": "ast",
       "id": "api_baseapi_appendformvalue",
-      "community": 19,
+      "community": 31,
       "community_name": "BaseApi.ts",
       "norm_label": "appendformvalue()"
     },
@@ -725,7 +725,7 @@
       "source_location": "L201",
       "_origin": "ast",
       "id": "api_baseapi_toformdata",
-      "community": 19,
+      "community": 31,
       "community_name": "BaseApi.ts",
       "norm_label": "toformdata()"
     },
@@ -736,7 +736,7 @@
       "source_location": "L211",
       "_origin": "ast",
       "id": "api_baseapi_normalizepostbody",
-      "community": 19,
+      "community": 31,
       "community_name": "BaseApi.ts",
       "norm_label": "normalizepostbody()"
     },
@@ -747,7 +747,7 @@
       "source_location": "L242",
       "_origin": "ast",
       "id": "api_baseapi_apifetch",
-      "community": 19,
+      "community": 31,
       "community_name": "BaseApi.ts",
       "norm_label": "apifetch()"
     },
@@ -758,7 +758,7 @@
       "source_location": "L293",
       "_origin": "ast",
       "id": "api_baseapi_bfffetch",
-      "community": 19,
+      "community": 31,
       "community_name": "BaseApi.ts",
       "norm_label": "bfffetch()"
     },
@@ -813,8 +813,8 @@
       "source_location": "L387",
       "_origin": "ast",
       "id": "api_baseapi_apirepository_list",
-      "community": 66,
-      "community_name": "incident-contract.test.mjs",
+      "community": 20,
+      "community_name": "ApiRepository",
       "norm_label": ".list()"
     },
     {
@@ -912,8 +912,8 @@
       "source_location": "L455",
       "_origin": "ast",
       "id": "api_baseapi_baseservice_list",
-      "community": 81,
-      "community_name": "BaseService",
+      "community": 20,
+      "community_name": "ApiRepository",
       "norm_label": ".list()"
     },
     {
@@ -978,8 +978,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "api_custommarkerapi",
-      "community": 1,
-      "community_name": "CustomMarker",
+      "community": 6,
+      "community_name": "disaster-map.tsx",
       "norm_label": "custommarkerapi.ts"
     },
     {
@@ -989,8 +989,8 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "api_custommarkerapi_numberorzero",
-      "community": 1,
-      "community_name": "CustomMarker",
+      "community": 6,
+      "community_name": "disaster-map.tsx",
       "norm_label": "numberorzero()"
     },
     {
@@ -1000,8 +1000,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "api_custommarkerapi_normalizecustommarker",
-      "community": 1,
-      "community_name": "CustomMarker",
+      "community": 6,
+      "community_name": "disaster-map.tsx",
       "norm_label": "normalizecustommarker()"
     },
     {
@@ -1011,8 +1011,8 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "api_custommarkerapi_custommarkerrepository",
-      "community": 1,
-      "community_name": "CustomMarker",
+      "community": 6,
+      "community_name": "disaster-map.tsx",
       "norm_label": "custommarkerrepository"
     },
     {
@@ -1022,8 +1022,8 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "api_custommarkerapi_custommarkerrepository_constructor",
-      "community": 1,
-      "community_name": "CustomMarker",
+      "community": 6,
+      "community_name": "disaster-map.tsx",
       "norm_label": ".constructor()"
     },
     {
@@ -1033,8 +1033,8 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "api_custommarkerapi_custommarkerrepository_getall",
-      "community": 1,
-      "community_name": "CustomMarker",
+      "community": 6,
+      "community_name": "disaster-map.tsx",
       "norm_label": ".getall()"
     },
     {
@@ -1044,8 +1044,8 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "api_custommarkerapi_custommarkerrepository_list",
-      "community": 49,
-      "community_name": "LogApi.ts",
+      "community": 6,
+      "community_name": "disaster-map.tsx",
       "norm_label": ".list()"
     },
     {
@@ -1055,8 +1055,8 @@
       "source_location": "L38",
       "_origin": "ast",
       "id": "api_custommarkerapi_custommarkerrepository_getbyid",
-      "community": 1,
-      "community_name": "CustomMarker",
+      "community": 6,
+      "community_name": "disaster-map.tsx",
       "norm_label": ".getbyid()"
     },
     {
@@ -1066,8 +1066,8 @@
       "source_location": "L43",
       "_origin": "ast",
       "id": "api_custommarkerapi_custommarkerrepository_create",
-      "community": 1,
-      "community_name": "CustomMarker",
+      "community": 6,
+      "community_name": "disaster-map.tsx",
       "norm_label": ".create()"
     },
     {
@@ -1077,8 +1077,8 @@
       "source_location": "L47",
       "_origin": "ast",
       "id": "api_custommarkerapi_custommarkerrepository_update",
-      "community": 1,
-      "community_name": "CustomMarker",
+      "community": 6,
+      "community_name": "disaster-map.tsx",
       "norm_label": ".update()"
     },
     {
@@ -1088,8 +1088,8 @@
       "source_location": "L52",
       "_origin": "ast",
       "id": "api_custommarkerapi_custommarkerrepository_getbymarkertypeid",
-      "community": 1,
-      "community_name": "CustomMarker",
+      "community": 6,
+      "community_name": "disaster-map.tsx",
       "norm_label": ".getbymarkertypeid()"
     },
     {
@@ -1099,8 +1099,8 @@
       "source_location": "L56",
       "_origin": "ast",
       "id": "api_custommarkerapi_custommarkerrepository_getbystatus",
-      "community": 1,
-      "community_name": "CustomMarker",
+      "community": 6,
+      "community_name": "disaster-map.tsx",
       "norm_label": ".getbystatus()"
     },
     {
@@ -1110,8 +1110,8 @@
       "source_location": "L60",
       "_origin": "ast",
       "id": "api_custommarkerapi_custommarkerrepository_getactivemarkers",
-      "community": 1,
-      "community_name": "CustomMarker",
+      "community": 6,
+      "community_name": "disaster-map.tsx",
       "norm_label": ".getactivemarkers()"
     },
     {
@@ -1121,8 +1121,8 @@
       "source_location": "L65",
       "_origin": "ast",
       "id": "api_custommarkerapi_custommarkerservice",
-      "community": 1,
-      "community_name": "CustomMarker",
+      "community": 6,
+      "community_name": "disaster-map.tsx",
       "norm_label": "custommarkerservice"
     },
     {
@@ -1132,8 +1132,8 @@
       "source_location": "L68",
       "_origin": "ast",
       "id": "api_custommarkerapi_custommarkerservice_constructor",
-      "community": 1,
-      "community_name": "CustomMarker",
+      "community": 6,
+      "community_name": "disaster-map.tsx",
       "norm_label": ".constructor()"
     },
     {
@@ -1143,8 +1143,8 @@
       "source_location": "L73",
       "_origin": "ast",
       "id": "api_custommarkerapi_custommarkerservice_getbymarkertypeid",
-      "community": 1,
-      "community_name": "CustomMarker",
+      "community": 6,
+      "community_name": "disaster-map.tsx",
       "norm_label": ".getbymarkertypeid()"
     },
     {
@@ -1154,8 +1154,8 @@
       "source_location": "L77",
       "_origin": "ast",
       "id": "api_custommarkerapi_custommarkerservice_getbystatus",
-      "community": 1,
-      "community_name": "CustomMarker",
+      "community": 6,
+      "community_name": "disaster-map.tsx",
       "norm_label": ".getbystatus()"
     },
     {
@@ -1165,8 +1165,8 @@
       "source_location": "L81",
       "_origin": "ast",
       "id": "api_custommarkerapi_custommarkerservice_getactivemarkers",
-      "community": 1,
-      "community_name": "CustomMarker",
+      "community": 6,
+      "community_name": "disaster-map.tsx",
       "norm_label": ".getactivemarkers()"
     },
     {
@@ -1176,8 +1176,8 @@
       "source_location": "L85",
       "_origin": "ast",
       "id": "api_custommarkerapi_custommarkerservice_searchbytitle",
-      "community": 1,
-      "community_name": "CustomMarker",
+      "community": 6,
+      "community_name": "disaster-map.tsx",
       "norm_label": ".searchbytitle()"
     },
     {
@@ -1187,8 +1187,8 @@
       "source_location": "L89",
       "_origin": "ast",
       "id": "api_custommarkerapi_custommarkerservice_getcountbymarkertype",
-      "community": 1,
-      "community_name": "CustomMarker",
+      "community": 6,
+      "community_name": "disaster-map.tsx",
       "norm_label": ".getcountbymarkertype()"
     },
     {
@@ -1198,8 +1198,8 @@
       "source_location": "L94",
       "_origin": "ast",
       "id": "api_custommarkerapi_custommarkerservice_countactivebymarkertype",
-      "community": 1,
-      "community_name": "CustomMarker",
+      "community": 6,
+      "community_name": "disaster-map.tsx",
       "norm_label": ".countactivebymarkertype()"
     },
     {
@@ -1209,8 +1209,8 @@
       "source_location": "L99",
       "_origin": "ast",
       "id": "api_custommarkerapi_custommarkerservice_softdelete",
-      "community": 1,
-      "community_name": "CustomMarker",
+      "community": 6,
+      "community_name": "disaster-map.tsx",
       "norm_label": ".softdelete()"
     },
     {
@@ -1220,8 +1220,8 @@
       "source_location": "L103",
       "_origin": "ast",
       "id": "api_custommarkerapi_custommarkerservice_duplicate",
-      "community": 1,
-      "community_name": "CustomMarker",
+      "community": 6,
+      "community_name": "disaster-map.tsx",
       "norm_label": ".duplicate()"
     },
     {
@@ -1231,8 +1231,8 @@
       "source_location": "L117",
       "_origin": "ast",
       "id": "api_custommarkerapi_custommarkerservice_validatelocationcoordinates",
-      "community": 1,
-      "community_name": "CustomMarker",
+      "community": 6,
+      "community_name": "disaster-map.tsx",
       "norm_label": ".validatelocationcoordinates()"
     },
     {
@@ -1243,7 +1243,7 @@
       "_origin": "ast",
       "id": "api_custommarkertypeapi",
       "community": 64,
-      "community_name": "CustomMarkerTypeApi.ts",
+      "community_name": "CustomMarkerType",
       "norm_label": "custommarkertypeapi.ts"
     },
     {
@@ -1254,7 +1254,7 @@
       "_origin": "ast",
       "id": "api_custommarkertypeapi_custommarkertyperepository",
       "community": 64,
-      "community_name": "CustomMarkerTypeApi.ts",
+      "community_name": "CustomMarkerType",
       "norm_label": "custommarkertyperepository"
     },
     {
@@ -1265,7 +1265,7 @@
       "_origin": "ast",
       "id": "api_custommarkertypeapi_custommarkertyperepository_constructor",
       "community": 64,
-      "community_name": "CustomMarkerTypeApi.ts",
+      "community_name": "CustomMarkerType",
       "norm_label": ".constructor()"
     },
     {
@@ -1276,7 +1276,7 @@
       "_origin": "ast",
       "id": "api_custommarkertypeapi_custommarkertyperepository_getactivetypes",
       "community": 64,
-      "community_name": "CustomMarkerTypeApi.ts",
+      "community_name": "CustomMarkerType",
       "norm_label": ".getactivetypes()"
     },
     {
@@ -1287,7 +1287,7 @@
       "_origin": "ast",
       "id": "api_custommarkertypeapi_custommarkertypeservice",
       "community": 64,
-      "community_name": "CustomMarkerTypeApi.ts",
+      "community_name": "CustomMarkerType",
       "norm_label": "custommarkertypeservice"
     },
     {
@@ -1298,7 +1298,7 @@
       "_origin": "ast",
       "id": "api_custommarkertypeapi_custommarkertypeservice_constructor",
       "community": 64,
-      "community_name": "CustomMarkerTypeApi.ts",
+      "community_name": "CustomMarkerType",
       "norm_label": ".constructor()"
     },
     {
@@ -1309,7 +1309,7 @@
       "_origin": "ast",
       "id": "api_custommarkertypeapi_custommarkertypeservice_searchbyname",
       "community": 64,
-      "community_name": "CustomMarkerTypeApi.ts",
+      "community_name": "CustomMarkerType",
       "norm_label": ".searchbyname()"
     },
     {
@@ -1320,7 +1320,7 @@
       "_origin": "ast",
       "id": "api_custommarkertypeapi_custommarkertypeservice_getactivetypes",
       "community": 64,
-      "community_name": "CustomMarkerTypeApi.ts",
+      "community_name": "CustomMarkerType",
       "norm_label": ".getactivetypes()"
     },
     {
@@ -1331,7 +1331,7 @@
       "_origin": "ast",
       "id": "api_custommarkertypeapi_custommarkertypeservice_validatename",
       "community": 64,
-      "community_name": "CustomMarkerTypeApi.ts",
+      "community_name": "CustomMarkerType",
       "norm_label": ".validatename()"
     },
     {
@@ -1342,7 +1342,7 @@
       "_origin": "ast",
       "id": "api_custommarkertypeapi_custommarkertypeservice_softdelete",
       "community": 64,
-      "community_name": "CustomMarkerTypeApi.ts",
+      "community_name": "CustomMarkerType",
       "norm_label": ".softdelete()"
     },
     {
@@ -1363,8 +1363,8 @@
       "source_location": "L43",
       "_origin": "ast",
       "id": "api_entityfactory_entityfactory",
-      "community": 11,
-      "community_name": "incident-report-form-mutations.ts",
+      "community": 33,
+      "community_name": "EntityFactory.ts",
       "norm_label": "entityfactory"
     },
     {
@@ -1374,8 +1374,8 @@
       "source_location": "L44",
       "_origin": "ast",
       "id": "api_entityfactory_entityfactory_createincident",
-      "community": 33,
-      "community_name": "EntityFactory.ts",
+      "community": 66,
+      "community_name": "incident-impact-summary.tsx",
       "norm_label": ".createincident()"
     },
     {
@@ -1385,8 +1385,8 @@
       "source_location": "L117",
       "_origin": "ast",
       "id": "api_entityfactory_entityfactory_createvictim",
-      "community": 11,
-      "community_name": "incident-report-form-mutations.ts",
+      "community": 33,
+      "community_name": "EntityFactory.ts",
       "norm_label": ".createvictim()"
     },
     {
@@ -1396,8 +1396,8 @@
       "source_location": "L146",
       "_origin": "ast",
       "id": "api_entityfactory_entityfactory_createneed",
-      "community": 11,
-      "community_name": "incident-report-form-mutations.ts",
+      "community": 33,
+      "community_name": "EntityFactory.ts",
       "norm_label": ".createneed()"
     },
     {
@@ -1418,8 +1418,8 @@
       "source_location": "L205",
       "_origin": "ast",
       "id": "api_entityfactory_entityfactory_createactivitylog",
-      "community": 11,
-      "community_name": "incident-report-form-mutations.ts",
+      "community": 21,
+      "community_name": "ActivityLog",
       "norm_label": ".createactivitylog()"
     },
     {
@@ -1440,8 +1440,8 @@
       "source_location": "L328",
       "_origin": "ast",
       "id": "api_entityfactory_entityfactory_createshelter",
-      "community": 134,
-      "community_name": ".createShelter",
+      "community": 33,
+      "community_name": "EntityFactory.ts",
       "norm_label": ".createshelter()"
     },
     {
@@ -1451,8 +1451,8 @@
       "source_location": "L374",
       "_origin": "ast",
       "id": "api_entityfactory_entityfactory_createevacuationpoint",
-      "community": 133,
-      "community_name": ".createEvacuationPoint",
+      "community": 33,
+      "community_name": "EntityFactory.ts",
       "norm_label": ".createevacuationpoint()"
     },
     {
@@ -1462,8 +1462,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "api_evacuationpointapi",
-      "community": 21,
-      "community_name": "EvacuationPoint",
+      "community": 3,
+      "community_name": "operations-overview.tsx",
       "norm_label": "evacuationpointapi.ts"
     },
     {
@@ -1473,8 +1473,8 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "api_evacuationpointapi_evacuationpointrepository",
-      "community": 21,
-      "community_name": "EvacuationPoint",
+      "community": 8,
+      "community_name": "utils.ts",
       "norm_label": "evacuationpointrepository"
     },
     {
@@ -1484,8 +1484,8 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "api_evacuationpointapi_evacuationpointrepository_constructor",
-      "community": 21,
-      "community_name": "EvacuationPoint",
+      "community": 8,
+      "community_name": "utils.ts",
       "norm_label": ".constructor()"
     },
     {
@@ -1495,8 +1495,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "api_evacuationpointapi_evacuationpointrepository_getbystatus",
-      "community": 21,
-      "community_name": "EvacuationPoint",
+      "community": 8,
+      "community_name": "utils.ts",
       "norm_label": ".getbystatus()"
     },
     {
@@ -1506,8 +1506,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "api_evacuationpointapi_evacuationpointrepository_getbytype",
-      "community": 21,
-      "community_name": "EvacuationPoint",
+      "community": 8,
+      "community_name": "utils.ts",
       "norm_label": ".getbytype()"
     },
     {
@@ -1517,8 +1517,8 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "api_evacuationpointapi_evacuationpointrepository_getoperational",
-      "community": 21,
-      "community_name": "EvacuationPoint",
+      "community": 8,
+      "community_name": "utils.ts",
       "norm_label": ".getoperational()"
     },
     {
@@ -1528,8 +1528,8 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "api_evacuationpointapi_evacuationpointservice",
-      "community": 21,
-      "community_name": "EvacuationPoint",
+      "community": 81,
+      "community_name": "BaseService",
       "norm_label": "evacuationpointservice"
     },
     {
@@ -1539,8 +1539,8 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "api_evacuationpointapi_evacuationpointservice_constructor",
-      "community": 21,
-      "community_name": "EvacuationPoint",
+      "community": 81,
+      "community_name": "BaseService",
       "norm_label": ".constructor()"
     },
     {
@@ -1550,8 +1550,8 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "api_evacuationpointapi_evacuationpointservice_getbystatus",
-      "community": 21,
-      "community_name": "EvacuationPoint",
+      "community": 8,
+      "community_name": "utils.ts",
       "norm_label": ".getbystatus()"
     },
     {
@@ -1561,8 +1561,8 @@
       "source_location": "L34",
       "_origin": "ast",
       "id": "api_evacuationpointapi_evacuationpointservice_getbytype",
-      "community": 21,
-      "community_name": "EvacuationPoint",
+      "community": 8,
+      "community_name": "utils.ts",
       "norm_label": ".getbytype()"
     },
     {
@@ -1572,8 +1572,8 @@
       "source_location": "L38",
       "_origin": "ast",
       "id": "api_evacuationpointapi_evacuationpointservice_getoperational",
-      "community": 21,
-      "community_name": "EvacuationPoint",
+      "community": 8,
+      "community_name": "utils.ts",
       "norm_label": ".getoperational()"
     },
     {
@@ -1583,8 +1583,8 @@
       "source_location": "L42",
       "_origin": "ast",
       "id": "api_evacuationpointapi_evacuationpointservice_search",
-      "community": 21,
-      "community_name": "EvacuationPoint",
+      "community": 8,
+      "community_name": "utils.ts",
       "norm_label": ".search()"
     },
     {
@@ -1595,7 +1595,7 @@
       "_origin": "ast",
       "id": "api_evacuationpointapi_getevacuationpointservice",
       "community": 3,
-      "community_name": "incident-detail-view.tsx",
+      "community_name": "operations-overview.tsx",
       "norm_label": "getevacuationpointservice()"
     },
     {
@@ -1814,8 +1814,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "api_incidentreportapi",
-      "community": 46,
-      "community_name": "Need",
+      "community": 11,
+      "community_name": "incident-report-form-mutations.ts",
       "norm_label": "incidentreportapi.ts"
     },
     {
@@ -1825,8 +1825,8 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "api_incidentreportapi_incidentreportphotoinput",
-      "community": 46,
-      "community_name": "Need",
+      "community": 11,
+      "community_name": "incident-report-form-mutations.ts",
       "norm_label": "incidentreportphotoinput"
     },
     {
@@ -1836,7 +1836,7 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "api_incidentreportapi_incidentreportsubmission",
-      "community": 46,
+      "community": 27,
       "community_name": "Need",
       "norm_label": "incidentreportsubmission"
     },
@@ -1847,8 +1847,8 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "api_incidentreportapi_incidentreportresponsedata",
-      "community": 46,
-      "community_name": "Need",
+      "community": 18,
+      "community_name": "Incident",
       "norm_label": "incidentreportresponsedata"
     },
     {
@@ -1858,8 +1858,8 @@
       "source_location": "L27",
       "_origin": "ast",
       "id": "api_incidentreportapi_incidentreportresponse",
-      "community": 46,
-      "community_name": "Need",
+      "community": 11,
+      "community_name": "incident-report-form-mutations.ts",
       "norm_label": "incidentreportresponse"
     },
     {
@@ -1892,7 +1892,7 @@
       "_origin": "ast",
       "id": "api_incidentreportexportapi",
       "community": 31,
-      "community_name": "IncidentReportExportApi.ts",
+      "community_name": "BaseApi.ts",
       "norm_label": "incidentreportexportapi.ts"
     },
     {
@@ -1903,7 +1903,7 @@
       "_origin": "ast",
       "id": "api_incidentreportexportapi_incidentreportexportresult",
       "community": 31,
-      "community_name": "IncidentReportExportApi.ts",
+      "community_name": "BaseApi.ts",
       "norm_label": "incidentreportexportresult"
     },
     {
@@ -1914,7 +1914,7 @@
       "_origin": "ast",
       "id": "api_incidentreportexportapi_errormessage",
       "community": 31,
-      "community_name": "IncidentReportExportApi.ts",
+      "community_name": "BaseApi.ts",
       "norm_label": "errormessage()"
     },
     {
@@ -1925,7 +1925,7 @@
       "_origin": "ast",
       "id": "api_incidentreportexportapi_downloadincidentreport",
       "community": 31,
-      "community_name": "IncidentReportExportApi.ts",
+      "community_name": "BaseApi.ts",
       "norm_label": "downloadincidentreport()"
     },
     {
@@ -1935,7 +1935,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "api_incidentstatusapi",
-      "community": 19,
+      "community": 31,
       "community_name": "BaseApi.ts",
       "norm_label": "incidentstatusapi.ts"
     },
@@ -1946,7 +1946,7 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "api_incidentstatusapi_updateincidentstatus",
-      "community": 19,
+      "community": 31,
       "community_name": "BaseApi.ts",
       "norm_label": "updateincidentstatus()"
     },
@@ -2365,7 +2365,7 @@
       "_origin": "ast",
       "id": "api_memberapi_getmemberservice",
       "community": 19,
-      "community_name": "BaseApi.ts",
+      "community_name": "AuthService.ts",
       "norm_label": "getmemberservice()"
     },
     {
@@ -2452,7 +2452,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "api_needapi",
-      "community": 46,
+      "community": 27,
       "community_name": "Need",
       "norm_label": "needapi.ts"
     },
@@ -2464,7 +2464,7 @@
       "_origin": "ast",
       "id": "api_needapi_needrepository",
       "community": 27,
-      "community_name": "NeedService",
+      "community_name": "Need",
       "norm_label": "needrepository"
     },
     {
@@ -2475,7 +2475,7 @@
       "_origin": "ast",
       "id": "api_needapi_needrepository_constructor",
       "community": 27,
-      "community_name": "NeedService",
+      "community_name": "Need",
       "norm_label": ".constructor()"
     },
     {
@@ -2486,7 +2486,7 @@
       "_origin": "ast",
       "id": "api_needapi_needrepository_getbyincidentid",
       "community": 27,
-      "community_name": "NeedService",
+      "community_name": "Need",
       "norm_label": ".getbyincidentid()"
     },
     {
@@ -2497,7 +2497,7 @@
       "_origin": "ast",
       "id": "api_needapi_needrepository_getbycategory",
       "community": 27,
-      "community_name": "NeedService",
+      "community_name": "Need",
       "norm_label": ".getbycategory()"
     },
     {
@@ -2508,7 +2508,7 @@
       "_origin": "ast",
       "id": "api_needapi_needrepository_getbypriority",
       "community": 27,
-      "community_name": "NeedService",
+      "community_name": "Need",
       "norm_label": ".getbypriority()"
     },
     {
@@ -2519,7 +2519,7 @@
       "_origin": "ast",
       "id": "api_needapi_needhistoryrepository",
       "community": 27,
-      "community_name": "NeedService",
+      "community_name": "Need",
       "norm_label": "needhistoryrepository"
     },
     {
@@ -2530,7 +2530,7 @@
       "_origin": "ast",
       "id": "api_needapi_needhistoryrepository_constructor",
       "community": 27,
-      "community_name": "NeedService",
+      "community_name": "Need",
       "norm_label": ".constructor()"
     },
     {
@@ -2541,7 +2541,7 @@
       "_origin": "ast",
       "id": "api_needapi_needhistoryrepository_getbyneedid",
       "community": 27,
-      "community_name": "NeedService",
+      "community_name": "Need",
       "norm_label": ".getbyneedid()"
     },
     {
@@ -2552,7 +2552,7 @@
       "_origin": "ast",
       "id": "api_needapi_needservice",
       "community": 27,
-      "community_name": "NeedService",
+      "community_name": "Need",
       "norm_label": "needservice"
     },
     {
@@ -2563,7 +2563,7 @@
       "_origin": "ast",
       "id": "api_needapi_needservice_constructor",
       "community": 27,
-      "community_name": "NeedService",
+      "community_name": "Need",
       "norm_label": ".constructor()"
     },
     {
@@ -2574,7 +2574,7 @@
       "_origin": "ast",
       "id": "api_needapi_needservice_getbyincidentid",
       "community": 27,
-      "community_name": "NeedService",
+      "community_name": "Need",
       "norm_label": ".getbyincidentid()"
     },
     {
@@ -2585,7 +2585,7 @@
       "_origin": "ast",
       "id": "api_needapi_needservice_getbycategory",
       "community": 27,
-      "community_name": "NeedService",
+      "community_name": "Need",
       "norm_label": ".getbycategory()"
     },
     {
@@ -2596,7 +2596,7 @@
       "_origin": "ast",
       "id": "api_needapi_needservice_getbypriority",
       "community": 27,
-      "community_name": "NeedService",
+      "community_name": "Need",
       "norm_label": ".getbypriority()"
     },
     {
@@ -2607,7 +2607,7 @@
       "_origin": "ast",
       "id": "api_needapi_needservice_updatewithhistory",
       "community": 27,
-      "community_name": "NeedService",
+      "community_name": "Need",
       "norm_label": ".updatewithhistory()"
     },
     {
@@ -2618,7 +2618,7 @@
       "_origin": "ast",
       "id": "api_needapi_needservice_gethistorybyneedid",
       "community": 27,
-      "community_name": "NeedService",
+      "community_name": "Need",
       "norm_label": ".gethistorybyneedid()"
     },
     {
@@ -2629,7 +2629,7 @@
       "_origin": "ast",
       "id": "api_needapi_needservice_getfulfillmentbyincident",
       "community": 27,
-      "community_name": "NeedService",
+      "community_name": "Need",
       "norm_label": ".getfulfillmentbyincident()"
     },
     {
@@ -2639,8 +2639,8 @@
       "source_location": "L104",
       "_origin": "ast",
       "id": "api_needapi_getneedservice",
-      "community": 11,
-      "community_name": "incident-report-form-mutations.ts",
+      "community": 22,
+      "community_name": "incident-detail.tsx",
       "norm_label": "getneedservice()"
     },
     {
@@ -2650,8 +2650,8 @@
       "source_location": "L111",
       "_origin": "ast",
       "id": "api_needapi_getneeddistributionhistoryservice",
-      "community": 3,
-      "community_name": "incident-detail-view.tsx",
+      "community": 27,
+      "community_name": "Need",
       "norm_label": "getneeddistributionhistoryservice()"
     },
     {
@@ -2815,8 +2815,8 @@
       "source_location": "L113",
       "_origin": "ast",
       "id": "api_photoapi_getphotoservice",
-      "community": 11,
-      "community_name": "incident-report-form-mutations.ts",
+      "community": 22,
+      "community_name": "incident-detail.tsx",
       "norm_label": "getphotoservice()"
     },
     {
@@ -2826,8 +2826,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "api_shelterapi",
-      "community": 3,
-      "community_name": "incident-detail-view.tsx",
+      "community": 43,
+      "community_name": "Shelter",
       "norm_label": "shelterapi.ts"
     },
     {
@@ -2958,7 +2958,7 @@
       "source_location": "L49",
       "_origin": "ast",
       "id": "api_shelterapi_getshelterservice",
-      "community": 3,
+      "community": 15,
       "community_name": "incident-detail-view.tsx",
       "norm_label": "getshelterservice()"
     },
@@ -3090,8 +3090,8 @@
       "source_location": "L66",
       "_origin": "ast",
       "id": "api_userapi_userservice_listusers",
-      "community": 49,
-      "community_name": "LogApi.ts",
+      "community": 6,
+      "community_name": "disaster-map.tsx",
       "norm_label": ".listusers()"
     },
     {
@@ -3124,7 +3124,7 @@
       "_origin": "ast",
       "id": "api_victimapi",
       "community": 46,
-      "community_name": "Need",
+      "community_name": "Victim",
       "norm_label": "victimapi.ts"
     },
     {
@@ -3135,7 +3135,7 @@
       "_origin": "ast",
       "id": "api_victimapi_victimrepository",
       "community": 46,
-      "community_name": "Need",
+      "community_name": "Victim",
       "norm_label": "victimrepository"
     },
     {
@@ -3146,7 +3146,7 @@
       "_origin": "ast",
       "id": "api_victimapi_victimrepository_constructor",
       "community": 46,
-      "community_name": "Need",
+      "community_name": "Victim",
       "norm_label": ".constructor()"
     },
     {
@@ -3157,7 +3157,7 @@
       "_origin": "ast",
       "id": "api_victimapi_victimrepository_getbyincidentid",
       "community": 46,
-      "community_name": "Need",
+      "community_name": "Victim",
       "norm_label": ".getbyincidentid()"
     },
     {
@@ -3168,7 +3168,7 @@
       "_origin": "ast",
       "id": "api_victimapi_victimrepository_getbycondition",
       "community": 46,
-      "community_name": "Need",
+      "community_name": "Victim",
       "norm_label": ".getbycondition()"
     },
     {
@@ -3179,7 +3179,7 @@
       "_origin": "ast",
       "id": "api_victimapi_victimservice",
       "community": 46,
-      "community_name": "Need",
+      "community_name": "Victim",
       "norm_label": "victimservice"
     },
     {
@@ -3190,7 +3190,7 @@
       "_origin": "ast",
       "id": "api_victimapi_victimservice_constructor",
       "community": 46,
-      "community_name": "Need",
+      "community_name": "Victim",
       "norm_label": ".constructor()"
     },
     {
@@ -3201,7 +3201,7 @@
       "_origin": "ast",
       "id": "api_victimapi_victimservice_getbyincidentid",
       "community": 46,
-      "community_name": "Need",
+      "community_name": "Victim",
       "norm_label": ".getbyincidentid()"
     },
     {
@@ -3212,7 +3212,7 @@
       "_origin": "ast",
       "id": "api_victimapi_victimservice_getbycondition",
       "community": 46,
-      "community_name": "Need",
+      "community_name": "Victim",
       "norm_label": ".getbycondition()"
     },
     {
@@ -3223,7 +3223,7 @@
       "_origin": "ast",
       "id": "api_victimapi_victimservice_getsummarybyincident",
       "community": 46,
-      "community_name": "Need",
+      "community_name": "Victim",
       "norm_label": ".getsummarybyincident()"
     },
     {
@@ -3233,8 +3233,8 @@
       "source_location": "L55",
       "_origin": "ast",
       "id": "api_victimapi_getvictimservice",
-      "community": 11,
-      "community_name": "incident-report-form-mutations.ts",
+      "community": 22,
+      "community_name": "incident-detail.tsx",
       "norm_label": "getvictimservice()"
     },
     {
@@ -3574,8 +3574,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_dashboard_anggota_page",
-      "community": 28,
-      "community_name": "useAuth",
+      "community": 2,
+      "community_name": "entity-management-page.tsx",
       "norm_label": "anggota/page.tsx"
     },
     {
@@ -3585,8 +3585,8 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "app_dashboard_anggota_page_anggotapage",
-      "community": 28,
-      "community_name": "useAuth",
+      "community": 2,
+      "community_name": "entity-management-page.tsx",
       "norm_label": "anggotapage()"
     },
     {
@@ -3596,8 +3596,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_dashboard_evacuation_points_page",
-      "community": 50,
-      "community_name": "dashboard-page-shell.tsx",
+      "community": 28,
+      "community_name": "useAuth",
       "norm_label": "evacuation-points/page.tsx"
     },
     {
@@ -3607,8 +3607,8 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "app_dashboard_evacuation_points_page_dashboardevacuationpointspage",
-      "community": 50,
-      "community_name": "dashboard-page-shell.tsx",
+      "community": 28,
+      "community_name": "useAuth",
       "norm_label": "dashboardevacuationpointspage()"
     },
     {
@@ -3618,8 +3618,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_dashboard_incidents_id_page",
-      "community": 50,
-      "community_name": "dashboard-page-shell.tsx",
+      "community": 28,
+      "community_name": "useAuth",
       "norm_label": "[id]/page.tsx"
     },
     {
@@ -3629,8 +3629,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "app_dashboard_incidents_id_page_dashboardincidentdetailpage",
-      "community": 50,
-      "community_name": "dashboard-page-shell.tsx",
+      "community": 28,
+      "community_name": "useAuth",
       "norm_label": "dashboardincidentdetailpage()"
     },
     {
@@ -3640,8 +3640,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_dashboard_incidents_page",
-      "community": 50,
-      "community_name": "dashboard-page-shell.tsx",
+      "community": 28,
+      "community_name": "useAuth",
       "norm_label": "incidents/page.tsx"
     },
     {
@@ -3651,8 +3651,8 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "app_dashboard_incidents_page_dashboardincidentspage",
-      "community": 50,
-      "community_name": "dashboard-page-shell.tsx",
+      "community": 28,
+      "community_name": "useAuth",
       "norm_label": "dashboardincidentspage()"
     },
     {
@@ -3706,8 +3706,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_dashboard_operations_page",
-      "community": 50,
-      "community_name": "dashboard-page-shell.tsx",
+      "community": 28,
+      "community_name": "useAuth",
       "norm_label": "operations/page.tsx"
     },
     {
@@ -3717,8 +3717,8 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "app_dashboard_operations_page_dashboardoperationspage",
-      "community": 50,
-      "community_name": "dashboard-page-shell.tsx",
+      "community": 28,
+      "community_name": "useAuth",
       "norm_label": "dashboardoperationspage()"
     },
     {
@@ -3728,8 +3728,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_dashboard_page",
-      "community": 15,
-      "community_name": "dashboard/page.tsx",
+      "community": 8,
+      "community_name": "utils.ts",
       "norm_label": "dashboard/page.tsx"
     },
     {
@@ -3739,8 +3739,8 @@
       "source_location": "L45",
       "_origin": "ast",
       "id": "app_dashboard_page_disastermap",
-      "community": 15,
-      "community_name": "dashboard/page.tsx",
+      "community": 8,
+      "community_name": "utils.ts",
       "norm_label": "disastermap"
     },
     {
@@ -3750,8 +3750,8 @@
       "source_location": "L57",
       "_origin": "ast",
       "id": "app_dashboard_page_detailstatusclass",
-      "community": 15,
-      "community_name": "dashboard/page.tsx",
+      "community": 8,
+      "community_name": "utils.ts",
       "norm_label": "detailstatusclass()"
     },
     {
@@ -3761,8 +3761,8 @@
       "source_location": "L70",
       "_origin": "ast",
       "id": "app_dashboard_page_inforow",
-      "community": 15,
-      "community_name": "dashboard/page.tsx",
+      "community": 8,
+      "community_name": "utils.ts",
       "norm_label": "inforow()"
     },
     {
@@ -3772,8 +3772,8 @@
       "source_location": "L80",
       "_origin": "ast",
       "id": "app_dashboard_page_entitydetailpanel",
-      "community": 15,
-      "community_name": "dashboard/page.tsx",
+      "community": 8,
+      "community_name": "utils.ts",
       "norm_label": "entitydetailpanel()"
     },
     {
@@ -3794,8 +3794,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_dashboard_shelters_page",
-      "community": 50,
-      "community_name": "dashboard-page-shell.tsx",
+      "community": 0,
+      "community_name": "entity-management-configs.tsx",
       "norm_label": "shelters/page.tsx"
     },
     {
@@ -3805,8 +3805,8 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "app_dashboard_shelters_page_dashboardshelterspage",
-      "community": 50,
-      "community_name": "dashboard-page-shell.tsx",
+      "community": 0,
+      "community_name": "entity-management-configs.tsx",
       "norm_label": "dashboardshelterspage()"
     },
     {
@@ -3838,8 +3838,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_layout",
-      "community": 51,
-      "community_name": "auth-guard.tsx",
+      "community": 28,
+      "community_name": "useAuth",
       "norm_label": "app/layout.tsx"
     },
     {
@@ -3849,8 +3849,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "app_layout_metadata",
-      "community": 51,
-      "community_name": "auth-guard.tsx",
+      "community": 28,
+      "community_name": "useAuth",
       "norm_label": "metadata"
     },
     {
@@ -3860,8 +3860,8 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "app_layout_rootlayout",
-      "community": 51,
-      "community_name": "auth-guard.tsx",
+      "community": 28,
+      "community_name": "useAuth",
       "norm_label": "rootlayout()"
     },
     {
@@ -3871,8 +3871,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_login_page",
-      "community": 57,
-      "community_name": "getAuthService",
+      "community": 28,
+      "community_name": "useAuth",
       "norm_label": "login/page.tsx"
     },
     {
@@ -3882,8 +3882,8 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "app_login_page_getsafecallbackurl",
-      "community": 57,
-      "community_name": "getAuthService",
+      "community": 28,
+      "community_name": "useAuth",
       "norm_label": "getsafecallbackurl()"
     },
     {
@@ -3893,8 +3893,8 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "app_login_page_loginroute",
-      "community": 57,
-      "community_name": "getAuthService",
+      "community": 28,
+      "community_name": "useAuth",
       "norm_label": "loginroute()"
     },
     {
@@ -4234,8 +4234,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "components_auth_guard",
-      "community": 51,
-      "community_name": "auth-guard.tsx",
+      "community": 28,
+      "community_name": "useAuth",
       "norm_label": "auth-guard.tsx"
     },
     {
@@ -4245,8 +4245,8 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "components_auth_guard_authguardprops",
-      "community": 51,
-      "community_name": "auth-guard.tsx",
+      "community": 28,
+      "community_name": "useAuth",
       "norm_label": "authguardprops"
     },
     {
@@ -4256,8 +4256,8 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "components_auth_guard_public_routes",
-      "community": 51,
-      "community_name": "auth-guard.tsx",
+      "community": 28,
+      "community_name": "useAuth",
       "norm_label": "public_routes"
     },
     {
@@ -4267,8 +4267,8 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "components_auth_guard_getsafecallbackurl",
-      "community": 51,
-      "community_name": "auth-guard.tsx",
+      "community": 28,
+      "community_name": "useAuth",
       "norm_label": "getsafecallbackurl()"
     },
     {
@@ -4278,8 +4278,8 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "components_auth_guard_authguard",
-      "community": 51,
-      "community_name": "auth-guard.tsx",
+      "community": 28,
+      "community_name": "useAuth",
       "norm_label": "authguard()"
     },
     {
@@ -4333,8 +4333,8 @@
       "source_location": "L27",
       "_origin": "ast",
       "id": "components_custom_marker_form_custommarkerformprops",
-      "community": 8,
-      "community_name": "utils.ts",
+      "community": 64,
+      "community_name": "CustomMarkerType",
       "norm_label": "custommarkerformprops"
     },
     {
@@ -4366,8 +4366,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "components_custom_marker_management",
-      "community": 8,
-      "community_name": "utils.ts",
+      "community": 38,
+      "community_name": "custom-marker-management.tsx",
       "norm_label": "custom-marker-management.tsx"
     },
     {
@@ -4388,8 +4388,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "components_custom_marker_preview",
-      "community": 8,
-      "community_name": "utils.ts",
+      "community": 1,
+      "community_name": "custom-marker-preview.tsx",
       "norm_label": "custom-marker-preview.tsx"
     },
     {
@@ -4399,8 +4399,8 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "components_custom_marker_preview_formatattributevalue",
-      "community": 8,
-      "community_name": "utils.ts",
+      "community": 1,
+      "community_name": "custom-marker-preview.tsx",
       "norm_label": "formatattributevalue()"
     },
     {
@@ -4410,8 +4410,8 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "components_custom_marker_preview_formatcoordinate",
-      "community": 8,
-      "community_name": "utils.ts",
+      "community": 1,
+      "community_name": "custom-marker-preview.tsx",
       "norm_label": "formatcoordinate()"
     },
     {
@@ -4421,8 +4421,8 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "components_custom_marker_preview_custommarkerpreviewprops",
-      "community": 8,
-      "community_name": "utils.ts",
+      "community": 64,
+      "community_name": "CustomMarkerType",
       "norm_label": "custommarkerpreviewprops"
     },
     {
@@ -4432,8 +4432,8 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "components_custom_marker_preview_custommarkerpreview",
-      "community": 8,
-      "community_name": "utils.ts",
+      "community": 1,
+      "community_name": "custom-marker-preview.tsx",
       "norm_label": "custommarkerpreview()"
     },
     {
@@ -4454,8 +4454,8 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "components_custom_marker_type_form_custommarkertypeformprops",
-      "community": 8,
-      "community_name": "utils.ts",
+      "community": 64,
+      "community_name": "CustomMarkerType",
       "norm_label": "custommarkertypeformprops"
     },
     {
@@ -4509,8 +4509,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "components_custom_marker_type_list",
-      "community": 8,
-      "community_name": "utils.ts",
+      "community": 1,
+      "community_name": "custom-marker-preview.tsx",
       "norm_label": "custom-marker-type-list.tsx"
     },
     {
@@ -4520,8 +4520,8 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "components_custom_marker_type_list_custommarkertypelistprops",
-      "community": 8,
-      "community_name": "utils.ts",
+      "community": 64,
+      "community_name": "CustomMarkerType",
       "norm_label": "custommarkertypelistprops"
     },
     {
@@ -4531,8 +4531,8 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "components_custom_marker_type_list_custommarkertypelist",
-      "community": 8,
-      "community_name": "utils.ts",
+      "community": 1,
+      "community_name": "custom-marker-preview.tsx",
       "norm_label": "custommarkertypelist()"
     },
     {
@@ -4542,8 +4542,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "components_custom_marker_type_preview",
-      "community": 8,
-      "community_name": "utils.ts",
+      "community": 1,
+      "community_name": "custom-marker-preview.tsx",
       "norm_label": "custom-marker-type-preview.tsx"
     },
     {
@@ -4553,8 +4553,8 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "components_custom_marker_type_preview_custommarkertypepreviewprops",
-      "community": 8,
-      "community_name": "utils.ts",
+      "community": 64,
+      "community_name": "CustomMarkerType",
       "norm_label": "custommarkertypepreviewprops"
     },
     {
@@ -4564,8 +4564,8 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "components_custom_marker_type_preview_custommarkertypepreview",
-      "community": 8,
-      "community_name": "utils.ts",
+      "community": 38,
+      "community_name": "custom-marker-management.tsx",
       "norm_label": "custommarkertypepreview()"
     },
     {
@@ -4663,8 +4663,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "components_dashboard_overview",
-      "community": 12,
-      "community_name": "AuthSession",
+      "community": 125,
+      "community_name": "sidebar-panel.tsx",
       "norm_label": "dashboard-overview.tsx"
     },
     {
@@ -4685,8 +4685,8 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "components_dashboard_overview_statcard",
-      "community": 12,
-      "community_name": "AuthSession",
+      "community": 125,
+      "community_name": "sidebar-panel.tsx",
       "norm_label": "statcard()"
     },
     {
@@ -4696,8 +4696,8 @@
       "source_location": "L51",
       "_origin": "ast",
       "id": "components_dashboard_overview_dashboardoverview",
-      "community": 12,
-      "community_name": "AuthSession",
+      "community": 125,
+      "community_name": "sidebar-panel.tsx",
       "norm_label": "dashboardoverview()"
     },
     {
@@ -4707,8 +4707,8 @@
       "source_location": "L203",
       "_origin": "ast",
       "id": "components_dashboard_overview_infoitem",
-      "community": 12,
-      "community_name": "AuthSession",
+      "community": 125,
+      "community_name": "sidebar-panel.tsx",
       "norm_label": "infoitem()"
     },
     {
@@ -4718,8 +4718,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "components_dashboard_page_shell",
-      "community": 50,
-      "community_name": "dashboard-page-shell.tsx",
+      "community": 28,
+      "community_name": "useAuth",
       "norm_label": "dashboard-page-shell.tsx"
     },
     {
@@ -4729,8 +4729,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "components_dashboard_page_shell_dashboardpageshellprops",
-      "community": 33,
-      "community_name": "EntityFactory.ts",
+      "community": 66,
+      "community_name": "incident-impact-summary.tsx",
       "norm_label": "dashboardpageshellprops"
     },
     {
@@ -4740,8 +4740,8 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "components_dashboard_page_shell_dashboardpageshell",
-      "community": 50,
-      "community_name": "dashboard-page-shell.tsx",
+      "community": 28,
+      "community_name": "useAuth",
       "norm_label": "dashboardpageshell()"
     },
     {
@@ -4751,8 +4751,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "components_default_session_indicator",
-      "community": 59,
-      "community_name": "default-session-indicator.tsx",
+      "community": 28,
+      "community_name": "useAuth",
       "norm_label": "default-session-indicator.tsx"
     },
     {
@@ -4762,8 +4762,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "components_default_session_indicator_defaultsessionindicator",
-      "community": 59,
-      "community_name": "default-session-indicator.tsx",
+      "community": 28,
+      "community_name": "useAuth",
       "norm_label": "defaultsessionindicator()"
     },
     {
@@ -5092,8 +5092,8 @@
       "source_location": "L449",
       "_origin": "ast",
       "id": "components_disaster_map_mapcontrolmethods",
-      "community": 15,
-      "community_name": "dashboard/page.tsx",
+      "community": 8,
+      "community_name": "utils.ts",
       "norm_label": "mapcontrolmethods"
     },
     {
@@ -5103,8 +5103,8 @@
       "source_location": "L457",
       "_origin": "ast",
       "id": "components_disaster_map_disastermapprops",
-      "community": 1,
-      "community_name": "CustomMarker",
+      "community": 6,
+      "community_name": "disaster-map.tsx",
       "norm_label": "disastermapprops"
     },
     {
@@ -5180,8 +5180,8 @@
       "source_location": "L93",
       "_origin": "ast",
       "id": "components_entity_management_configs_asboolean",
-      "community": 128,
-      "community_name": "commaText",
+      "community": 0,
+      "community_name": "entity-management-configs.tsx",
       "norm_label": "asboolean()"
     },
     {
@@ -5191,8 +5191,8 @@
       "source_location": "L101",
       "_origin": "ast",
       "id": "components_entity_management_configs_commatext",
-      "community": 128,
-      "community_name": "commaText",
+      "community": 0,
+      "community_name": "entity-management-configs.tsx",
       "norm_label": "commatext()"
     },
     {
@@ -5224,8 +5224,8 @@
       "source_location": "L113",
       "_origin": "ast",
       "id": "components_entity_management_configs_tolocaldatetime",
-      "community": 128,
-      "community_name": "commaText",
+      "community": 0,
+      "community_name": "entity-management-configs.tsx",
       "norm_label": "tolocaldatetime()"
     },
     {
@@ -5257,8 +5257,8 @@
       "source_location": "L141",
       "_origin": "ast",
       "id": "components_entity_management_configs_statusbadge",
-      "community": 38,
-      "community_name": "statusBadge",
+      "community": 0,
+      "community_name": "entity-management-configs.tsx",
       "norm_label": "statusbadge()"
     },
     {
@@ -5268,8 +5268,8 @@
       "source_location": "L162",
       "_origin": "ast",
       "id": "components_entity_management_configs_capacitybar",
-      "community": 38,
-      "community_name": "statusBadge",
+      "community": 0,
+      "community_name": "entity-management-configs.tsx",
       "norm_label": "capacitybar()"
     },
     {
@@ -5312,8 +5312,8 @@
       "source_location": "L249",
       "_origin": "ast",
       "id": "components_entity_management_configs_incidenttoform",
-      "community": 128,
-      "community_name": "commaText",
+      "community": 0,
+      "community_name": "entity-management-configs.tsx",
       "norm_label": "incidenttoform()"
     },
     {
@@ -5345,8 +5345,8 @@
       "source_location": "L349",
       "_origin": "ast",
       "id": "components_entity_management_configs_incidentrelatedkey",
-      "community": 38,
-      "community_name": "statusBadge",
+      "community": 0,
+      "community_name": "entity-management-configs.tsx",
       "norm_label": "incidentrelatedkey"
     },
     {
@@ -5356,8 +5356,8 @@
       "source_location": "L351",
       "_origin": "ast",
       "id": "components_entity_management_configs_readrelatedarray",
-      "community": 11,
-      "community_name": "incident-report-form-mutations.ts",
+      "community": 22,
+      "community_name": "incident-detail.tsx",
       "norm_label": "readrelatedarray()"
     },
     {
@@ -5378,8 +5378,8 @@
       "source_location": "L364",
       "_origin": "ast",
       "id": "components_entity_management_configs_incidentrelatedformsections",
-      "community": 11,
-      "community_name": "incident-report-form-mutations.ts",
+      "community": 22,
+      "community_name": "incident-detail.tsx",
       "norm_label": "incidentrelatedformsections()"
     },
     {
@@ -5389,8 +5389,8 @@
       "source_location": "L533",
       "_origin": "ast",
       "id": "components_entity_management_configs_syncincidentrelateddata",
-      "community": 11,
-      "community_name": "incident-report-form-mutations.ts",
+      "community": 22,
+      "community_name": "incident-detail.tsx",
       "norm_label": "syncincidentrelateddata()"
     },
     {
@@ -5400,8 +5400,8 @@
       "source_location": "L634",
       "_origin": "ast",
       "id": "components_entity_management_configs_incidentsmanagement",
-      "community": 50,
-      "community_name": "dashboard-page-shell.tsx",
+      "community": 11,
+      "community_name": "incident-report-form-mutations.ts",
       "norm_label": "incidentsmanagement()"
     },
     {
@@ -5433,8 +5433,8 @@
       "source_location": "L789",
       "_origin": "ast",
       "id": "components_entity_management_configs_sheltertoform",
-      "community": 128,
-      "community_name": "commaText",
+      "community": 0,
+      "community_name": "entity-management-configs.tsx",
       "norm_label": "sheltertoform()"
     },
     {
@@ -5455,8 +5455,8 @@
       "source_location": "L875",
       "_origin": "ast",
       "id": "components_entity_management_configs_createshelter",
-      "community": 134,
-      "community_name": ".createShelter",
+      "community": 33,
+      "community_name": "EntityFactory.ts",
       "norm_label": "createshelter()"
     },
     {
@@ -5466,8 +5466,8 @@
       "source_location": "L879",
       "_origin": "ast",
       "id": "components_entity_management_configs_shelterdetail",
-      "community": 38,
-      "community_name": "statusBadge",
+      "community": 0,
+      "community_name": "entity-management-configs.tsx",
       "norm_label": "shelterdetail()"
     },
     {
@@ -5477,8 +5477,8 @@
       "source_location": "L919",
       "_origin": "ast",
       "id": "components_entity_management_configs_sheltermobilerow",
-      "community": 38,
-      "community_name": "statusBadge",
+      "community": 0,
+      "community_name": "entity-management-configs.tsx",
       "norm_label": "sheltermobilerow()"
     },
     {
@@ -5488,8 +5488,8 @@
       "source_location": "L956",
       "_origin": "ast",
       "id": "components_entity_management_configs_sheltersmanagement",
-      "community": 38,
-      "community_name": "statusBadge",
+      "community": 0,
+      "community_name": "entity-management-configs.tsx",
       "norm_label": "sheltersmanagement()"
     },
     {
@@ -5521,8 +5521,8 @@
       "source_location": "L1049",
       "_origin": "ast",
       "id": "components_entity_management_configs_evacuationtoform",
-      "community": 128,
-      "community_name": "commaText",
+      "community": 0,
+      "community_name": "entity-management-configs.tsx",
       "norm_label": "evacuationtoform()"
     },
     {
@@ -5543,8 +5543,8 @@
       "source_location": "L1121",
       "_origin": "ast",
       "id": "components_entity_management_configs_createevacuationpoint",
-      "community": 133,
-      "community_name": ".createEvacuationPoint",
+      "community": 33,
+      "community_name": "EntityFactory.ts",
       "norm_label": "createevacuationpoint()"
     },
     {
@@ -5554,8 +5554,8 @@
       "source_location": "L1125",
       "_origin": "ast",
       "id": "components_entity_management_configs_evacuationdetail",
-      "community": 38,
-      "community_name": "statusBadge",
+      "community": 0,
+      "community_name": "entity-management-configs.tsx",
       "norm_label": "evacuationdetail()"
     },
     {
@@ -5565,8 +5565,8 @@
       "source_location": "L1163",
       "_origin": "ast",
       "id": "components_entity_management_configs_evacuationmobilerow",
-      "community": 38,
-      "community_name": "statusBadge",
+      "community": 0,
+      "community_name": "entity-management-configs.tsx",
       "norm_label": "evacuationmobilerow()"
     },
     {
@@ -5576,8 +5576,8 @@
       "source_location": "L1200",
       "_origin": "ast",
       "id": "components_entity_management_configs_evacuationpointsmanagement",
-      "community": 38,
-      "community_name": "statusBadge",
+      "community": 0,
+      "community_name": "entity-management-configs.tsx",
       "norm_label": "evacuationpointsmanagement()"
     },
     {
@@ -5631,8 +5631,8 @@
       "source_location": "L1281",
       "_origin": "ast",
       "id": "components_entity_management_configs_createactivitylog",
-      "community": 30,
-      "community_name": "asString",
+      "community": 21,
+      "community_name": "ActivityLog",
       "norm_label": "createactivitylog()"
     },
     {
@@ -5697,8 +5697,8 @@
       "source_location": "L1367",
       "_origin": "ast",
       "id": "components_entity_management_configs_createneed",
-      "community": 11,
-      "community_name": "incident-report-form-mutations.ts",
+      "community": 30,
+      "community_name": "asString",
       "norm_label": "createneed()"
     },
     {
@@ -5708,8 +5708,8 @@
       "source_location": "L1371",
       "_origin": "ast",
       "id": "components_entity_management_configs_needsmanagement",
-      "community": 38,
-      "community_name": "statusBadge",
+      "community": 0,
+      "community_name": "entity-management-configs.tsx",
       "norm_label": "needsmanagement()"
     },
     {
@@ -5763,8 +5763,8 @@
       "source_location": "L1445",
       "_origin": "ast",
       "id": "components_entity_management_configs_createvictim",
-      "community": 11,
-      "community_name": "incident-report-form-mutations.ts",
+      "community": 30,
+      "community_name": "asString",
       "norm_label": "createvictim()"
     },
     {
@@ -5774,8 +5774,8 @@
       "source_location": "L1449",
       "_origin": "ast",
       "id": "components_entity_management_configs_victimsmanagement",
-      "community": 38,
-      "community_name": "statusBadge",
+      "community": 0,
+      "community_name": "entity-management-configs.tsx",
       "norm_label": "victimsmanagement()"
     },
     {
@@ -5796,8 +5796,8 @@
       "source_location": "L1488",
       "_origin": "ast",
       "id": "components_entity_management_configs_historytoform",
-      "community": 128,
-      "community_name": "commaText",
+      "community": 0,
+      "community_name": "entity-management-configs.tsx",
       "norm_label": "historytoform()"
     },
     {
@@ -5851,8 +5851,8 @@
       "source_location": "L1569",
       "_origin": "ast",
       "id": "components_entity_management_configs_phototoform",
-      "community": 128,
-      "community_name": "commaText",
+      "community": 0,
+      "community_name": "entity-management-configs.tsx",
       "norm_label": "phototoform()"
     },
     {
@@ -5939,8 +5939,8 @@
       "source_location": "L31",
       "_origin": "ast",
       "id": "components_entity_management_page_entityformstate",
-      "community": 128,
-      "community_name": "commaText",
+      "community": 0,
+      "community_name": "entity-management-configs.tsx",
       "norm_label": "entityformstate"
     },
     {
@@ -5961,8 +5961,8 @@
       "source_location": "L34",
       "_origin": "ast",
       "id": "components_entity_management_page_managedentityservice_list",
-      "community": 49,
-      "community_name": "LogApi.ts",
+      "community": 6,
+      "community_name": "disaster-map.tsx",
       "norm_label": ".list()"
     },
     {
@@ -6247,8 +6247,8 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "components_evacuation_point_form_evacuationpointformprops",
-      "community": 21,
-      "community_name": "EvacuationPoint",
+      "community": 8,
+      "community_name": "utils.ts",
       "norm_label": "evacuationpointformprops"
     },
     {
@@ -6269,7 +6269,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "components_incident_detail_view",
-      "community": 3,
+      "community": 15,
       "community_name": "incident-detail-view.tsx",
       "norm_label": "incident-detail-view.tsx"
     },
@@ -6280,7 +6280,7 @@
       "source_location": "L57",
       "_origin": "ast",
       "id": "components_incident_detail_view_incident_detail_tab_ids",
-      "community": 3,
+      "community": 15,
       "community_name": "incident-detail-view.tsx",
       "norm_label": "incident_detail_tab_ids"
     },
@@ -6291,7 +6291,7 @@
       "source_location": "L58",
       "_origin": "ast",
       "id": "components_incident_detail_view_incidentdetailtab",
-      "community": 3,
+      "community": 15,
       "community_name": "incident-detail-view.tsx",
       "norm_label": "incidentdetailtab"
     },
@@ -6302,8 +6302,8 @@
       "source_location": "L60",
       "_origin": "ast",
       "id": "components_incident_detail_view_incidentdetailviewprops",
-      "community": 18,
-      "community_name": "Incident",
+      "community": 15,
+      "community_name": "incident-detail-view.tsx",
       "norm_label": "incidentdetailviewprops"
     },
     {
@@ -6313,7 +6313,7 @@
       "source_location": "L67",
       "_origin": "ast",
       "id": "components_incident_detail_view_formatdatetime",
-      "community": 3,
+      "community": 15,
       "community_name": "incident-detail-view.tsx",
       "norm_label": "formatdatetime()"
     },
@@ -6324,7 +6324,7 @@
       "source_location": "L80",
       "_origin": "ast",
       "id": "components_incident_detail_view_statusstyle",
-      "community": 3,
+      "community": 15,
       "community_name": "incident-detail-view.tsx",
       "norm_label": "statusstyle()"
     },
@@ -6335,7 +6335,7 @@
       "source_location": "L105",
       "_origin": "ast",
       "id": "components_incident_detail_view_pct",
-      "community": 3,
+      "community": 15,
       "community_name": "incident-detail-view.tsx",
       "norm_label": "pct()"
     },
@@ -6346,7 +6346,7 @@
       "source_location": "L109",
       "_origin": "ast",
       "id": "components_incident_detail_view_remainingneed",
-      "community": 3,
+      "community": 15,
       "community_name": "incident-detail-view.tsx",
       "norm_label": "remainingneed()"
     },
@@ -6357,7 +6357,7 @@
       "source_location": "L113",
       "_origin": "ast",
       "id": "components_incident_detail_view_distancekm",
-      "community": 3,
+      "community": 15,
       "community_name": "incident-detail-view.tsx",
       "norm_label": "distancekm()"
     },
@@ -6368,8 +6368,8 @@
       "source_location": "L132",
       "_origin": "ast",
       "id": "components_incident_detail_view_stattile",
-      "community": 9,
-      "community_name": "cn",
+      "community": 15,
+      "community_name": "incident-detail-view.tsx",
       "norm_label": "stattile()"
     },
     {
@@ -6379,7 +6379,7 @@
       "source_location": "L156",
       "_origin": "ast",
       "id": "components_incident_detail_view_emptystate",
-      "community": 3,
+      "community": 15,
       "community_name": "incident-detail-view.tsx",
       "norm_label": "emptystate()"
     },
@@ -6390,7 +6390,7 @@
       "source_location": "L164",
       "_origin": "ast",
       "id": "components_incident_detail_view_isincidentdetailtab",
-      "community": 3,
+      "community": 15,
       "community_name": "incident-detail-view.tsx",
       "norm_label": "isincidentdetailtab()"
     },
@@ -6401,7 +6401,7 @@
       "source_location": "L168",
       "_origin": "ast",
       "id": "components_incident_detail_view_incidentdetailview",
-      "community": 3,
+      "community": 15,
       "community_name": "incident-detail-view.tsx",
       "norm_label": "incidentdetailview()"
     },
@@ -6555,7 +6555,7 @@
       "source_location": "L240",
       "_origin": "ast",
       "id": "components_incident_detail_safeincidentimage",
-      "community": 3,
+      "community": 15,
       "community_name": "incident-detail-view.tsx",
       "norm_label": "safeincidentimage()"
     },
@@ -6588,8 +6588,8 @@
       "source_location": "L308",
       "_origin": "ast",
       "id": "components_incident_detail_updatestatusmodal",
-      "community": 11,
-      "community_name": "incident-report-form-mutations.ts",
+      "community": 22,
+      "community_name": "incident-detail.tsx",
       "norm_label": "updatestatusmodal()"
     },
     {
@@ -6633,7 +6633,7 @@
       "_origin": "ast",
       "id": "components_incident_impact_summary",
       "community": 66,
-      "community_name": "incident-contract.test.mjs",
+      "community_name": "incident-impact-summary.tsx",
       "norm_label": "incident-impact-summary.tsx"
     },
     {
@@ -6644,7 +6644,7 @@
       "_origin": "ast",
       "id": "components_incident_impact_summary_incidentimpactsummaryprops",
       "community": 66,
-      "community_name": "incident-contract.test.mjs",
+      "community_name": "incident-impact-summary.tsx",
       "norm_label": "incidentimpactsummaryprops"
     },
     {
@@ -6655,7 +6655,7 @@
       "_origin": "ast",
       "id": "components_incident_impact_summary_formatconditionupdatedate",
       "community": 66,
-      "community_name": "incident-contract.test.mjs",
+      "community_name": "incident-impact-summary.tsx",
       "norm_label": "formatconditionupdatedate()"
     },
     {
@@ -6666,7 +6666,7 @@
       "_origin": "ast",
       "id": "components_incident_impact_summary_incidentimpactsummary",
       "community": 66,
-      "community_name": "incident-contract.test.mjs",
+      "community_name": "incident-impact-summary.tsx",
       "norm_label": "incidentimpactsummary()"
     },
     {
@@ -6677,7 +6677,7 @@
       "_origin": "ast",
       "id": "components_incident_impact_summary_compactimpactgroup",
       "community": 66,
-      "community_name": "incident-contract.test.mjs",
+      "community_name": "incident-impact-summary.tsx",
       "norm_label": "compactimpactgroup()"
     },
     {
@@ -6688,7 +6688,7 @@
       "_origin": "ast",
       "id": "components_incident_impact_summary_impactgroup",
       "community": 66,
-      "community_name": "incident-contract.test.mjs",
+      "community_name": "incident-impact-summary.tsx",
       "norm_label": "impactgroup()"
     },
     {
@@ -6720,8 +6720,8 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "components_incident_list_page_filters",
-      "community": 33,
-      "community_name": "EntityFactory.ts",
+      "community": 42,
+      "community_name": "incident-list-page.tsx",
       "norm_label": "filters"
     },
     {
@@ -6827,18 +6827,18 @@
       "label": "Filters",
       "file_type": "code",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L96",
+      "source_location": "L97",
       "_origin": "ast",
       "id": "components_incident_report_filters",
-      "community": 33,
-      "community_name": "EntityFactory.ts",
+      "community": 42,
+      "community_name": "incident-list-page.tsx",
       "norm_label": "filters"
     },
     {
       "label": "IncidentReportProps",
       "file_type": "code",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L106",
+      "source_location": "L107",
       "_origin": "ast",
       "id": "components_incident_report_incidentreportprops",
       "community": 12,
@@ -6849,7 +6849,7 @@
       "label": "StoredReportFilters",
       "file_type": "code",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L112",
+      "source_location": "L113",
       "_origin": "ast",
       "id": "components_incident_report_storedreportfilters",
       "community": 37,
@@ -6860,7 +6860,7 @@
       "label": "todayString()",
       "file_type": "code",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L118",
+      "source_location": "L119",
       "_origin": "ast",
       "id": "components_incident_report_todaystring",
       "community": 37,
@@ -6871,7 +6871,7 @@
       "label": "defaultFilters()",
       "file_type": "code",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L124",
+      "source_location": "L125",
       "_origin": "ast",
       "id": "components_incident_report_defaultfilters",
       "community": 37,
@@ -6882,7 +6882,7 @@
       "label": "readInitialFilters()",
       "file_type": "code",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L136",
+      "source_location": "L137",
       "_origin": "ast",
       "id": "components_incident_report_readinitialfilters",
       "community": 37,
@@ -6893,7 +6893,7 @@
       "label": "getTypeIcon()",
       "file_type": "code",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L152",
+      "source_location": "L153",
       "_origin": "ast",
       "id": "components_incident_report_gettypeicon",
       "community": 37,
@@ -6904,7 +6904,7 @@
       "label": "formatDate()",
       "file_type": "code",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L172",
+      "source_location": "L173",
       "_origin": "ast",
       "id": "components_incident_report_formatdate",
       "community": 37,
@@ -6915,7 +6915,7 @@
       "label": "formatDateTime()",
       "file_type": "code",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L177",
+      "source_location": "L178",
       "_origin": "ast",
       "id": "components_incident_report_formatdatetime",
       "community": 37,
@@ -6926,7 +6926,7 @@
       "label": "ChartSummary()",
       "file_type": "code",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L188",
+      "source_location": "L189",
       "_origin": "ast",
       "id": "components_incident_report_chartsummary",
       "community": 37,
@@ -6937,7 +6937,7 @@
       "label": "ChartEmptyState()",
       "file_type": "code",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L192",
+      "source_location": "L193",
       "_origin": "ast",
       "id": "components_incident_report_chartemptystate",
       "community": 37,
@@ -6945,10 +6945,21 @@
       "norm_label": "chartemptystate()"
     },
     {
+      "label": "renderPieLabel()",
+      "file_type": "code",
+      "source_file": "components/incident-report.tsx",
+      "source_location": "L197",
+      "_origin": "ast",
+      "id": "components_incident_report_renderpielabel",
+      "community": 37,
+      "community_name": "incident-report.tsx",
+      "norm_label": "renderpielabel()"
+    },
+    {
       "label": "IncidentReport()",
       "file_type": "code",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L196",
+      "source_location": "L225",
       "_origin": "ast",
       "id": "components_incident_report_incidentreport",
       "community": 37,
@@ -6962,8 +6973,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "components_login_page",
-      "community": 57,
-      "community_name": "getAuthService",
+      "community": 28,
+      "community_name": "useAuth",
       "norm_label": "login-page.tsx"
     },
     {
@@ -6973,8 +6984,8 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "components_login_page_getsafecallbackurl",
-      "community": 57,
-      "community_name": "getAuthService",
+      "community": 28,
+      "community_name": "useAuth",
       "norm_label": "getsafecallbackurl()"
     },
     {
@@ -6984,8 +6995,8 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "components_login_page_loginpage",
-      "community": 57,
-      "community_name": "getAuthService",
+      "community": 28,
+      "community_name": "useAuth",
       "norm_label": "loginpage()"
     },
     {
@@ -7050,8 +7061,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "components_map_entities_panel",
-      "community": 15,
-      "community_name": "dashboard/page.tsx",
+      "community": 8,
+      "community_name": "utils.ts",
       "norm_label": "map-entities-panel.tsx"
     },
     {
@@ -7061,8 +7072,8 @@
       "source_location": "L52",
       "_origin": "ast",
       "id": "components_map_entities_panel_entitytype",
-      "community": 15,
-      "community_name": "dashboard/page.tsx",
+      "community": 8,
+      "community_name": "utils.ts",
       "norm_label": "entitytype"
     },
     {
@@ -7072,8 +7083,8 @@
       "source_location": "L53",
       "_origin": "ast",
       "id": "components_map_entities_panel_mobilepanelstate",
-      "community": 15,
-      "community_name": "dashboard/page.tsx",
+      "community": 8,
+      "community_name": "utils.ts",
       "norm_label": "mobilepanelstate"
     },
     {
@@ -7083,8 +7094,8 @@
       "source_location": "L55",
       "_origin": "ast",
       "id": "components_map_entities_panel_mapentitiespanelprops",
-      "community": 43,
-      "community_name": "Shelter",
+      "community": 8,
+      "community_name": "utils.ts",
       "norm_label": "mapentitiespanelprops"
     },
     {
@@ -7094,8 +7105,8 @@
       "source_location": "L83",
       "_origin": "ast",
       "id": "components_map_entities_panel_getseveritycolor",
-      "community": 15,
-      "community_name": "dashboard/page.tsx",
+      "community": 8,
+      "community_name": "utils.ts",
       "norm_label": "getseveritycolor()"
     },
     {
@@ -7105,8 +7116,8 @@
       "source_location": "L96",
       "_origin": "ast",
       "id": "components_map_entities_panel_getstatusstyle",
-      "community": 15,
-      "community_name": "dashboard/page.tsx",
+      "community": 8,
+      "community_name": "utils.ts",
       "norm_label": "getstatusstyle()"
     },
     {
@@ -7116,8 +7127,8 @@
       "source_location": "L113",
       "_origin": "ast",
       "id": "components_map_entities_panel_gettypeicon",
-      "community": 15,
-      "community_name": "dashboard/page.tsx",
+      "community": 8,
+      "community_name": "utils.ts",
       "norm_label": "gettypeicon()"
     },
     {
@@ -7127,8 +7138,8 @@
       "source_location": "L133",
       "_origin": "ast",
       "id": "components_map_entities_panel_mapentitiespanel",
-      "community": 15,
-      "community_name": "dashboard/page.tsx",
+      "community": 8,
+      "community_name": "utils.ts",
       "norm_label": "mapentitiespanel()"
     },
     {
@@ -7348,7 +7359,7 @@
       "_origin": "ast",
       "id": "components_operations_overview",
       "community": 3,
-      "community_name": "incident-detail-view.tsx",
+      "community_name": "operations-overview.tsx",
       "norm_label": "operations-overview.tsx"
     },
     {
@@ -7359,7 +7370,7 @@
       "_origin": "ast",
       "id": "components_operations_overview_overviewtab",
       "community": 3,
-      "community_name": "incident-detail-view.tsx",
+      "community_name": "operations-overview.tsx",
       "norm_label": "overviewtab"
     },
     {
@@ -7369,7 +7380,7 @@
       "source_location": "L52",
       "_origin": "ast",
       "id": "components_operations_overview_operationsdata",
-      "community": 46,
+      "community": 27,
       "community_name": "Need",
       "norm_label": "operationsdata"
     },
@@ -7381,7 +7392,7 @@
       "_origin": "ast",
       "id": "components_operations_overview_emptydata",
       "community": 3,
-      "community_name": "incident-detail-view.tsx",
+      "community_name": "operations-overview.tsx",
       "norm_label": "emptydata"
     },
     {
@@ -7392,7 +7403,7 @@
       "_origin": "ast",
       "id": "components_operations_overview_formatdatetime",
       "community": 3,
-      "community_name": "incident-detail-view.tsx",
+      "community_name": "operations-overview.tsx",
       "norm_label": "formatdatetime()"
     },
     {
@@ -7403,7 +7414,7 @@
       "_origin": "ast",
       "id": "components_operations_overview_agehours",
       "community": 3,
-      "community_name": "incident-detail-view.tsx",
+      "community_name": "operations-overview.tsx",
       "norm_label": "agehours()"
     },
     {
@@ -7414,7 +7425,7 @@
       "_origin": "ast",
       "id": "components_operations_overview_remainingneed",
       "community": 3,
-      "community_name": "incident-detail-view.tsx",
+      "community_name": "operations-overview.tsx",
       "norm_label": "remainingneed()"
     },
     {
@@ -7425,7 +7436,7 @@
       "_origin": "ast",
       "id": "components_operations_overview_fulfillmentpct",
       "community": 3,
-      "community_name": "incident-detail-view.tsx",
+      "community_name": "operations-overview.tsx",
       "norm_label": "fulfillmentpct()"
     },
     {
@@ -7436,7 +7447,7 @@
       "_origin": "ast",
       "id": "components_operations_overview_capacitypct",
       "community": 3,
-      "community_name": "incident-detail-view.tsx",
+      "community_name": "operations-overview.tsx",
       "norm_label": "capacitypct()"
     },
     {
@@ -7447,7 +7458,7 @@
       "_origin": "ast",
       "id": "components_operations_overview_groupcount",
       "community": 3,
-      "community_name": "incident-detail-view.tsx",
+      "community_name": "operations-overview.tsx",
       "norm_label": "groupcount()"
     },
     {
@@ -7458,7 +7469,7 @@
       "_origin": "ast",
       "id": "components_operations_overview_statustone",
       "community": 3,
-      "community_name": "incident-detail-view.tsx",
+      "community_name": "operations-overview.tsx",
       "norm_label": "statustone()"
     },
     {
@@ -7469,7 +7480,7 @@
       "_origin": "ast",
       "id": "components_operations_overview_badge",
       "community": 3,
-      "community_name": "incident-detail-view.tsx",
+      "community_name": "operations-overview.tsx",
       "norm_label": "badge()"
     },
     {
@@ -7479,8 +7490,8 @@
       "source_location": "L140",
       "_origin": "ast",
       "id": "components_operations_overview_kpicard",
-      "community": 9,
-      "community_name": "cn",
+      "community": 3,
+      "community_name": "operations-overview.tsx",
       "norm_label": "kpicard()"
     },
     {
@@ -7491,7 +7502,7 @@
       "_origin": "ast",
       "id": "components_operations_overview_metricbar",
       "community": 3,
-      "community_name": "incident-detail-view.tsx",
+      "community_name": "operations-overview.tsx",
       "norm_label": "metricbar()"
     },
     {
@@ -7502,7 +7513,7 @@
       "_origin": "ast",
       "id": "components_operations_overview_capacitybar",
       "community": 3,
-      "community_name": "incident-detail-view.tsx",
+      "community_name": "operations-overview.tsx",
       "norm_label": "capacitybar()"
     },
     {
@@ -7513,7 +7524,7 @@
       "_origin": "ast",
       "id": "components_operations_overview_emptystate",
       "community": 3,
-      "community_name": "incident-detail-view.tsx",
+      "community_name": "operations-overview.tsx",
       "norm_label": "emptystate()"
     },
     {
@@ -7524,7 +7535,7 @@
       "_origin": "ast",
       "id": "components_operations_overview_drilldownlinks",
       "community": 3,
-      "community_name": "incident-detail-view.tsx",
+      "community_name": "operations-overview.tsx",
       "norm_label": "drilldownlinks()"
     },
     {
@@ -7535,7 +7546,7 @@
       "_origin": "ast",
       "id": "components_operations_overview_operationsoverview",
       "community": 3,
-      "community_name": "incident-detail-view.tsx",
+      "community_name": "operations-overview.tsx",
       "norm_label": "operationsoverview()"
     },
     {
@@ -7644,8 +7655,8 @@
       "source_location": "L120",
       "_origin": "ast",
       "id": "components_report_form_reportformdata",
-      "community": 33,
-      "community_name": "EntityFactory.ts",
+      "community": 66,
+      "community_name": "incident-impact-summary.tsx",
       "norm_label": "reportformdata"
     },
     {
@@ -7721,8 +7732,8 @@
       "source_location": "L160",
       "_origin": "ast",
       "id": "components_report_form_formatfilesize",
-      "community": 11,
-      "community_name": "incident-report-form-mutations.ts",
+      "community": 22,
+      "community_name": "incident-detail.tsx",
       "norm_label": "formatfilesize()"
     },
     {
@@ -7732,8 +7743,8 @@
       "source_location": "L165",
       "_origin": "ast",
       "id": "components_report_form_getreportsubmiterrormessage",
-      "community": 11,
-      "community_name": "incident-report-form-mutations.ts",
+      "community": 22,
+      "community_name": "incident-detail.tsx",
       "norm_label": "getreportsubmiterrormessage()"
     },
     {
@@ -7798,8 +7809,8 @@
       "source_location": "L454",
       "_origin": "ast",
       "id": "components_report_form_reportform",
-      "community": 11,
-      "community_name": "incident-report-form-mutations.ts",
+      "community": 22,
+      "community_name": "incident-detail.tsx",
       "norm_label": "reportform()"
     },
     {
@@ -7963,8 +7974,8 @@
       "source_location": "L104",
       "_origin": "ast",
       "id": "components_sidebar_panel_sidebarpanelprops",
-      "community": 12,
-      "community_name": "AuthSession",
+      "community": 125,
+      "community_name": "sidebar-panel.tsx",
       "norm_label": "sidebarpanelprops"
     },
     {
@@ -8007,8 +8018,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "components_ui_accordion",
-      "community": 131,
-      "community_name": "accordion.tsx",
+      "community": 9,
+      "community_name": "cn",
       "norm_label": "accordion.tsx"
     },
     {
@@ -8018,8 +8029,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "components_ui_accordion_accordion",
-      "community": 131,
-      "community_name": "accordion.tsx",
+      "community": 9,
+      "community_name": "cn",
       "norm_label": "accordion()"
     },
     {
@@ -8029,8 +8040,8 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "components_ui_accordion_accordionitem",
-      "community": 131,
-      "community_name": "accordion.tsx",
+      "community": 9,
+      "community_name": "cn",
       "norm_label": "accordionitem()"
     },
     {
@@ -8040,8 +8051,8 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "components_ui_accordion_accordiontrigger",
-      "community": 131,
-      "community_name": "accordion.tsx",
+      "community": 9,
+      "community_name": "cn",
       "norm_label": "accordiontrigger()"
     },
     {
@@ -8051,8 +8062,8 @@
       "source_location": "L50",
       "_origin": "ast",
       "id": "components_ui_accordion_accordioncontent",
-      "community": 131,
-      "community_name": "accordion.tsx",
+      "community": 9,
+      "community_name": "cn",
       "norm_label": "accordioncontent()"
     },
     {
@@ -8062,8 +8073,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "components_ui_alert_dialog",
-      "community": 8,
-      "community_name": "utils.ts",
+      "community": 38,
+      "community_name": "custom-marker-management.tsx",
       "norm_label": "alert-dialog.tsx"
     },
     {
@@ -8073,8 +8084,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "components_ui_alert_dialog_alertdialog",
-      "community": 8,
-      "community_name": "utils.ts",
+      "community": 38,
+      "community_name": "custom-marker-management.tsx",
       "norm_label": "alertdialog()"
     },
     {
@@ -8084,8 +8095,8 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "components_ui_alert_dialog_alertdialogtrigger",
-      "community": 8,
-      "community_name": "utils.ts",
+      "community": 38,
+      "community_name": "custom-marker-management.tsx",
       "norm_label": "alertdialogtrigger()"
     },
     {
@@ -8095,8 +8106,8 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "components_ui_alert_dialog_alertdialogportal",
-      "community": 8,
-      "community_name": "utils.ts",
+      "community": 38,
+      "community_name": "custom-marker-management.tsx",
       "norm_label": "alertdialogportal()"
     },
     {
@@ -8106,8 +8117,8 @@
       "source_location": "L31",
       "_origin": "ast",
       "id": "components_ui_alert_dialog_alertdialogoverlay",
-      "community": 8,
-      "community_name": "utils.ts",
+      "community": 38,
+      "community_name": "custom-marker-management.tsx",
       "norm_label": "alertdialogoverlay()"
     },
     {
@@ -8117,8 +8128,8 @@
       "source_location": "L47",
       "_origin": "ast",
       "id": "components_ui_alert_dialog_alertdialogcontent",
-      "community": 8,
-      "community_name": "utils.ts",
+      "community": 38,
+      "community_name": "custom-marker-management.tsx",
       "norm_label": "alertdialogcontent()"
     },
     {
@@ -8128,8 +8139,8 @@
       "source_location": "L66",
       "_origin": "ast",
       "id": "components_ui_alert_dialog_alertdialogheader",
-      "community": 8,
-      "community_name": "utils.ts",
+      "community": 38,
+      "community_name": "custom-marker-management.tsx",
       "norm_label": "alertdialogheader()"
     },
     {
@@ -8139,8 +8150,8 @@
       "source_location": "L79",
       "_origin": "ast",
       "id": "components_ui_alert_dialog_alertdialogfooter",
-      "community": 8,
-      "community_name": "utils.ts",
+      "community": 38,
+      "community_name": "custom-marker-management.tsx",
       "norm_label": "alertdialogfooter()"
     },
     {
@@ -8150,8 +8161,8 @@
       "source_location": "L95",
       "_origin": "ast",
       "id": "components_ui_alert_dialog_alertdialogtitle",
-      "community": 8,
-      "community_name": "utils.ts",
+      "community": 38,
+      "community_name": "custom-marker-management.tsx",
       "norm_label": "alertdialogtitle()"
     },
     {
@@ -8161,8 +8172,8 @@
       "source_location": "L108",
       "_origin": "ast",
       "id": "components_ui_alert_dialog_alertdialogdescription",
-      "community": 8,
-      "community_name": "utils.ts",
+      "community": 38,
+      "community_name": "custom-marker-management.tsx",
       "norm_label": "alertdialogdescription()"
     },
     {
@@ -8172,8 +8183,8 @@
       "source_location": "L121",
       "_origin": "ast",
       "id": "components_ui_alert_dialog_alertdialogaction",
-      "community": 8,
-      "community_name": "utils.ts",
+      "community": 38,
+      "community_name": "custom-marker-management.tsx",
       "norm_label": "alertdialogaction()"
     },
     {
@@ -8183,8 +8194,8 @@
       "source_location": "L133",
       "_origin": "ast",
       "id": "components_ui_alert_dialog_alertdialogcancel",
-      "community": 8,
-      "community_name": "utils.ts",
+      "community": 38,
+      "community_name": "custom-marker-management.tsx",
       "norm_label": "alertdialogcancel()"
     },
     {
@@ -8194,8 +8205,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "components_ui_alert",
-      "community": 59,
-      "community_name": "default-session-indicator.tsx",
+      "community": 28,
+      "community_name": "useAuth",
       "norm_label": "alert.tsx"
     },
     {
@@ -8205,8 +8216,8 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "components_ui_alert_alertvariants",
-      "community": 59,
-      "community_name": "default-session-indicator.tsx",
+      "community": 28,
+      "community_name": "useAuth",
       "norm_label": "alertvariants"
     },
     {
@@ -8216,8 +8227,8 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "components_ui_alert_alert",
-      "community": 59,
-      "community_name": "default-session-indicator.tsx",
+      "community": 28,
+      "community_name": "useAuth",
       "norm_label": "alert()"
     },
     {
@@ -8227,8 +8238,8 @@
       "source_location": "L37",
       "_origin": "ast",
       "id": "components_ui_alert_alerttitle",
-      "community": 59,
-      "community_name": "default-session-indicator.tsx",
+      "community": 28,
+      "community_name": "useAuth",
       "norm_label": "alerttitle()"
     },
     {
@@ -8238,8 +8249,8 @@
       "source_location": "L50",
       "_origin": "ast",
       "id": "components_ui_alert_alertdescription",
-      "community": 59,
-      "community_name": "default-session-indicator.tsx",
+      "community": 28,
+      "community_name": "useAuth",
       "norm_label": "alertdescription()"
     },
     {
@@ -8315,8 +8326,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "components_ui_badge",
-      "community": 8,
-      "community_name": "utils.ts",
+      "community": 1,
+      "community_name": "custom-marker-preview.tsx",
       "norm_label": "badge.tsx"
     },
     {
@@ -8326,8 +8337,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "components_ui_badge_badgevariants",
-      "community": 8,
-      "community_name": "utils.ts",
+      "community": 1,
+      "community_name": "custom-marker-preview.tsx",
       "norm_label": "badgevariants"
     },
     {
@@ -8337,8 +8348,8 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "components_ui_badge_badge",
-      "community": 8,
-      "community_name": "utils.ts",
+      "community": 1,
+      "community_name": "custom-marker-preview.tsx",
       "norm_label": "badge()"
     },
     {
@@ -8348,8 +8359,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "components_ui_breadcrumb",
-      "community": 9,
-      "community_name": "cn",
+      "community": 50,
+      "community_name": "breadcrumb.tsx",
       "norm_label": "breadcrumb.tsx"
     },
     {
@@ -8359,8 +8370,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "components_ui_breadcrumb_breadcrumb",
-      "community": 9,
-      "community_name": "cn",
+      "community": 50,
+      "community_name": "breadcrumb.tsx",
       "norm_label": "breadcrumb()"
     },
     {
@@ -8370,8 +8381,8 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "components_ui_breadcrumb_breadcrumblist",
-      "community": 9,
-      "community_name": "cn",
+      "community": 50,
+      "community_name": "breadcrumb.tsx",
       "norm_label": "breadcrumblist()"
     },
     {
@@ -8381,8 +8392,8 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "components_ui_breadcrumb_breadcrumbitem",
-      "community": 9,
-      "community_name": "cn",
+      "community": 50,
+      "community_name": "breadcrumb.tsx",
       "norm_label": "breadcrumbitem()"
     },
     {
@@ -8392,8 +8403,8 @@
       "source_location": "L34",
       "_origin": "ast",
       "id": "components_ui_breadcrumb_breadcrumblink",
-      "community": 9,
-      "community_name": "cn",
+      "community": 50,
+      "community_name": "breadcrumb.tsx",
       "norm_label": "breadcrumblink()"
     },
     {
@@ -8403,8 +8414,8 @@
       "source_location": "L52",
       "_origin": "ast",
       "id": "components_ui_breadcrumb_breadcrumbpage",
-      "community": 9,
-      "community_name": "cn",
+      "community": 50,
+      "community_name": "breadcrumb.tsx",
       "norm_label": "breadcrumbpage()"
     },
     {
@@ -8414,8 +8425,8 @@
       "source_location": "L65",
       "_origin": "ast",
       "id": "components_ui_breadcrumb_breadcrumbseparator",
-      "community": 9,
-      "community_name": "cn",
+      "community": 50,
+      "community_name": "breadcrumb.tsx",
       "norm_label": "breadcrumbseparator()"
     },
     {
@@ -8425,8 +8436,8 @@
       "source_location": "L83",
       "_origin": "ast",
       "id": "components_ui_breadcrumb_breadcrumbellipsis",
-      "community": 9,
-      "community_name": "cn",
+      "community": 50,
+      "community_name": "breadcrumb.tsx",
       "norm_label": "breadcrumbellipsis()"
     },
     {
@@ -8557,8 +8568,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "components_ui_card",
-      "community": 8,
-      "community_name": "utils.ts",
+      "community": 1,
+      "community_name": "custom-marker-preview.tsx",
       "norm_label": "card.tsx"
     },
     {
@@ -8568,8 +8579,8 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "components_ui_card_card",
-      "community": 8,
-      "community_name": "utils.ts",
+      "community": 1,
+      "community_name": "custom-marker-preview.tsx",
       "norm_label": "card()"
     },
     {
@@ -8579,8 +8590,8 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "components_ui_card_cardheader",
-      "community": 8,
-      "community_name": "utils.ts",
+      "community": 1,
+      "community_name": "custom-marker-preview.tsx",
       "norm_label": "cardheader()"
     },
     {
@@ -8590,8 +8601,8 @@
       "source_location": "L31",
       "_origin": "ast",
       "id": "components_ui_card_cardtitle",
-      "community": 8,
-      "community_name": "utils.ts",
+      "community": 1,
+      "community_name": "custom-marker-preview.tsx",
       "norm_label": "cardtitle()"
     },
     {
@@ -8601,8 +8612,8 @@
       "source_location": "L41",
       "_origin": "ast",
       "id": "components_ui_card_carddescription",
-      "community": 8,
-      "community_name": "utils.ts",
+      "community": 1,
+      "community_name": "custom-marker-preview.tsx",
       "norm_label": "carddescription()"
     },
     {
@@ -8612,8 +8623,8 @@
       "source_location": "L51",
       "_origin": "ast",
       "id": "components_ui_card_cardaction",
-      "community": 8,
-      "community_name": "utils.ts",
+      "community": 1,
+      "community_name": "custom-marker-preview.tsx",
       "norm_label": "cardaction()"
     },
     {
@@ -8623,8 +8634,8 @@
       "source_location": "L64",
       "_origin": "ast",
       "id": "components_ui_card_cardcontent",
-      "community": 8,
-      "community_name": "utils.ts",
+      "community": 1,
+      "community_name": "custom-marker-preview.tsx",
       "norm_label": "cardcontent()"
     },
     {
@@ -8634,8 +8645,8 @@
       "source_location": "L74",
       "_origin": "ast",
       "id": "components_ui_card_cardfooter",
-      "community": 8,
-      "community_name": "utils.ts",
+      "community": 1,
+      "community_name": "custom-marker-preview.tsx",
       "norm_label": "cardfooter()"
     },
     {
@@ -8799,8 +8810,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "components_ui_chart",
-      "community": 16,
-      "community_name": "react",
+      "community": 37,
+      "community_name": "incident-report.tsx",
       "norm_label": "chart.tsx"
     },
     {
@@ -8810,8 +8821,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "components_ui_chart_themes",
-      "community": 16,
-      "community_name": "react",
+      "community": 37,
+      "community_name": "incident-report.tsx",
       "norm_label": "themes"
     },
     {
@@ -8821,8 +8832,8 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "components_ui_chart_chartconfig",
-      "community": 16,
-      "community_name": "react",
+      "community": 37,
+      "community_name": "incident-report.tsx",
       "norm_label": "chartconfig"
     },
     {
@@ -8832,8 +8843,8 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "components_ui_chart_chartcontextprops",
-      "community": 16,
-      "community_name": "react",
+      "community": 37,
+      "community_name": "incident-report.tsx",
       "norm_label": "chartcontextprops"
     },
     {
@@ -8843,8 +8854,8 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "components_ui_chart_chartcontext",
-      "community": 16,
-      "community_name": "react",
+      "community": 37,
+      "community_name": "incident-report.tsx",
       "norm_label": "chartcontext"
     },
     {
@@ -8854,8 +8865,8 @@
       "source_location": "L27",
       "_origin": "ast",
       "id": "components_ui_chart_usechart",
-      "community": 16,
-      "community_name": "react",
+      "community": 37,
+      "community_name": "incident-report.tsx",
       "norm_label": "usechart()"
     },
     {
@@ -8876,8 +8887,8 @@
       "source_location": "L72",
       "_origin": "ast",
       "id": "components_ui_chart_chartstyle",
-      "community": 16,
-      "community_name": "react",
+      "community": 37,
+      "community_name": "incident-report.tsx",
       "norm_label": "chartstyle()"
     },
     {
@@ -8887,8 +8898,8 @@
       "source_location": "L107",
       "_origin": "ast",
       "id": "components_ui_chart_charttooltipcontent",
-      "community": 16,
-      "community_name": "react",
+      "community": 37,
+      "community_name": "incident-report.tsx",
       "norm_label": "charttooltipcontent()"
     },
     {
@@ -8898,19 +8909,19 @@
       "source_location": "L253",
       "_origin": "ast",
       "id": "components_ui_chart_chartlegendcontent",
-      "community": 16,
-      "community_name": "react",
+      "community": 37,
+      "community_name": "incident-report.tsx",
       "norm_label": "chartlegendcontent()"
     },
     {
       "label": "getPayloadConfigFromPayload()",
       "file_type": "code",
       "source_file": "components/ui/chart.tsx",
-      "source_location": "L308",
+      "source_location": "L309",
       "_origin": "ast",
       "id": "components_ui_chart_getpayloadconfigfrompayload",
-      "community": 16,
-      "community_name": "react",
+      "community": 37,
+      "community_name": "incident-report.tsx",
       "norm_label": "getpayloadconfigfrompayload()"
     },
     {
@@ -9272,8 +9283,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "components_ui_dialog",
-      "community": 8,
-      "community_name": "utils.ts",
+      "community": 1,
+      "community_name": "custom-marker-preview.tsx",
       "norm_label": "dialog.tsx"
     },
     {
@@ -9283,8 +9294,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "components_ui_dialog_dialog",
-      "community": 8,
-      "community_name": "utils.ts",
+      "community": 1,
+      "community_name": "custom-marker-preview.tsx",
       "norm_label": "dialog()"
     },
     {
@@ -9294,8 +9305,8 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "components_ui_dialog_dialogtrigger",
-      "community": 8,
-      "community_name": "utils.ts",
+      "community": 1,
+      "community_name": "custom-marker-preview.tsx",
       "norm_label": "dialogtrigger()"
     },
     {
@@ -9305,8 +9316,8 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "components_ui_dialog_dialogportal",
-      "community": 8,
-      "community_name": "utils.ts",
+      "community": 1,
+      "community_name": "custom-marker-preview.tsx",
       "norm_label": "dialogportal()"
     },
     {
@@ -9327,8 +9338,8 @@
       "source_location": "L33",
       "_origin": "ast",
       "id": "components_ui_dialog_dialogoverlay",
-      "community": 8,
-      "community_name": "utils.ts",
+      "community": 1,
+      "community_name": "custom-marker-preview.tsx",
       "norm_label": "dialogoverlay()"
     },
     {
@@ -9338,8 +9349,8 @@
       "source_location": "L49",
       "_origin": "ast",
       "id": "components_ui_dialog_dialogcontent",
-      "community": 8,
-      "community_name": "utils.ts",
+      "community": 1,
+      "community_name": "custom-marker-preview.tsx",
       "norm_label": "dialogcontent()"
     },
     {
@@ -9349,8 +9360,8 @@
       "source_location": "L83",
       "_origin": "ast",
       "id": "components_ui_dialog_dialogheader",
-      "community": 8,
-      "community_name": "utils.ts",
+      "community": 1,
+      "community_name": "custom-marker-preview.tsx",
       "norm_label": "dialogheader()"
     },
     {
@@ -9360,8 +9371,8 @@
       "source_location": "L93",
       "_origin": "ast",
       "id": "components_ui_dialog_dialogfooter",
-      "community": 8,
-      "community_name": "utils.ts",
+      "community": 1,
+      "community_name": "custom-marker-preview.tsx",
       "norm_label": "dialogfooter()"
     },
     {
@@ -9371,8 +9382,8 @@
       "source_location": "L106",
       "_origin": "ast",
       "id": "components_ui_dialog_dialogtitle",
-      "community": 8,
-      "community_name": "utils.ts",
+      "community": 1,
+      "community_name": "custom-marker-preview.tsx",
       "norm_label": "dialogtitle()"
     },
     {
@@ -9382,8 +9393,8 @@
       "source_location": "L119",
       "_origin": "ast",
       "id": "components_ui_dialog_dialogdescription",
-      "community": 8,
-      "community_name": "utils.ts",
+      "community": 1,
+      "community_name": "custom-marker-preview.tsx",
       "norm_label": "dialogdescription()"
     },
     {
@@ -11021,8 +11032,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "components_ui_resizable",
-      "community": 47,
-      "community_name": "resizable.tsx",
+      "community": 9,
+      "community_name": "cn",
       "norm_label": "resizable.tsx"
     },
     {
@@ -11032,8 +11043,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "components_ui_resizable_resizablepanelgroup",
-      "community": 47,
-      "community_name": "resizable.tsx",
+      "community": 9,
+      "community_name": "cn",
       "norm_label": "resizablepanelgroup()"
     },
     {
@@ -11043,8 +11054,8 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "components_ui_resizable_resizablepanel",
-      "community": 47,
-      "community_name": "resizable.tsx",
+      "community": 9,
+      "community_name": "cn",
       "norm_label": "resizablepanel()"
     },
     {
@@ -11054,8 +11065,8 @@
       "source_location": "L31",
       "_origin": "ast",
       "id": "components_ui_resizable_resizablehandle",
-      "community": 47,
-      "community_name": "resizable.tsx",
+      "community": 9,
+      "community_name": "cn",
       "norm_label": "resizablehandle()"
     },
     {
@@ -11714,8 +11725,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "components_ui_sonner",
-      "community": 51,
-      "community_name": "auth-guard.tsx",
+      "community": 28,
+      "community_name": "useAuth",
       "norm_label": "sonner.tsx"
     },
     {
@@ -11725,8 +11736,8 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "components_ui_sonner_toaster",
-      "community": 51,
-      "community_name": "auth-guard.tsx",
+      "community": 28,
+      "community_name": "useAuth",
       "norm_label": "toaster()"
     },
     {
@@ -11879,8 +11890,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "components_ui_tabs",
-      "community": 15,
-      "community_name": "dashboard/page.tsx",
+      "community": 8,
+      "community_name": "utils.ts",
       "norm_label": "tabs.tsx"
     },
     {
@@ -11890,8 +11901,8 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "components_ui_tabs_tabs",
-      "community": 15,
-      "community_name": "dashboard/page.tsx",
+      "community": 8,
+      "community_name": "utils.ts",
       "norm_label": "tabs()"
     },
     {
@@ -11901,8 +11912,8 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "components_ui_tabs_tabslist",
-      "community": 15,
-      "community_name": "dashboard/page.tsx",
+      "community": 8,
+      "community_name": "utils.ts",
       "norm_label": "tabslist()"
     },
     {
@@ -11912,8 +11923,8 @@
       "source_location": "L37",
       "_origin": "ast",
       "id": "components_ui_tabs_tabstrigger",
-      "community": 15,
-      "community_name": "dashboard/page.tsx",
+      "community": 8,
+      "community_name": "utils.ts",
       "norm_label": "tabstrigger()"
     },
     {
@@ -11923,8 +11934,8 @@
       "source_location": "L53",
       "_origin": "ast",
       "id": "components_ui_tabs_tabscontent",
-      "community": 15,
-      "community_name": "dashboard/page.tsx",
+      "community": 8,
+      "community_name": "utils.ts",
       "norm_label": "tabscontent()"
     },
     {
@@ -12946,7 +12957,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_incident_contract",
-      "community": 66,
+      "community": 47,
       "community_name": "incident-contract.test.mjs",
       "norm_label": "incident-contract.ts"
     },
@@ -12957,7 +12968,7 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "lib_incident_contract_default_incident_location",
-      "community": 66,
+      "community": 47,
       "community_name": "incident-contract.test.mjs",
       "norm_label": "default_incident_location"
     },
@@ -12968,7 +12979,7 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "lib_incident_contract_default_incident_victims_summary",
-      "community": 66,
+      "community": 47,
       "community_name": "incident-contract.test.mjs",
       "norm_label": "default_incident_victims_summary"
     },
@@ -12979,8 +12990,8 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "lib_incident_contract_incidentlocationfrominput",
-      "community": 66,
-      "community_name": "incident-contract.test.mjs",
+      "community": 22,
+      "community_name": "incident-detail.tsx",
       "norm_label": "incidentlocationfrominput()"
     },
     {
@@ -12990,7 +13001,7 @@
       "source_location": "L35",
       "_origin": "ast",
       "id": "lib_incident_contract_incidentvictimssummaryfrominput",
-      "community": 66,
+      "community": 47,
       "community_name": "incident-contract.test.mjs",
       "norm_label": "incidentvictimssummaryfrominput()"
     },
@@ -13001,7 +13012,7 @@
       "source_location": "L56",
       "_origin": "ast",
       "id": "lib_incident_contract_incidentcountfrominput",
-      "community": 66,
+      "community": 47,
       "community_name": "incident-contract.test.mjs",
       "norm_label": "incidentcountfrominput()"
     },
@@ -13023,7 +13034,7 @@
       "source_location": "L75",
       "_origin": "ast",
       "id": "lib_incident_contract_incidentvictimtotals",
-      "community": 66,
+      "community": 47,
       "community_name": "incident-contract.test.mjs",
       "norm_label": "incidentvictimtotals"
     },
@@ -13034,8 +13045,8 @@
       "source_location": "L82",
       "_origin": "ast",
       "id": "lib_incident_contract_aggregateincidentvictims",
-      "community": 37,
-      "community_name": "incident-report.tsx",
+      "community": 47,
+      "community_name": "incident-contract.test.mjs",
       "norm_label": "aggregateincidentvictims()"
     },
     {
@@ -13046,7 +13057,7 @@
       "_origin": "ast",
       "id": "lib_incident_impact",
       "community": 66,
-      "community_name": "incident-contract.test.mjs",
+      "community_name": "incident-impact-summary.tsx",
       "norm_label": "incident-impact.ts"
     },
     {
@@ -13057,7 +13068,7 @@
       "_origin": "ast",
       "id": "lib_incident_impact_empty_incident_impact_label",
       "community": 66,
-      "community_name": "incident-contract.test.mjs",
+      "community_name": "incident-impact-summary.tsx",
       "norm_label": "empty_incident_impact_label"
     },
     {
@@ -13067,8 +13078,8 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "lib_incident_impact_incidentimpactdata",
-      "community": 33,
-      "community_name": "EntityFactory.ts",
+      "community": 66,
+      "community_name": "incident-impact-summary.tsx",
       "norm_label": "incidentimpactdata"
     },
     {
@@ -13079,7 +13090,7 @@
       "_origin": "ast",
       "id": "lib_incident_impact_records",
       "community": 66,
-      "community_name": "incident-contract.test.mjs",
+      "community_name": "incident-impact-summary.tsx",
       "norm_label": "records()"
     },
     {
@@ -13089,8 +13100,8 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "lib_incident_impact_getincidentimpactdata",
-      "community": 66,
-      "community_name": "incident-contract.test.mjs",
+      "community": 6,
+      "community_name": "disaster-map.tsx",
       "norm_label": "getincidentimpactdata()"
     },
     {
@@ -13100,8 +13111,8 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "lib_incident_impact_getincidentimpactsummary",
-      "community": 66,
-      "community_name": "incident-contract.test.mjs",
+      "community": 6,
+      "community_name": "disaster-map.tsx",
       "norm_label": "getincidentimpactsummary()"
     },
     {
@@ -13112,7 +13123,7 @@
       "_origin": "ast",
       "id": "lib_incident_impact_getimpactitemlabel",
       "community": 66,
-      "community_name": "incident-contract.test.mjs",
+      "community_name": "incident-impact-summary.tsx",
       "norm_label": "getimpactitemlabel()"
     },
     {
@@ -13123,7 +13134,7 @@
       "_origin": "ast",
       "id": "lib_incident_report_export",
       "community": 31,
-      "community_name": "IncidentReportExportApi.ts",
+      "community_name": "BaseApi.ts",
       "norm_label": "incident-report-export.ts"
     },
     {
@@ -13134,7 +13145,7 @@
       "_origin": "ast",
       "id": "lib_incident_report_export_incidentreportexportfilters",
       "community": 31,
-      "community_name": "IncidentReportExportApi.ts",
+      "community_name": "BaseApi.ts",
       "norm_label": "incidentreportexportfilters"
     },
     {
@@ -13145,7 +13156,7 @@
       "_origin": "ast",
       "id": "lib_incident_report_export_buildincidentreportexporturl",
       "community": 31,
-      "community_name": "IncidentReportExportApi.ts",
+      "community_name": "BaseApi.ts",
       "norm_label": "buildincidentreportexporturl()"
     },
     {
@@ -13156,7 +13167,7 @@
       "_origin": "ast",
       "id": "lib_incident_report_export_filenamefromcontentdisposition",
       "community": 31,
-      "community_name": "IncidentReportExportApi.ts",
+      "community_name": "BaseApi.ts",
       "norm_label": "filenamefromcontentdisposition()"
     },
     {
@@ -14112,7 +14123,7 @@
       "source_location": "L45",
       "_origin": "ast",
       "id": "package_dependencies_autoprefixer",
-      "community": 53,
+      "community": 51,
       "community_name": "autoprefixer",
       "norm_label": "autoprefixer"
     },
@@ -14123,7 +14134,7 @@
       "source_location": "L45",
       "_origin": "ast",
       "id": "autoprefixer",
-      "community": 53,
+      "community": 51,
       "community_name": "autoprefixer",
       "norm_label": "autoprefixer"
     },
@@ -14948,7 +14959,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "tests_incident_contract_test",
-      "community": 66,
+      "community": 47,
       "community_name": "incident-contract.test.mjs",
       "norm_label": "incident-contract.test.mjs"
     },
@@ -15312,7 +15323,7 @@
       "_origin": "ast",
       "id": "types_entities_baseentity",
       "community": 46,
-      "community_name": "Need",
+      "community_name": "Victim",
       "norm_label": "baseentity"
     },
     {
@@ -15322,8 +15333,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "types_entities_incidentcategory",
-      "community": 33,
-      "community_name": "EntityFactory.ts",
+      "community": 42,
+      "community_name": "incident-list-page.tsx",
       "norm_label": "incidentcategory"
     },
     {
@@ -15333,8 +15344,8 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "types_entities_incidentstatus",
-      "community": 33,
-      "community_name": "EntityFactory.ts",
+      "community": 42,
+      "community_name": "incident-list-page.tsx",
       "norm_label": "incidentstatus"
     },
     {
@@ -15344,8 +15355,8 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "types_entities_severitylevel",
-      "community": 33,
-      "community_name": "EntityFactory.ts",
+      "community": 42,
+      "community_name": "incident-list-page.tsx",
       "norm_label": "severitylevel"
     },
     {
@@ -15399,8 +15410,8 @@
       "source_location": "L34",
       "_origin": "ast",
       "id": "types_entities_activitylogtype",
-      "community": 46,
-      "community_name": "Need",
+      "community": 21,
+      "community_name": "ActivityLog",
       "norm_label": "activitylogtype"
     },
     {
@@ -15410,7 +15421,7 @@
       "source_location": "L46",
       "_origin": "ast",
       "id": "types_entities_incidentlocation",
-      "community": 66,
+      "community": 47,
       "community_name": "incident-contract.test.mjs",
       "norm_label": "incidentlocation"
     },
@@ -15421,7 +15432,7 @@
       "source_location": "L55",
       "_origin": "ast",
       "id": "types_entities_victimssummary",
-      "community": 66,
+      "community": 47,
       "community_name": "incident-contract.test.mjs",
       "norm_label": "victimssummary"
     },
@@ -15509,8 +15520,8 @@
       "source_location": "L97",
       "_origin": "ast",
       "id": "types_entities_damagedfacility",
-      "community": 33,
-      "community_name": "EntityFactory.ts",
+      "community": 66,
+      "community_name": "incident-impact-summary.tsx",
       "norm_label": "damagedfacility"
     },
     {
@@ -15520,8 +15531,8 @@
       "source_location": "L110",
       "_origin": "ast",
       "id": "types_entities_impactedlivelihood",
-      "community": 33,
-      "community_name": "EntityFactory.ts",
+      "community": 66,
+      "community_name": "incident-impact-summary.tsx",
       "norm_label": "impactedlivelihood"
     },
     {
@@ -15531,8 +15542,8 @@
       "source_location": "L122",
       "_origin": "ast",
       "id": "types_entities_conditionupdate",
-      "community": 33,
-      "community_name": "EntityFactory.ts",
+      "community": 66,
+      "community_name": "incident-impact-summary.tsx",
       "norm_label": "conditionupdate"
     },
     {
@@ -15554,7 +15565,7 @@
       "_origin": "ast",
       "id": "types_entities_victim",
       "community": 46,
-      "community_name": "Need",
+      "community_name": "Victim",
       "norm_label": "victim"
     },
     {
@@ -15564,7 +15575,7 @@
       "source_location": "L175",
       "_origin": "ast",
       "id": "types_entities_need",
-      "community": 46,
+      "community": 27,
       "community_name": "Need",
       "norm_label": "need"
     },
@@ -15575,7 +15586,7 @@
       "source_location": "L190",
       "_origin": "ast",
       "id": "types_entities_needdistributionhistory",
-      "community": 46,
+      "community": 27,
       "community_name": "Need",
       "norm_label": "needdistributionhistory"
     },
@@ -15619,8 +15630,8 @@
       "source_location": "L223",
       "_origin": "ast",
       "id": "types_entities_activitylog",
-      "community": 46,
-      "community_name": "Need",
+      "community": 21,
+      "community_name": "ActivityLog",
       "norm_label": "activitylog"
     },
     {
@@ -15641,8 +15652,8 @@
       "source_location": "L248",
       "_origin": "ast",
       "id": "types_entities_incident_category_labels",
-      "community": 3,
-      "community_name": "incident-detail-view.tsx",
+      "community": 125,
+      "community_name": "sidebar-panel.tsx",
       "norm_label": "incident_category_labels"
     },
     {
@@ -15652,8 +15663,8 @@
       "source_location": "L258",
       "_origin": "ast",
       "id": "types_entities_incident_status_labels",
-      "community": 3,
-      "community_name": "incident-detail-view.tsx",
+      "community": 125,
+      "community_name": "sidebar-panel.tsx",
       "norm_label": "incident_status_labels"
     },
     {
@@ -15663,8 +15674,8 @@
       "source_location": "L266",
       "_origin": "ast",
       "id": "types_entities_severity_labels",
-      "community": 3,
-      "community_name": "incident-detail-view.tsx",
+      "community": 125,
+      "community_name": "sidebar-panel.tsx",
       "norm_label": "severity_labels"
     },
     {
@@ -15806,8 +15817,8 @@
       "source_location": "L336",
       "_origin": "ast",
       "id": "types_entities_gender_labels",
-      "community": 22,
-      "community_name": "incident-detail.tsx",
+      "community": 4,
+      "community_name": "entities.ts",
       "norm_label": "gender_labels"
     },
     {
@@ -15817,7 +15828,7 @@
       "source_location": "L342",
       "_origin": "ast",
       "id": "types_entities_condition_status_labels",
-      "community": 3,
+      "community": 15,
       "community_name": "incident-detail-view.tsx",
       "norm_label": "condition_status_labels"
     },
@@ -15828,7 +15839,7 @@
       "source_location": "L349",
       "_origin": "ast",
       "id": "types_entities_need_category_labels",
-      "community": 3,
+      "community": 15,
       "community_name": "incident-detail-view.tsx",
       "norm_label": "need_category_labels"
     },
@@ -15839,7 +15850,7 @@
       "source_location": "L358",
       "_origin": "ast",
       "id": "types_entities_need_priority_labels",
-      "community": 3,
+      "community": 15,
       "community_name": "incident-detail-view.tsx",
       "norm_label": "need_priority_labels"
     },
@@ -15850,7 +15861,7 @@
       "source_location": "L364",
       "_origin": "ast",
       "id": "types_entities_activity_log_type_labels",
-      "community": 3,
+      "community": 15,
       "community_name": "incident-detail-view.tsx",
       "norm_label": "activity_log_type_labels"
     },
@@ -15905,8 +15916,8 @@
       "source_location": "L397",
       "_origin": "ast",
       "id": "types_entities_shelterstatus",
-      "community": 15,
-      "community_name": "dashboard/page.tsx",
+      "community": 8,
+      "community_name": "utils.ts",
       "norm_label": "shelterstatus"
     },
     {
@@ -15971,8 +15982,8 @@
       "source_location": "L440",
       "_origin": "ast",
       "id": "types_entities_shelter_type_labels",
-      "community": 15,
-      "community_name": "dashboard/page.tsx",
+      "community": 8,
+      "community_name": "utils.ts",
       "norm_label": "shelter_type_labels"
     },
     {
@@ -15982,8 +15993,8 @@
       "source_location": "L446",
       "_origin": "ast",
       "id": "types_entities_shelter_status_labels",
-      "community": 15,
-      "community_name": "dashboard/page.tsx",
+      "community": 8,
+      "community_name": "utils.ts",
       "norm_label": "shelter_status_labels"
     },
     {
@@ -16015,8 +16026,8 @@
       "source_location": "L458",
       "_origin": "ast",
       "id": "types_entities_evacuationpointstatus",
-      "community": 15,
-      "community_name": "dashboard/page.tsx",
+      "community": 8,
+      "community_name": "utils.ts",
       "norm_label": "evacuationpointstatus"
     },
     {
@@ -16059,8 +16070,8 @@
       "source_location": "L473",
       "_origin": "ast",
       "id": "types_entities_evacuationpoint",
-      "community": 21,
-      "community_name": "EvacuationPoint",
+      "community": 8,
+      "community_name": "utils.ts",
       "norm_label": "evacuationpoint"
     },
     {
@@ -16070,8 +16081,8 @@
       "source_location": "L492",
       "_origin": "ast",
       "id": "types_entities_evacuation_point_type_labels",
-      "community": 15,
-      "community_name": "dashboard/page.tsx",
+      "community": 8,
+      "community_name": "utils.ts",
       "norm_label": "evacuation_point_type_labels"
     },
     {
@@ -16081,8 +16092,8 @@
       "source_location": "L497",
       "_origin": "ast",
       "id": "types_entities_evacuation_point_status_labels",
-      "community": 15,
-      "community_name": "dashboard/page.tsx",
+      "community": 8,
+      "community_name": "utils.ts",
       "norm_label": "evacuation_point_status_labels"
     },
     {
@@ -16147,8 +16158,8 @@
       "source_location": "L518",
       "_origin": "ast",
       "id": "types_entities_need_priorities",
-      "community": 22,
-      "community_name": "incident-detail.tsx",
+      "community": 4,
+      "community_name": "entities.ts",
       "norm_label": "need_priorities"
     },
     {
@@ -16532,8 +16543,8 @@
       "source_location": "L713",
       "_origin": "ast",
       "id": "types_entities_userrole",
-      "community": 33,
-      "community_name": "EntityFactory.ts",
+      "community": 66,
+      "community_name": "incident-impact-summary.tsx",
       "norm_label": "userrole"
     },
     {
@@ -16544,7 +16555,7 @@
       "_origin": "ast",
       "id": "types_entities_normalizeuserrole",
       "community": 19,
-      "community_name": "BaseApi.ts",
+      "community_name": "AuthService.ts",
       "norm_label": "normalizeuserrole()"
     },
     {
@@ -16620,8 +16631,8 @@
       "source_location": "L753",
       "_origin": "ast",
       "id": "types_entities_custommarkerstatus",
-      "community": 1,
-      "community_name": "CustomMarker",
+      "community": 6,
+      "community_name": "disaster-map.tsx",
       "norm_label": "custommarkerstatus"
     },
     {
@@ -16642,8 +16653,8 @@
       "source_location": "L765",
       "_origin": "ast",
       "id": "types_entities_custommarkertype",
-      "community": 8,
-      "community_name": "utils.ts",
+      "community": 64,
+      "community_name": "CustomMarkerType",
       "norm_label": "custommarkertype"
     },
     {
@@ -16653,8 +16664,8 @@
       "source_location": "L778",
       "_origin": "ast",
       "id": "types_entities_custommarker",
-      "community": 1,
-      "community_name": "CustomMarker",
+      "community": 6,
+      "community_name": "disaster-map.tsx",
       "norm_label": "custommarker"
     },
     {
@@ -16664,8 +16675,8 @@
       "source_location": "L794",
       "_origin": "ast",
       "id": "types_entities_custom_marker_attribute_type_labels",
-      "community": 8,
-      "community_name": "utils.ts",
+      "community": 1,
+      "community_name": "custom-marker-preview.tsx",
       "norm_label": "custom_marker_attribute_type_labels"
     },
     {
@@ -16675,8 +16686,8 @@
       "source_location": "L802",
       "_origin": "ast",
       "id": "types_entities_custom_marker_shape_labels",
-      "community": 8,
-      "community_name": "utils.ts",
+      "community": 1,
+      "community_name": "custom-marker-preview.tsx",
       "norm_label": "custom_marker_shape_labels"
     },
     {
@@ -16686,8 +16697,8 @@
       "source_location": "L808",
       "_origin": "ast",
       "id": "types_entities_custom_marker_icon_type_labels",
-      "community": 8,
-      "community_name": "utils.ts",
+      "community": 1,
+      "community_name": "custom-marker-preview.tsx",
       "norm_label": "custom_marker_icon_type_labels"
     },
     {
@@ -16697,8 +16708,8 @@
       "source_location": "L814",
       "_origin": "ast",
       "id": "types_entities_custom_marker_status_labels",
-      "community": 15,
-      "community_name": "dashboard/page.tsx",
+      "community": 8,
+      "community_name": "utils.ts",
       "norm_label": "custom_marker_status_labels"
     },
     {
@@ -23469,7 +23480,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L58",
+      "source_location": "L59",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report",
@@ -24150,7 +24161,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L58",
+      "source_location": "L59",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report",
@@ -24573,7 +24584,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L59",
+      "source_location": "L60",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report",
@@ -24621,7 +24632,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L59",
+      "source_location": "L60",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report",
@@ -24634,7 +24645,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/incident-report.tsx",
-      "source_location": "L464",
+      "source_location": "L493",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report_incidentreport",
@@ -41602,7 +41613,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L60",
+      "source_location": "L61",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report",
@@ -41686,7 +41697,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L60",
+      "source_location": "L61",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report",
@@ -42131,7 +42142,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L192",
+      "source_location": "L193",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report",
@@ -42142,7 +42153,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L188",
+      "source_location": "L189",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report",
@@ -42153,7 +42164,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L124",
+      "source_location": "L125",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report",
@@ -42164,7 +42175,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L96",
+      "source_location": "L97",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report",
@@ -42175,7 +42186,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L172",
+      "source_location": "L173",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report",
@@ -42186,7 +42197,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L177",
+      "source_location": "L178",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report",
@@ -42197,7 +42208,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L152",
+      "source_location": "L153",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report",
@@ -42208,7 +42219,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L196",
+      "source_location": "L225",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report",
@@ -42219,7 +42230,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L106",
+      "source_location": "L107",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report",
@@ -42230,7 +42241,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L136",
+      "source_location": "L137",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report",
@@ -42241,7 +42252,18 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L112",
+      "source_location": "L197",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "components_incident_report",
+      "target": "components_incident_report_renderpielabel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/incident-report.tsx",
+      "source_location": "L113",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report",
@@ -42252,7 +42274,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L118",
+      "source_location": "L119",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report",
@@ -42304,6 +42326,18 @@
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report",
+      "target": "components_ui_chart_chartlegendcontent",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/incident-report.tsx",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "components_incident_report",
       "target": "components_ui_chart_charttooltipcontent",
       "confidence_score": 1.0
     },
@@ -42312,7 +42346,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L62",
+      "source_location": "L63",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report",
@@ -42324,7 +42358,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L62",
+      "source_location": "L63",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report",
@@ -42336,7 +42370,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L61",
+      "source_location": "L62",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report",
@@ -42348,7 +42382,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L61",
+      "source_location": "L62",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report",
@@ -42360,7 +42394,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L50",
+      "source_location": "L51",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report",
@@ -42372,7 +42406,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L49",
+      "source_location": "L50",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report",
@@ -42384,7 +42418,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L49",
+      "source_location": "L50",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report",
@@ -42396,7 +42430,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L50",
+      "source_location": "L51",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report",
@@ -42408,7 +42442,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L50",
+      "source_location": "L51",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report",
@@ -42420,7 +42454,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L50",
+      "source_location": "L51",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report",
@@ -42432,7 +42466,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L50",
+      "source_location": "L51",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report",
@@ -42444,7 +42478,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L49",
+      "source_location": "L50",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report",
@@ -42456,7 +42490,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L49",
+      "source_location": "L50",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report",
@@ -42468,7 +42502,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L50",
+      "source_location": "L51",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report",
@@ -42480,7 +42514,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L50",
+      "source_location": "L51",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report",
@@ -42492,7 +42526,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L49",
+      "source_location": "L50",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report",
@@ -42504,7 +42538,7 @@
       "context": "field",
       "confidence": "EXTRACTED",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L100",
+      "source_location": "L101",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report_filters",
@@ -42516,7 +42550,7 @@
       "context": "field",
       "confidence": "EXTRACTED",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L102",
+      "source_location": "L103",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report_filters",
@@ -42528,7 +42562,7 @@
       "context": "field",
       "confidence": "EXTRACTED",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L101",
+      "source_location": "L102",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report_filters",
@@ -42540,7 +42574,7 @@
       "context": "field",
       "confidence": "EXTRACTED",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L107",
+      "source_location": "L108",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report_incidentreportprops",
@@ -42552,7 +42586,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L206",
+      "source_location": "L235",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report_incidentreport",
@@ -42564,7 +42598,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L139",
+      "source_location": "L140",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report_readinitialfilters",
@@ -42576,7 +42610,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L427",
+      "source_location": "L456",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report_incidentreport",
@@ -42588,7 +42622,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L137",
+      "source_location": "L138",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report_readinitialfilters",
@@ -42600,7 +42634,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L200",
+      "source_location": "L229",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report_incidentreport",
@@ -42612,7 +42646,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L153",
+      "source_location": "L154",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report_gettypeicon",
@@ -42624,7 +42658,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L769",
+      "source_location": "L798",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report_incidentreport",
@@ -42636,7 +42670,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L512",
+      "source_location": "L541",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report_incidentreport",
@@ -42648,7 +42682,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "components/incident-report.tsx",
-      "source_location": "L1146",
+      "source_location": "L1203",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report_incidentreport",
@@ -42661,7 +42695,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/incident-report.tsx",
-      "source_location": "L307",
+      "source_location": "L336",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report_incidentreport",
@@ -42673,7 +42707,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/incident-report.tsx",
-      "source_location": "L627",
+      "source_location": "L656",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report_incidentreport",
@@ -42685,7 +42719,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/incident-report.tsx",
-      "source_location": "L310",
+      "source_location": "L339",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report_incidentreport",
@@ -42697,7 +42731,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/incident-report.tsx",
-      "source_location": "L328",
+      "source_location": "L357",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report_incidentreport",
@@ -42709,7 +42743,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/incident-report.tsx",
-      "source_location": "L319",
+      "source_location": "L348",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_incident_report_incidentreport",
@@ -45926,7 +45960,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "components/report-form.tsx",
-      "source_location": "L1326",
+      "source_location": "L1333",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_report_form_reportform",
@@ -45938,7 +45972,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "components/report-form.tsx",
-      "source_location": "L873",
+      "source_location": "L880",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_report_form_reportform",
@@ -46011,7 +46045,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/report-form.tsx",
-      "source_location": "L735",
+      "source_location": "L742",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_report_form_reportform",
@@ -46023,7 +46057,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/report-form.tsx",
-      "source_location": "L838",
+      "source_location": "L845",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_report_form_reportform",
@@ -46035,7 +46069,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/report-form.tsx",
-      "source_location": "L845",
+      "source_location": "L852",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_report_form_reportform",
@@ -46047,7 +46081,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/report-form.tsx",
-      "source_location": "L991",
+      "source_location": "L998",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_report_form_reportform",
@@ -48760,7 +48794,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/ui/chart.tsx",
-      "source_location": "L308",
+      "source_location": "L309",
       "weight": 1.0,
       "_origin": "ast",
       "source": "components_ui_chart",
@@ -61827,5 +61861,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "4e52f26e5643dac6a83bcd97982ba72920e75de5"
+  "built_at_commit": "17e5f75e86f7cfe13dcc46845ffb324cdc2f3f27"
 }

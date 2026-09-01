@@ -29,9 +29,9 @@ export default function KejadianPage() {
           onLogout={handleLogout}
           isLoggingIn={isLoggingIn}
         />
-        <div className="flex flex-1 items-center justify-center">
+        <main id="main-content" className="flex flex-1 items-center justify-center">
           <p className="text-muted-foreground">Akun admin atau anggota diperlukan.</p>
-        </div>
+        </main>
       </div>
     )
   }
@@ -46,9 +46,9 @@ export default function KejadianPage() {
         onLogout={handleLogout}
         isLoggingIn={isLoggingIn}
       />
-      <div className="flex flex-1 flex-col overflow-hidden">
+      <main id="main-content" className="flex flex-1 flex-col overflow-hidden">
         <IncidentReport session={session} />
-      </div>
+      </main>
     </div>
   )
 }

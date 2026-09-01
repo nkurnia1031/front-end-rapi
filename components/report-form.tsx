@@ -619,8 +619,15 @@ export default function ReportForm({
       const rejectedFiles: string[] = []
       for (let i = 0; i < files.length; i++) {
         const file = files[i]
-        const isImage = file.type.startsWith("image/")
-        const isVideo = file.type === "video/mp4" || file.type === "video/webm"
+        // Some upload bridges provide a generic or platform-specific MIME
+        // type even when the filename is a supported media extension. Keep
+        // the client-side gate usable in that environment. The API checks
+        // detected MIME, signature, and size before storing.
+        // Duration is checked in the browser because shared hosting has no
+        // external media-binary dependency.
+        const fileName = file.name.toLowerCase()
+        const isImage = file.type.startsWith("image/") || /\.(jpg|jpeg|png)$/i.test(fileName)
+        const isVideo = file.type === "video/mp4" || file.type === "video/webm" || /\.(mp4|webm)$/i.test(fileName)
         const maxBytes = isVideo ? 50 * 1024 * 1024 : 5 * 1024 * 1024
         if ((!isImage && !isVideo) || file.size <= 0 || file.size > maxBytes) {
           rejectedFiles.push(`${file.name} (format/ukuran tidak sesuai)`)
