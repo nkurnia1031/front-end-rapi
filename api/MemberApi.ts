@@ -1,4 +1,4 @@
-import { ApiRepository, BaseService, bffFetch, type ApiEnvelope, type CrudPayload } from "./BaseApi"
+import { ApiRepository, BaseService, bffFetch, requireCrudData, type ApiEnvelope, type CrudPayload } from "./BaseApi"
 import type { Member, VerificationStatus, MemberPosition, RegistrationSource } from "@/types/entities"
 
 function mergeDeep<T>(target: T, source: Partial<T>): T {
@@ -56,7 +56,7 @@ class MemberRepository extends ApiRepository<Member> {
       body: JSON.stringify({ input: entity }),
     })
 
-    return envelope.data.data || entity
+    return requireCrudData(envelope, "pembuatan member")
   }
 
   async update(id: string, partial: Partial<Member>): Promise<Member | undefined> {
@@ -67,7 +67,7 @@ class MemberRepository extends ApiRepository<Member> {
       body: JSON.stringify({ key: id, input }),
     })
 
-    return envelope.data.data || input
+    return requireCrudData(envelope, "pembaruan member")
   }
 
   async delete(id: string): Promise<boolean> {

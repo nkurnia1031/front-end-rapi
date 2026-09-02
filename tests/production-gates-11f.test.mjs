@@ -27,6 +27,11 @@ const videoSource = await readRepoFile("../components/protected-incident-video.t
 const incidentReportSource = await readRepoFile("../components/incident-report.tsx")
 const incidentListSource = await readRepoFile("../components/incident-list-page.tsx")
 const mutationSource = await readRepoFile("../lib/incident-report-form-mutations.ts")
+const baseApiSource = await readRepoFile("../api/BaseApi.ts")
+const markerTypeApiSource = await readRepoFile("../api/CustomMarkerTypeApi.ts")
+const logsPageSource = await readRepoFile("../app/dashboard/logs/page.tsx")
+const modelSource = await readRepoFile("../../api-server/app/Model/RapiEntityModel.php")
+const indexSource = await readRepoFile("../../api-server/index.php")
 
 test("11F impact enums match the locked production vocabulary", () => {
   assert.deepEqual(FACILITY_CATEGORIES, [
@@ -53,6 +58,26 @@ test("11F API normalizes impact fields and derives condition actors server-side"
   assert.match(statusSource, /IncidentImpact::conditionUpdates/)
   assert.match(statusSource, /array_merge\(\$current, \$append\)/)
   assert.match(incidentsSource, /append-only/i)
+})
+
+test("CRUD rejects malformed envelopes and the frontend rejects false-success responses", () => {
+  assert.match(controllerSource, /normalizeCrudRequest\(/)
+  assert.match(controllerSource, /validateCrudRequest\(/)
+  assert.match(controllerSource, /Field key wajib diisi/)
+  assert.match(controllerSource, /Payload input wajib berupa object/)
+  assert.match(controllerSource, /http_response_code\(\$status \? 200 : \$responseStatus\)/)
+  assert.match(modelSource, /Payload input wajib berupa object/)
+  assert.match(indexSource, /application\/x-www-form-urlencoded/)
+  assert.match(baseApiSource, /requireCrudData\(/)
+  assert.match(baseApiSource, /Server tidak mengembalikan daftar data/)
+})
+
+test("custom marker responses and missing Logs route are defensive", () => {
+  assert.match(markerTypeApiSource, /normalizeCustomMarkerType\(/)
+  assert.match(markerTypeApiSource, /normalizeAttributes\(/)
+  assert.match(markerTypeApiSource, /Array\.isArray\(candidate\)/)
+  assert.match(logsPageSource, /LogsManagement/)
+  assert.match(logsPageSource, /requireAdmin/)
 })
 
 test("incident edit preserves condition history and reconciles removed primary media", () => {
@@ -114,7 +139,8 @@ test("11F export keeps one filtered incident scope across the required sheets", 
 test("date filters apply after editing and keep existing data visible while loading", () => {
   for (const source of [incidentReportSource, incidentListSource]) {
     assert.match(source, /dateDraft/)
-    assert.match(source, /onBlur=\{applyDateFilters\}/)
+    assert.doesNotMatch(source, /onBlur=\{applyDateFilters\}/)
+    assert.match(source, /applyDateFilters\(\)/)
     assert.match(source, /(?:e|event)\.key === "Enter"/)
   }
 

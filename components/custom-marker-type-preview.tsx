@@ -20,6 +20,8 @@ export function CustomMarkerTypePreview({
 }: CustomMarkerTypePreviewProps) {
   if (!markerType) return null
 
+  const attributes = Array.isArray(markerType.attributes) ? markerType.attributes : []
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="h-[100dvh] max-h-[100dvh] w-full max-w-2xl overflow-y-auto rounded-none p-4 sm:h-auto sm:max-h-[80vh] sm:rounded-lg">
@@ -135,17 +137,17 @@ export function CustomMarkerTypePreview({
           </Card>
 
           {/* Attributes Section */}
-          {markerType.attributes.length > 0 && (
+          {attributes.length > 0 && (
             <Card>
               <CardHeader>
                 <CardTitle className="text-base">Atribut kustom</CardTitle>
                 <CardDescription>
-                  {markerType.attributes.length} atribut dikonfigurasi
+                  {attributes.length} atribut dikonfigurasi
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="space-y-3">
-                  {markerType.attributes.map((attr, index) => (
+                  {attributes.map((attr, index) => (
                     <div
                       key={index}
                       className="flex items-start justify-between p-3 rounded-lg border border-border bg-muted/30"

@@ -1,4 +1,4 @@
-import { ApiRepository, BaseService, apiFetch, type ApiEnvelope, type CrudPayload, type ListQueryParams, type ListResult } from "./BaseApi"
+import { ApiRepository, BaseService, apiFetch, requireCrudData, type ApiEnvelope, type CrudPayload, type ListQueryParams, type ListResult } from "./BaseApi"
 import type { User } from "@/types/entities"
 
 type UserUpdateInput = Pick<User, "email" | "role" | "isActive"> &
@@ -34,7 +34,7 @@ class UserRepository extends ApiRepository<User> {
       body: JSON.stringify({ key: id, input }),
     })
 
-    return envelope.data.data
+    return requireCrudData(envelope, "pembaruan user")
   }
 
   async create(entity: UserCreateInput): Promise<User> {
@@ -43,11 +43,7 @@ class UserRepository extends ApiRepository<User> {
       body: JSON.stringify({ input: normalizeUserInput(entity) }),
     })
 
-    if (!envelope.data.data) {
-      throw new Error(envelope.data.msg || "User berhasil dibuat, tetapi server tidak mengembalikan data user.")
-    }
-
-    return envelope.data.data
+    return requireCrudData(envelope, "pembuatan user")
   }
 }
 

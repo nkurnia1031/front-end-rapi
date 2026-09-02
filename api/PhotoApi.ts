@@ -1,4 +1,4 @@
-import { ApiRepository, BaseService, apiFetch, getApiBaseUrl, getAuthToken, type ApiEnvelope, type CrudPayload } from "./BaseApi"
+import { ApiRepository, BaseService, apiFetch, getApiBaseUrl, getAuthToken, requireCrudData, type ApiEnvelope, type CrudPayload } from "./BaseApi"
 import type { IncidentPhoto } from "@/types/entities"
 
 function normalizePhotoUrl(photo: IncidentPhoto): IncidentPhoto {
@@ -72,13 +72,7 @@ class PhotoRepository extends ApiRepository<IncidentPhoto> {
       body: formData,
     })
 
-    return normalizePhotoUrl(envelope.data.data || ({
-      ...input,
-      url: URL.createObjectURL(file),
-      mediaType: input.mediaType || (file.type.startsWith("video/") ? "video" : "photo"),
-      mimeType: input.mimeType || file.type,
-      uploadState: input.uploadState || "ready",
-    } as IncidentPhoto))
+    return normalizePhotoUrl(requireCrudData(envelope, "pengunggahan media"))
   }
 
   async getByIncidentId(incidentId: string): Promise<IncidentPhoto[]> {

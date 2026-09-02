@@ -250,7 +250,7 @@ export function EntityManagementPage<T>({
   afterUpdate,
   renderDetail,
 }: EntityManagementPageProps<T>) {
-  const { session } = useAuth()
+  const { session, refreshSession } = useAuth()
   const persisted = useMemo(() => readPersistedState(storageKey), [storageKey])
   const listQuery = useListQuery({
     initialLimit: normalizeLimit(persisted.limit),
@@ -312,6 +312,7 @@ export function EntityManagementPage<T>({
   const [focusReturnId, setFocusReturnId] = useState<string | null>(null)
   const saveInFlightRef = useRef(false)
   const deleteInFlightRef = useRef(false)
+  const sessionRefreshInFlightRef = useRef(false)
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -438,6 +439,19 @@ export function EntityManagementPage<T>({
     } as T
   }, [session])
 
+  const refreshFormSession = useCallback(async () => {
+    if (sessionRefreshInFlightRef.current) return null
+
+    sessionRefreshInFlightRef.current = true
+    try {
+      return await refreshSession()
+    } catch {
+      return null
+    } finally {
+      sessionRefreshInFlightRef.current = false
+    }
+  }, [refreshSession])
+
   const openCreate = () => {
     setFocusReturnId("management-create-trigger")
     setMode("create")
@@ -447,6 +461,14 @@ export function EntityManagementPage<T>({
     setFormState(nextFormState)
     setFormErrors({})
     setIsFormOpen(true)
+
+    if (renderCustomForm && !session) {
+      void refreshFormSession().then((nextSession) => {
+        if (!nextSession) {
+          toast.error("Sesi belum siap. Silakan coba muat ulang sesi.")
+        }
+      })
+    }
   }
 
   const openEdit = useCallback((row: T) => {
@@ -997,13 +1019,49 @@ export function EntityManagementPage<T>({
         </div>
       </div>
 
-      {isFormOpen && renderCustomForm ? renderCustomForm({
+      {isFormOpen && renderCustomForm ? session ? renderCustomForm({
         mode,
         row: selectedRow,
         session,
         onClose: () => closeForm(true),
         onSubmitted: completeCustomForm,
-      }) : isFormOpen && (
+      }) : (
+        <div className="fixed inset-0 z-[1100] flex items-center justify-center bg-foreground/50 p-4 backdrop-blur-sm">
+          <section
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="management-session-title"
+            className="w-full max-w-md rounded-xl bg-card p-6 shadow-2xl"
+          >
+            <h2 id="management-session-title" className="text-base font-bold text-foreground">
+              Menyiapkan sesi
+            </h2>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Form ini membutuhkan sesi pengguna yang aktif. Muat ulang sesi sebelum melanjutkan.
+            </p>
+            <div className="mt-5 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => closeForm(true)}
+                className="h-9 rounded-lg border border-border px-3 text-sm font-medium text-foreground hover:bg-muted"
+              >
+                Tutup
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  void refreshFormSession().then((nextSession) => {
+                    if (!nextSession) toast.error("Sesi belum dapat dimuat. Silakan masuk kembali.")
+                  })
+                }}
+                className="h-9 rounded-lg bg-primary px-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
+              >
+                Muat ulang sesi
+              </button>
+            </div>
+          </section>
+        </div>
+      ) : isFormOpen && (
         <div className="fixed inset-0 z-[1100] flex items-start justify-center bg-foreground/50 p-0 backdrop-blur-sm md:items-center md:p-4">
           <form
             ref={formDialogRef}

@@ -69,11 +69,11 @@ export function CustomMarkerTypeList({
             <div className="grid grid-cols-2 gap-2 text-sm">
               <div>
                 <p className="text-muted-foreground">Bentuk</p>
-                <p className="font-medium">{CUSTOM_MARKER_SHAPE_LABELS[type.markerShape]}</p>
+                <p className="font-medium">{CUSTOM_MARKER_SHAPE_LABELS[type.markerShape] || "Lingkaran"}</p>
               </div>
               <div>
                 <p className="text-muted-foreground">Atribut</p>
-                <p className="font-medium">{type.attributes.length}</p>
+                <p className="font-medium">{Array.isArray(type.attributes) ? type.attributes.length : 0}</p>
               </div>
             </div>
             <div className="flex gap-2 pt-2">

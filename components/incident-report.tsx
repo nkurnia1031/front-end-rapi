@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect, useMemo, useRef, type FocusEvent, type ReactNode } from "react"
+import { useState, useEffect, useMemo, useRef, type ReactNode } from "react"
 import Link from "next/link"
 import {
   BarChart,
@@ -239,7 +239,7 @@ export default function IncidentReport({ session }: IncidentReportProps) {
   const [loadError, setLoadError] = useState<string | null>(null)
   const exportInFlightRef = useRef(false)
 
-  // Only applied filters load data. Date inputs stay local until blur/Enter.
+  // Only applied filters load data. Date inputs stay local until apply/Enter.
   useEffect(() => {
     let active = true
 
@@ -458,10 +458,7 @@ export default function IncidentReport({ session }: IncidentReportProps) {
     setSearchDraft("")
   }
 
-  const applyDateFilters = (event?: FocusEvent<HTMLInputElement>) => {
-    const nextTarget = event?.relatedTarget
-    if (nextTarget instanceof HTMLElement && nextTarget.matches("[data-date-filter-input='true']")) return
-
+  const applyDateFilters = () => {
     if (dateDraft.dateFrom && dateDraft.dateTo && dateDraft.dateFrom > dateDraft.dateTo) {
       setLoadError("Tanggal mulai tidak boleh melewati tanggal akhir.")
       return
@@ -608,7 +605,6 @@ export default function IncidentReport({ session }: IncidentReportProps) {
                 data-date-filter-input="true"
                 value={dateDraft.dateFrom}
                 onChange={(event) => setDateDraft((prev) => ({ ...prev, dateFrom: event.target.value }))}
-                onBlur={applyDateFilters}
                 onKeyDown={(event) => {
                   if (event.key === "Enter") {
                     event.preventDefault()
@@ -628,7 +624,6 @@ export default function IncidentReport({ session }: IncidentReportProps) {
                 data-date-filter-input="true"
                 value={dateDraft.dateTo}
                 onChange={(event) => setDateDraft((prev) => ({ ...prev, dateTo: event.target.value }))}
-                onBlur={applyDateFilters}
                 onKeyDown={(event) => {
                   if (event.key === "Enter") {
                     event.preventDefault()

@@ -1,7 +1,6 @@
 "use client"
 
 import { useCallback, useEffect, useMemo, useState } from "react"
-import type { FocusEvent } from "react"
 import Link from "next/link"
 import { AlertCircle, Calendar, ChevronLeft, ChevronRight, Eye, Filter, MapPin, RefreshCw, Search, SlidersHorizontal } from "lucide-react"
 import type { AuthSession, Incident, IncidentCategory, IncidentStatus, SeverityLevel } from "@/types/entities"
@@ -215,9 +214,7 @@ export default function IncidentListPage({ session }: { session: AuthSession }) 
     setPage(1)
   }
 
-  const applyDateFilters = (event?: FocusEvent<HTMLInputElement>) => {
-    if (event?.relatedTarget instanceof HTMLElement && event.relatedTarget.dataset.dateFilterInput === "true") return
-
+  const applyDateFilters = () => {
     setFilters((prev) => {
       if (prev.dateFrom === dateDraft.dateFrom && prev.dateTo === dateDraft.dateTo) return prev
       return { ...prev, dateFrom: dateDraft.dateFrom, dateTo: dateDraft.dateTo }
@@ -283,7 +280,6 @@ export default function IncidentListPage({ session }: { session: AuthSession }) 
                 type="date"
                 value={dateDraft.dateFrom}
                 onChange={(event) => setDateDraft((prev) => ({ ...prev, dateFrom: event.target.value }))}
-                onBlur={applyDateFilters}
                 data-date-filter-input="true"
                 onKeyDown={(event) => {
                   if (event.key === "Enter") {
@@ -301,7 +297,6 @@ export default function IncidentListPage({ session }: { session: AuthSession }) 
                 type="date"
                 value={dateDraft.dateTo}
                 onChange={(event) => setDateDraft((prev) => ({ ...prev, dateTo: event.target.value }))}
-                onBlur={applyDateFilters}
                 data-date-filter-input="true"
                 onKeyDown={(event) => {
                   if (event.key === "Enter") {

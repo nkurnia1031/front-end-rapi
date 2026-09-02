@@ -84,6 +84,16 @@ export interface ApiEnvelope<T> {
   data: T
 }
 
+export function requireCrudData<T>(envelope: ApiEnvelope<CrudPayload<T>>, action: string): T {
+  const data = envelope?.data?.data
+
+  if (data === undefined || data === null) {
+    throw new Error(envelope?.data?.msg || `Server tidak mengembalikan data setelah ${action}.`)
+  }
+
+  return data
+}
+
 export class ApiRequestError extends Error {
   status: number
   payload: unknown
@@ -381,6 +391,10 @@ export class ApiRepository<T extends { id: string }> implements BaseRepository<T
       },
     })
 
+    if (!Array.isArray(envelope?.data?.data)) {
+      throw new Error(`Server tidak mengembalikan daftar data untuk ${this.resource}.`)
+    }
+
     return envelope.data.data
   }
 
@@ -390,6 +404,10 @@ export class ApiRepository<T extends { id: string }> implements BaseRepository<T
       method: "GET",
       params,
     })
+
+    if (!Array.isArray(envelope?.data?.data)) {
+      throw new Error(`Server tidak mengembalikan daftar data untuk ${this.resource}.`)
+    }
 
     return {
       data: envelope.data.data,
@@ -412,7 +430,7 @@ export class ApiRepository<T extends { id: string }> implements BaseRepository<T
       body: JSON.stringify({ input: entity }),
     })
 
-    return envelope.data.data || entity
+    return requireCrudData(envelope, "pembuatan data")
   }
 
   async update(id: string, partial: Partial<T>): Promise<T | undefined> {
@@ -423,7 +441,7 @@ export class ApiRepository<T extends { id: string }> implements BaseRepository<T
       body: JSON.stringify({ key: id, input }),
     })
 
-    return envelope.data.data || input
+    return requireCrudData(envelope, "pembaruan data")
   }
 
   async delete(id: string): Promise<boolean> {
