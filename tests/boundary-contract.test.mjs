@@ -65,6 +65,7 @@ test("incident report submission uses one atomic, idempotent write boundary", ()
   assert.match(incidentReportApiSource, /getIncidentService\(\)\.getById/)
   assert.match(incidentMutationsSource, /initialActivity\.id = createSubmissionId\("LOG"\)/)
   assert.match(incidentMutationsSource, /photoActivity\.id = createSubmissionId\("LOG"\)/)
+  assert.match(incidentMutationsSource, /photoDraft\.id = createSubmissionId\("PHT"\)/)
 })
 
 test("BFF does not expose panel member data to viewer sessions", () => {

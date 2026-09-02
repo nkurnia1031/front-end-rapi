@@ -123,17 +123,19 @@ async function syncIncidentChildren(incident: Incident, data: ReportFormData, se
   const retainedPhoto = data.existingPhotos.find((photo) => photo.mediaType !== "video")
   let primaryPhotoUrl = storedMediaPath(retainedPhoto?.url)
   for (const photo of data.photos) {
-    const createdPhoto = await photoService.createWithFile(
-      EntityFactory.createPhoto({
-        incidentId: incident.id,
-        url: "",
-        caption: photo.caption,
-        uploadedBy: actorLabel(data, session),
-        mediaType: photo.mediaType,
-        durationSeconds: photo.durationSeconds,
-      }),
-      photo.file,
-    )
+    const photoDraft = EntityFactory.createPhoto({
+      incidentId: incident.id,
+      url: "",
+      caption: photo.caption,
+      uploadedBy: actorLabel(data, session),
+      mediaType: photo.mediaType,
+      durationSeconds: photo.durationSeconds,
+    })
+    // EntityFactory counters reset on every page load and can collide with
+    // IDs already stored in production. Use the same retry-safe ID contract
+    // as the aggregate create flow for every newly uploaded edit attachment.
+    photoDraft.id = createSubmissionId("PHT")
+    const createdPhoto = await photoService.createWithFile(photoDraft, photo.file)
     if (!primaryPhotoUrl && photo.mediaType !== "video") primaryPhotoUrl = storedMediaPath(createdPhoto.url)
   }
 

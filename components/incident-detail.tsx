@@ -72,6 +72,7 @@ import { getPhotoService } from "@/api/PhotoApi"
 import { getActivityLogService } from "@/api/ActivityLogApi"
 import { getIncidentService } from "@/api/IncidentApi"
 import { updateIncidentStatus } from "@/api/IncidentStatusApi"
+import { createSubmissionId } from "@/api/IncidentReportApi"
 import { EntityFactory } from "@/api/EntityFactory"
 import { IncidentImpactSummary } from "@/components/incident-impact-summary"
 import { cn } from "@/lib/utils"
@@ -500,7 +501,7 @@ function UpdateStatusModal({
         if (photoFile) {
           const now = new Date().toISOString()
           const photoInput = {
-            id: `PHT-${Date.now()}`,
+            id: createSubmissionId("PHT"),
             incidentId: incident.id,
             caption: photoCaption,
             uploadedAt: now,

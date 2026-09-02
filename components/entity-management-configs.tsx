@@ -59,6 +59,7 @@ import { getNeedDistributionHistoryService, getNeedService } from "@/api/NeedApi
 import { getPhotoService } from "@/api/PhotoApi"
 import { getShelterService } from "@/api/ShelterApi"
 import { getVictimService } from "@/api/VictimApi"
+import { createSubmissionId } from "@/api/IncidentReportApi"
 import { EntityManagementPage, type EntityFilterConfig, type EntityFormField, type EntityFormState, type EntityMobileRowActions } from "@/components/entity-management-page"
 import { IncidentDetailView } from "@/components/incident-detail-view"
 import ReportForm from "@/components/report-form"
@@ -1588,12 +1589,14 @@ function photoPartial(values: EntityFormState): Partial<IncidentPhoto> {
 }
 
 function createPhoto(values: EntityFormState): IncidentPhoto {
-  return EntityFactory.createPhoto({
+  const photo = EntityFactory.createPhoto({
     incidentId: asString(values.incidentId).trim(),
     url: asString(values.url).trim(),
     caption: asString(values.caption).trim(),
     uploadedBy: asString(values.uploadedBy).trim(),
   })
+  photo.id = createSubmissionId("PHT")
+  return photo
 }
 
 export function PhotosManagement() {

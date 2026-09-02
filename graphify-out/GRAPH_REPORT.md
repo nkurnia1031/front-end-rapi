@@ -1,22 +1,22 @@
 # Graph Report - front-end  (2026-09-02)
 
 ## Corpus Check
-- 161 files · ~110,766 words
+- 161 files · ~110,836 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 1553 nodes · 3841 edges · 121 communities (68 shown, 53 thin omitted)
+- 1553 nodes · 3848 edges · 127 communities (74 shown, 53 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 11 edges (avg confidence: 0.58)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `17e5f75e`
+- Built from commit: `d0d666ed`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - entity-management-configs.tsx
-- custom-marker-preview.tsx
+- custom-marker-type-form.tsx
 - entity-management-page.tsx
 - operations-overview.tsx
 - entities.ts
@@ -35,8 +35,8 @@
 - compilerOptions
 - Incident
 - AuthService.ts
+- report-form.tsx
 - ApiRepository
-- ActivityLog
 - incident-detail.tsx
 - menubar.tsx
 - dropdown-menu.tsx
@@ -45,7 +45,7 @@
 - Need
 - useAuth
 - navbar.tsx
-- asString
+- dashboard/page.tsx
 - BaseApi.ts
 - components.json
 - EntityFactory.ts
@@ -62,15 +62,19 @@
 - dependencies
 - navigation-menu.tsx
 - Victim
-- incident-contract.test.mjs
+- dashboard-page-shell.tsx
 - popover.tsx
 - LogApi.ts
-- breadcrumb.tsx
-- autoprefixer
+- custom-marker-validation.ts
+- IncidentReportExportApi.ts
 - hover-card.tsx
+- auth-guard.tsx
 - clsx
 - empty.tsx
 - Konfigurasi Authentication Aktual
+- chart.tsx
+- input-group.tsx
+- pagination.tsx
 - Entity Form Alignment
 - toggle-group.tsx
 - proxy.ts
@@ -79,11 +83,14 @@
 - incident-impact-summary.tsx
 - User Management Integration Notes
 - lucide-react
+- getAuthService
+- alert.tsx
+- date-fns
 - embla-carousel-react
 - eslint.config.mjs
 - @hookform/resolvers
 - input-otp
-- BaseService
+- EvacuationPoint
 - @radix-ui/react-avatar
 - next.config.mjs
 - next-env.d.ts
@@ -125,7 +132,6 @@
 - postcss.config.mjs
 - leaflet
 - sidebar-panel.tsx
-- BaseRepository
 - cmdk
 - class-variance-authority
 
@@ -144,39 +150,39 @@
 ## Surprising Connections (you probably didn't know these)
 - `AnggotaPage()` --calls--> `useAuth()`  [EXTRACTED]
   app/dashboard/anggota/page.tsx → hooks/use-auth.ts
+- `KejadianPublicPage()` --calls--> `useAuth()`  [EXTRACTED]
+  app/kejadian/page.tsx → hooks/use-auth.ts
 - `buildIncidentPopup()` --indirect_call--> `getImpactItemLabel()`  [INFERRED]
   components/disaster-map.tsx → lib/incident-impact.ts
 - `IncidentDetailViewProps` --references--> `Incident`  [EXTRACTED]
   components/incident-detail-view.tsx → types/entities.ts
 - `StatTile()` --calls--> `cn()`  [EXTRACTED]
   components/incident-detail-view.tsx → lib/utils.ts
-- `IncidentImpactSummaryProps` --references--> `Incident`  [EXTRACTED]
-  components/incident-impact-summary.tsx → types/entities.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (121 total, 53 thin omitted)
+## Communities (127 total, 53 thin omitted)
 
 ### Community 0 - "entity-management-configs.tsx"
-Cohesion: 0.06
-Nodes (50): getLogService(), activityLogFilters, activityLogFormFields, ActivityLogsManagement(), asBoolean(), capacityBar(), commaText(), DUMAI_DISTRICTS (+42 more)
+Cohesion: 0.05
+Nodes (70): getLogService(), activityLogFilters, activityLogFormFields, activityLogPartial(), ActivityLogsManagement(), asBoolean(), asNumber(), asString() (+62 more)
 
-### Community 1 - "custom-marker-preview.tsx"
+### Community 1 - "custom-marker-type-form.tsx"
 Cohesion: 0.14
-Nodes (23): CustomMarkerPreview(), formatAttributeValue(), formatCoordinate(), CustomMarkerTypeList(), Badge(), badgeVariants, Card(), CardAction() (+15 more)
+Nodes (24): CustomMarkerPreview(), formatAttributeValue(), formatCoordinate(), COLOR_PRESETS, EMOJI_PRESETS, Badge(), badgeVariants, Card() (+16 more)
 
 ### Community 2 - "entity-management-page.tsx"
 Cohesion: 0.06
 Nodes (58): ListLimit, ListResponseMeta, getMemberPanelUrl(), getPanelRapiBaseUrl(), MemberOption, memberToOption(), searchPanelMembers(), text() (+50 more)
 
 ### Community 3 - "operations-overview.tsx"
-Cohesion: 0.16
-Nodes (13): getEvacuationPointService(), ageHours(), Badge(), CapacityBar(), capacityPct(), emptyData, formatDateTime(), groupCount() (+5 more)
+Cohesion: 0.15
+Nodes (14): ageHours(), Badge(), CapacityBar(), capacityPct(), emptyData, formatDateTime(), groupCount(), KpiCard() (+6 more)
 
 ### Community 4 - "entities.ts"
-Cohesion: 0.04
-Nodes (76): AddFacilityModal(), AddLivelihoodModal(), AddNeedModal(), AddVictimModal(), IncidentFormRelatedIds, NeedDraft, PhotoInput, REPORT_SECTIONS (+68 more)
+Cohesion: 0.05
+Nodes (45): BLOOD_TYPE_LABELS, BLOOD_TYPES, CUSTOM_MARKER_ATTRIBUTE_TYPES, CUSTOM_MARKER_ICON_TYPES, CUSTOM_MARKER_SHAPES, CUSTOM_MARKER_STATUSES, CustomMarkerAttributeType, CustomMarkerIconType (+37 more)
 
 ### Community 5 - "sidebar.tsx"
 Cohesion: 0.06
@@ -191,24 +197,24 @@ Cohesion: 0.08
 Nodes (38): Toast, ToastAction, ToastActionElement, ToastClose, ToastDescription, ToastProps, ToastTitle, toastVariants (+30 more)
 
 ### Community 8 - "utils.ts"
-Cohesion: 0.05
-Nodes (70): EvacuationPointRepository, detailStatusClass(), DisasterMap, EntityDetailPanel(), CustomMarkerAttributeBuilder(), CustomMarkerAttributeBuilderProps, createMarkerFormData(), CustomMarkerForm() (+62 more)
+Cohesion: 0.20
+Nodes (19): CustomMarkerAttributeBuilderProps, asBoolean(), EvacuationPointForm(), asBoolean(), ShelterForm(), Checkbox(), Input(), Label() (+11 more)
 
 ### Community 9 - "cn"
 Cohesion: 0.06
-Nodes (44): AccordionContent(), AccordionItem(), AccordionTrigger(), Avatar(), AvatarFallback(), AvatarImage(), Command(), CommandDialog() (+36 more)
+Nodes (43): AccordionContent(), AccordionItem(), AccordionTrigger(), Avatar(), AvatarFallback(), AvatarImage(), BreadcrumbEllipsis(), BreadcrumbItem() (+35 more)
 
 ### Community 10 - "devDependencies"
 Cohesion: 0.06
 Nodes (31): eslint, eslint-config-next, devDependencies, eslint, eslint-config-next, postcss, tailwindcss, @tailwindcss/postcss (+23 more)
 
 ### Community 11 - "incident-report-form-mutations.ts"
-Cohesion: 0.27
-Nodes (14): getIncidentService(), createSubmissionId(), IncidentReportPhotoInput, IncidentReportResponse, submitIncidentReport(), HomePage(), IncidentsManagement(), actorLabel() (+6 more)
+Cohesion: 0.17
+Nodes (19): EntityFactory, getIncidentService(), createSubmissionId(), IncidentReportPhotoInput, IncidentReportResponse, IncidentReportSubmission, submitIncidentReport(), HomePage() (+11 more)
 
 ### Community 12 - "AuthSession"
-Cohesion: 0.16
-Nodes (11): DashboardLayout(), DashboardLayoutProps, DashboardView, DashboardOverviewProps, EntityManagementPageProps, IncidentDetailProps, IncidentReportProps, NavbarProps (+3 more)
+Cohesion: 0.18
+Nodes (9): DashboardLayout(), DashboardLayoutProps, DashboardOverviewProps, EntityManagementPageProps, IncidentDetailProps, IncidentReportProps, ReportFormProps, UserManagementProps (+1 more)
 
 ### Community 13 - "Member"
 Cohesion: 0.15
@@ -219,8 +225,8 @@ Cohesion: 0.16
 Nodes (24): addMemberFallbacks(), addMemberId(), addScopedMemberFallbacks(), apiServerBaseUrl(), authHeaders(), collectMemberIds(), dynamic, enrichRows() (+16 more)
 
 ### Community 15 - "incident-detail-view.tsx"
-Cohesion: 0.15
-Nodes (17): getShelterService(), SafeIncidentImage(), distanceKm(), formatDateTime(), INCIDENT_DETAIL_TAB_IDS, IncidentDetailTab, IncidentDetailView(), IncidentDetailViewProps (+9 more)
+Cohesion: 0.18
+Nodes (14): SafeIncidentImage(), distanceKm(), formatDateTime(), INCIDENT_DETAIL_TAB_IDS, IncidentDetailTab, IncidentDetailView(), IncidentDetailViewProps, isIncidentDetailTab() (+6 more)
 
 ### Community 16 - "react"
 Cohesion: 0.14
@@ -238,17 +244,17 @@ Nodes (5): IncidentRepository, IncidentService, IncidentReportResponseData, norm
 Cohesion: 0.15
 Nodes (8): AuthService, decodeJwtPayload(), LoginPayload, normalizeLoginPayload(), getLoginApiPath(), setAuthToken(), getMemberService(), normalizeUserRole()
 
-### Community 20 - "ApiRepository"
-Cohesion: 0.18
-Nodes (3): ApiRepository, buildListRequestParams(), normalizeListMeta()
+### Community 20 - "report-form.tsx"
+Cohesion: 0.07
+Nodes (35): DashboardPageShellProps, AddFacilityModal(), AddLivelihoodModal(), AddNeedModal(), AddVictimModal(), formatFileSize(), getReportSubmitErrorMessage(), IncidentFormRelatedIds (+27 more)
 
-### Community 21 - "ActivityLog"
-Cohesion: 0.25
-Nodes (5): ActivityLogRepository, ActivityLogService, createActivityLog(), ActivityLog, ActivityLogType
+### Community 21 - "ApiRepository"
+Cohesion: 0.10
+Nodes (7): ActivityLogRepository, ActivityLogService, ApiRepository, BaseService, deepMerge(), ActivityLog, ActivityLogType
 
 ### Community 22 - "incident-detail.tsx"
-Cohesion: 0.14
-Nodes (29): getActivityLogService(), getNeedService(), getPhotoService(), getVictimService(), IncidentRelatedFormSections(), readRelatedArray(), syncIncidentRelatedData(), activityTypeDotColor() (+21 more)
+Cohesion: 0.15
+Nodes (26): getActivityLogService(), getNeedService(), getPhotoService(), getVictimService(), IncidentRelatedFormSections(), activityTypeDotColor(), activityTypeIcon(), conditionColor() (+18 more)
 
 ### Community 23 - "menubar.tsx"
 Cohesion: 0.12
@@ -267,32 +273,32 @@ Cohesion: 0.20
 Nodes (9): getApiBaseUrl(), getIncidentMediaBlob(), normalizePhotoUrl(), PhotoRepository, PhotoService, ProtectedIncidentVideo(), ProtectedIncidentVideoProps, VideoState (+1 more)
 
 ### Community 27 - "Need"
-Cohesion: 0.16
-Nodes (8): IncidentReportSubmission, getNeedDistributionHistoryService(), NeedHistoryRepository, NeedRepository, NeedService, OperationsData, Need, NeedDistributionHistory
+Cohesion: 0.18
+Nodes (7): getNeedDistributionHistoryService(), NeedHistoryRepository, NeedRepository, NeedService, BaseEntity, Need, NeedDistributionHistory
 
 ### Community 28 - "useAuth"
-Cohesion: 0.07
-Nodes (28): getAuthService(), CustomMarkerPage(), KejadianPage(), DashboardLayout(), KejadianPublicPage(), metadata, getSafeCallbackUrl(), LoginRoute() (+20 more)
+Cohesion: 0.20
+Nodes (11): CustomMarkerPage(), KejadianPage(), DashboardLayout(), RootPage(), ProfilPage(), docs, technicalGuides, TentangPage() (+3 more)
 
 ### Community 29 - "navbar.tsx"
-Cohesion: 0.13
-Nodes (17): aboutItem, dashboardItem, DesktopNavMenu(), evacuationItem, incidentItem, isRouteActive(), logsItem, markersItem (+9 more)
+Cohesion: 0.12
+Nodes (19): DashboardView, aboutItem, dashboardItem, DesktopNavMenu(), evacuationItem, incidentItem, isRouteActive(), logsItem (+11 more)
 
-### Community 30 - "asString"
-Cohesion: 0.25
-Nodes (18): activityLogPartial(), asNumber(), asString(), createHistory(), createIncident(), createNeed(), createPhoto(), createVictim() (+10 more)
+### Community 30 - "dashboard/page.tsx"
+Cohesion: 0.11
+Nodes (23): detailStatusClass(), DisasterMap, EntityDetailPanel(), MapControlMethods, EntityType, getSeverityColor(), getStatusStyle(), getTypeIcon() (+15 more)
 
 ### Community 31 - "BaseApi.ts"
-Cohesion: 0.16
-Nodes (18): apiFetch(), ApiRequestError, appendFormValue(), bffFetch(), buildBffUrl(), buildUrl(), getAuthToken(), getBffBaseUrl() (+10 more)
+Cohesion: 0.11
+Nodes (13): apiFetch(), ApiRequestError, appendFormValue(), BaseRepository, bffFetch(), buildBffUrl(), buildListRequestParams(), buildUrl() (+5 more)
 
 ### Community 32 - "components.json"
 Cohesion: 0.11
 Nodes (17): aliases, components, hooks, lib, ui, utils, iconLibrary, rsc (+9 more)
 
 ### Community 33 - "EntityFactory.ts"
-Cohesion: 0.18
-Nodes (12): EntityFactory, createEvacuationPoint(), createShelter(), BloodType, ConditionStatus, Gender, MaritalStatus, MemberAvailability (+4 more)
+Cohesion: 0.16
+Nodes (19): Filters, Filters, IncidentImpactData, records(), BloodType, ConditionStatus, ConditionUpdate, DamagedFacility (+11 more)
 
 ### Community 34 - "carousel.tsx"
 Cohesion: 0.20
@@ -308,11 +314,11 @@ Nodes (6): DrawerContent(), DrawerDescription(), DrawerFooter(), DrawerHeader(),
 
 ### Community 37 - "incident-report.tsx"
 Cohesion: 0.14
-Nodes (19): defaultFilters(), formatDate(), formatDateTime(), getTypeIcon(), IncidentReport(), readInitialFilters(), StoredReportFilters, todayString() (+11 more)
+Nodes (20): defaultFilters(), formatDate(), formatDateTime(), getTypeIcon(), IncidentReport(), readInitialFilters(), StoredReportFilters, todayString() (+12 more)
 
 ### Community 38 - "custom-marker-management.tsx"
-Cohesion: 0.22
-Nodes (10): CustomMarkerTypePreview(), AlertDialog(), AlertDialogAction(), AlertDialogCancel(), AlertDialogContent(), AlertDialogDescription(), AlertDialogFooter(), AlertDialogHeader() (+2 more)
+Cohesion: 0.18
+Nodes (15): CustomMarkerTypeList(), CustomMarkerTypePreview(), AlertDialog(), AlertDialogAction(), AlertDialogCancel(), AlertDialogContent(), AlertDialogDescription(), AlertDialogFooter() (+7 more)
 
 ### Community 39 - "form.tsx"
 Cohesion: 0.23
@@ -327,16 +333,16 @@ Cohesion: 0.18
 Nodes (10): Action Permissions, Adding a New Entity Page, API Endpoints, Current Pages, Decision Overview, Entity Management Standard, Incident Sub-Entities, Member Relation Fields (+2 more)
 
 ### Community 42 - "incident-list-page.tsx"
-Cohesion: 0.26
-Nodes (14): defaultFilters(), DUMAI_DISTRICTS, Filters, formatDateTime(), IncidentListPage(), readInitialFilters(), severityClass(), statusClass() (+6 more)
+Cohesion: 0.30
+Nodes (10): KejadianPublicPage(), defaultFilters(), DUMAI_DISTRICTS, formatDateTime(), IncidentListPage(), readInitialFilters(), severityClass(), statusClass() (+2 more)
 
 ### Community 43 - "Shelter"
-Cohesion: 0.26
-Nodes (4): ShelterRepository, ShelterService, ShelterFormProps, Shelter
+Cohesion: 0.24
+Nodes (5): getShelterService(), ShelterRepository, ShelterService, ShelterFormProps, Shelter
 
 ### Community 44 - "dependencies"
 Cohesion: 0.15
-Nodes (13): date-fns, next, dependencies, date-fns, next, @radix-ui/react-label, @radix-ui/react-popover, @radix-ui/react-tooltip (+5 more)
+Nodes (13): autoprefixer, next, dependencies, autoprefixer, next, @radix-ui/react-label, @radix-ui/react-popover, @radix-ui/react-tooltip (+5 more)
 
 ### Community 45 - "navigation-menu.tsx"
 Cohesion: 0.22
@@ -344,19 +350,23 @@ Nodes (9): NavigationMenu(), NavigationMenuContent(), NavigationMenuIndicator(),
 
 ### Community 46 - "Victim"
 Cohesion: 0.27
-Nodes (4): VictimRepository, VictimService, BaseEntity, Victim
-
-### Community 47 - "incident-contract.test.mjs"
-Cohesion: 0.31
-Nodes (8): aggregateIncidentVictims(), DEFAULT_INCIDENT_LOCATION, DEFAULT_INCIDENT_VICTIMS_SUMMARY, incidentCountFromInput(), incidentVictimsSummaryFromInput(), IncidentVictimTotals, IncidentLocation, VictimsSummary
+Nodes (4): VictimRepository, VictimService, OperationsData, Victim
 
 ### Community 49 - "LogApi.ts"
 Cohesion: 0.27
 Nodes (5): ApiEnvelope, IndexApiPayload, LogRepository, LogService, SystemLog
 
-### Community 50 - "breadcrumb.tsx"
-Cohesion: 0.25
-Nodes (6): BreadcrumbEllipsis(), BreadcrumbItem(), BreadcrumbLink(), BreadcrumbList(), BreadcrumbPage(), BreadcrumbSeparator()
+### Community 50 - "custom-marker-validation.ts"
+Cohesion: 0.30
+Nodes (10): CustomMarkerAttributeBuilder(), createMarkerFormData(), CustomMarkerForm(), createTypeFormData(), CustomMarkerTypeForm(), defaultCustomMarkerAttributeValues(), hasCustomMarkerAttributeValue(), isValidCustomMarkerAttributeKey() (+2 more)
+
+### Community 51 - "IncidentReportExportApi.ts"
+Cohesion: 0.38
+Nodes (8): getAuthToken(), getBffBaseUrl(), downloadIncidentReport(), errorMessage(), IncidentReportExportResult, buildIncidentReportExportUrl(), filenameFromContentDisposition(), IncidentReportExportFilters
+
+### Community 53 - "auth-guard.tsx"
+Cohesion: 0.27
+Nodes (6): metadata, AuthGuard(), AuthGuardProps, getSafeCallbackUrl(), PUBLIC_ROUTES, Toaster()
 
 ### Community 55 - "empty.tsx"
 Cohesion: 0.29
@@ -365,6 +375,18 @@ Nodes (7): Empty(), EmptyContent(), EmptyDescription(), EmptyHeader(), EmptyMedi
 ### Community 56 - "Konfigurasi Authentication Aktual"
 Cohesion: 0.29
 Nodes (6): Demo/browser testing, Konfigurasi Authentication Aktual, Konfigurasi environment, Perilaku saat ini, Source of truth, Verifikasi perubahan auth
+
+### Community 57 - "chart.tsx"
+Cohesion: 0.29
+Nodes (8): ChartConfig, ChartContext, ChartContextProps, ChartLegendContent(), ChartTooltipContent(), getPayloadConfigFromPayload(), THEMES, useChart()
+
+### Community 58 - "input-group.tsx"
+Cohesion: 0.28
+Nodes (8): InputGroup(), InputGroupAddon(), inputGroupAddonVariants, InputGroupButton(), inputGroupButtonVariants, InputGroupInput(), InputGroupText(), InputGroupTextarea()
+
+### Community 59 - "pagination.tsx"
+Cohesion: 0.22
+Nodes (7): Pagination(), PaginationContent(), PaginationEllipsis(), PaginationLink(), PaginationLinkProps, PaginationNext(), PaginationPrevious()
 
 ### Community 60 - "Entity Form Alignment"
 Cohesion: 0.29
@@ -383,20 +405,28 @@ Cohesion: 0.19
 Nodes (8): CustomMarkerTypeRepository, CustomMarkerTypeService, CustomMarkerFormProps, CustomMarkerPreviewProps, CustomMarkerTypeFormProps, CustomMarkerTypeListProps, CustomMarkerTypePreviewProps, CustomMarkerType
 
 ### Community 66 - "incident-impact-summary.tsx"
-Cohesion: 0.17
-Nodes (13): DashboardPageShellProps, formatConditionUpdateDate(), IncidentImpactSummary(), IncidentImpactSummaryProps, ReportFormData, EMPTY_INCIDENT_IMPACT_LABEL, getImpactItemLabel(), IncidentImpactData (+5 more)
+Cohesion: 0.32
+Nodes (5): formatConditionUpdateDate(), IncidentImpactSummary(), IncidentImpactSummaryProps, EMPTY_INCIDENT_IMPACT_LABEL, getImpactItemLabel()
 
 ### Community 67 - "User Management Integration Notes"
 Cohesion: 0.40
 Nodes (4): Backend, Frontend, Member Panel, User Management Integration Notes
 
-### Community 81 - "BaseService"
-Cohesion: 0.18
-Nodes (3): BaseService, deepMerge(), EvacuationPointService
+### Community 71 - "getAuthService"
+Cohesion: 0.48
+Nodes (5): getAuthService(), getSafeCallbackUrl(), LoginRoute(), getSafeCallbackUrl(), LoginPage()
+
+### Community 72 - "alert.tsx"
+Cohesion: 0.50
+Nodes (4): Alert(), AlertDescription(), AlertTitle(), alertVariants
+
+### Community 81 - "EvacuationPoint"
+Cohesion: 0.22
+Nodes (6): EvacuationPointRepository, EvacuationPointService, getEvacuationPointService(), EvacuationPointFormProps, MapEntitiesPanelProps, EvacuationPoint
 
 ### Community 125 - "sidebar-panel.tsx"
-Cohesion: 0.18
-Nodes (12): DashboardOverview(), formatDate(), formatTime(), getSeverityColor(), getSeverityTextColor(), getStatusStyle(), getTypeIcon(), SidebarPanel() (+4 more)
+Cohesion: 0.20
+Nodes (11): DashboardOverview(), formatDate(), formatTime(), getSeverityColor(), getSeverityTextColor(), getStatusStyle(), getTypeIcon(), SidebarPanel() (+3 more)
 
 ## Knowledge Gaps
 - **281 isolated node(s):** `IncidentReportPhotoInput`, `IncidentReportResponse`, `IncidentReportExportResult`, `UserUpdateInput`, `dynamic` (+276 more)
@@ -406,17 +436,17 @@ Nodes (12): DashboardOverview(), formatDate(), formatTime(), getSeverityColor(),
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `cn()` connect `cn` to `entity-management-configs.tsx`, `custom-marker-preview.tsx`, `entity-management-page.tsx`, `operations-overview.tsx`, `entities.ts`, `sidebar.tsx`, `hooks/use-toast.ts`, `utils.ts`, `incident-report-form-mutations.ts`, `incident-detail-view.tsx`, `react`, `incident-detail.tsx`, `menubar.tsx`, `dropdown-menu.tsx`, `context-menu.tsx`, `useAuth`, `navbar.tsx`, `carousel.tsx`, `drawer.tsx`, `incident-report.tsx`, `custom-marker-management.tsx`, `form.tsx`, `item.tsx`, `incident-list-page.tsx`, `navigation-menu.tsx`, `popover.tsx`, `breadcrumb.tsx`, `hover-card.tsx`, `empty.tsx`, `toggle-group.tsx`, `form-fields.tsx`, `incident-impact-summary.tsx`, `sidebar-panel.tsx`?**
+- **Why does `cn()` connect `cn` to `entity-management-configs.tsx`, `custom-marker-type-form.tsx`, `entity-management-page.tsx`, `operations-overview.tsx`, `sidebar.tsx`, `hooks/use-toast.ts`, `utils.ts`, `incident-report-form-mutations.ts`, `incident-detail-view.tsx`, `react`, `report-form.tsx`, `incident-detail.tsx`, `menubar.tsx`, `dropdown-menu.tsx`, `context-menu.tsx`, `useAuth`, `navbar.tsx`, `dashboard/page.tsx`, `carousel.tsx`, `drawer.tsx`, `incident-report.tsx`, `custom-marker-management.tsx`, `form.tsx`, `item.tsx`, `incident-list-page.tsx`, `navigation-menu.tsx`, `popover.tsx`, `custom-marker-validation.ts`, `hover-card.tsx`, `empty.tsx`, `chart.tsx`, `input-group.tsx`, `pagination.tsx`, `toggle-group.tsx`, `form-fields.tsx`, `incident-impact-summary.tsx`, `alert.tsx`, `sidebar-panel.tsx`?**
   _High betweenness centrality (0.359) - this node is a cross-community bridge._
-- **Why does `dependencies` connect `dependencies` to `cmdk`, `class-variance-authority`, `devDependencies`, `react`, `autoprefixer`, `clsx`, `lucide-react`, `embla-carousel-react`, `@hookform/resolvers`, `input-otp`, `@radix-ui/react-avatar`, `next-themes`, `@radix-ui/react-accordion`, `@radix-ui/react-alert-dialog`, `@radix-ui/react-aspect-ratio`, `@radix-ui/react-checkbox`, `@radix-ui/react-collapsible`, `@radix-ui/react-context-menu`, `@radix-ui/react-dialog`, `@radix-ui/react-dropdown-menu`, `@radix-ui/react-hover-card`, `@radix-ui/react-menubar`, `@radix-ui/react-navigation-menu`, `@radix-ui/react-tabs`, `@radix-ui/react-progress`, `@radix-ui/react-radio-group`, `@radix-ui/react-scroll-area`, `@radix-ui/react-select`, `@radix-ui/react-separator`, `@radix-ui/react-slider`, `@radix-ui/react-slot`, `@radix-ui/react-switch`, `@radix-ui/react-toggle`, `@radix-ui/react-toggle-group`, `react-day-picker`, `react-dom`, `react-hook-form`, `react-leaflet`, `@radix-ui/react-toast`, `recharts`, `sonner`, `tailwind-merge`, `@types/leaflet`, `vaul`, `@vercel/analytics`, `zod`, `leaflet`?**
+- **Why does `dependencies` connect `dependencies` to `cmdk`, `class-variance-authority`, `devDependencies`, `react`, `clsx`, `lucide-react`, `date-fns`, `embla-carousel-react`, `@hookform/resolvers`, `input-otp`, `@radix-ui/react-avatar`, `next-themes`, `@radix-ui/react-accordion`, `@radix-ui/react-alert-dialog`, `@radix-ui/react-aspect-ratio`, `@radix-ui/react-checkbox`, `@radix-ui/react-collapsible`, `@radix-ui/react-context-menu`, `@radix-ui/react-dialog`, `@radix-ui/react-dropdown-menu`, `@radix-ui/react-hover-card`, `@radix-ui/react-menubar`, `@radix-ui/react-navigation-menu`, `@radix-ui/react-tabs`, `@radix-ui/react-progress`, `@radix-ui/react-radio-group`, `@radix-ui/react-scroll-area`, `@radix-ui/react-select`, `@radix-ui/react-separator`, `@radix-ui/react-slider`, `@radix-ui/react-slot`, `@radix-ui/react-switch`, `@radix-ui/react-toggle`, `@radix-ui/react-toggle-group`, `react-day-picker`, `react-dom`, `react-hook-form`, `react-leaflet`, `@radix-ui/react-toast`, `recharts`, `sonner`, `tailwind-merge`, `@types/leaflet`, `vaul`, `@vercel/analytics`, `zod`, `leaflet`?**
   _High betweenness centrality (0.172) - this node is a cross-community bridge._
-- **Why does `react` connect `react` to `carousel.tsx`, `sidebar.tsx`, `incident-report.tsx`, `form.tsx`, `utils.ts`, `hooks/use-toast.ts`, `dependencies`, `toggle-group.tsx`?**
+- **Why does `react` connect `react` to `carousel.tsx`, `sidebar.tsx`, `custom-marker-management.tsx`, `form.tsx`, `hooks/use-toast.ts`, `dependencies`, `chart.tsx`, `toggle-group.tsx`?**
   _High betweenness centrality (0.166) - this node is a cross-community bridge._
 - **What connects `IncidentReportPhotoInput`, `IncidentReportResponse`, `IncidentReportExportResult` to the rest of the system?**
   _281 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `entity-management-configs.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.055051421657592255 - nodes in this community are weakly interconnected._
-- **Should `custom-marker-preview.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.14193548387096774 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.05263157894736842 - nodes in this community are weakly interconnected._
+- **Should `custom-marker-type-form.tsx` be split into smaller, more focused modules?**
+  _Cohesion score 0.14204545454545456 - nodes in this community are weakly interconnected._
 - **Should `entity-management-page.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.055900621118012424 - nodes in this community are weakly interconnected._

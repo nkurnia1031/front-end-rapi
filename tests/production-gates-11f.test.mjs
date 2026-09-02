@@ -85,6 +85,8 @@ test("11F media gate uses shared-host-compatible private storage and signature c
   assert.match(mediaSource, /normalizeUploadedFile/)
   assert.match(mediaSource, /inputFiles\['name'\]\['url'\]/)
   assert.match(mediaSource, /\$_GET\['kind'\]/)
+  assert.match(mediaSource, /allocatePhotoId/)
+  assert.match(mediaSource, /Never let a new upload collide/)
   assert.match(mediaSource, /str_contains\(\$relativePath, '\.\.'/)
   assert.match(videoSource, /getIncidentMediaBlob/)
   assert.match(detailSource, /ProtectedIncidentVideo/)

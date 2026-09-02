@@ -1,7 +1,7 @@
-# Graph Report - front-end  (2026-09-01)
+# Graph Report - front-end  (2026-09-02)
 
 ## Corpus Check
-- 161 files · ~110,745 words
+- 161 files · ~110,766 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
@@ -66,7 +66,7 @@
 - popover.tsx
 - LogApi.ts
 - breadcrumb.tsx
-- date-fns
+- autoprefixer
 - hover-card.tsx
 - clsx
 - empty.tsx
@@ -267,8 +267,8 @@ Cohesion: 0.20
 Nodes (9): getApiBaseUrl(), getIncidentMediaBlob(), normalizePhotoUrl(), PhotoRepository, PhotoService, ProtectedIncidentVideo(), ProtectedIncidentVideoProps, VideoState (+1 more)
 
 ### Community 27 - "Need"
-Cohesion: 0.17
-Nodes (8): getNeedDistributionHistoryService(), NeedHistoryRepository, NeedRepository, NeedService, OperationsData, BaseEntity, Need, NeedDistributionHistory
+Cohesion: 0.16
+Nodes (8): IncidentReportSubmission, getNeedDistributionHistoryService(), NeedHistoryRepository, NeedRepository, NeedService, OperationsData, Need, NeedDistributionHistory
 
 ### Community 28 - "useAuth"
 Cohesion: 0.07
@@ -336,7 +336,7 @@ Nodes (4): ShelterRepository, ShelterService, ShelterFormProps, Shelter
 
 ### Community 44 - "dependencies"
 Cohesion: 0.15
-Nodes (13): autoprefixer, next, dependencies, autoprefixer, next, @radix-ui/react-label, @radix-ui/react-popover, @radix-ui/react-tooltip (+5 more)
+Nodes (13): date-fns, next, dependencies, date-fns, next, @radix-ui/react-label, @radix-ui/react-popover, @radix-ui/react-tooltip (+5 more)
 
 ### Community 45 - "navigation-menu.tsx"
 Cohesion: 0.22
@@ -344,7 +344,7 @@ Nodes (9): NavigationMenu(), NavigationMenuContent(), NavigationMenuIndicator(),
 
 ### Community 46 - "Victim"
 Cohesion: 0.27
-Nodes (4): IncidentReportSubmission, VictimRepository, VictimService, Victim
+Nodes (4): VictimRepository, VictimService, BaseEntity, Victim
 
 ### Community 47 - "incident-contract.test.mjs"
 Cohesion: 0.31
@@ -408,7 +408,7 @@ _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `cn()` connect `cn` to `entity-management-configs.tsx`, `custom-marker-preview.tsx`, `entity-management-page.tsx`, `operations-overview.tsx`, `entities.ts`, `sidebar.tsx`, `hooks/use-toast.ts`, `utils.ts`, `incident-report-form-mutations.ts`, `incident-detail-view.tsx`, `react`, `incident-detail.tsx`, `menubar.tsx`, `dropdown-menu.tsx`, `context-menu.tsx`, `useAuth`, `navbar.tsx`, `carousel.tsx`, `drawer.tsx`, `incident-report.tsx`, `custom-marker-management.tsx`, `form.tsx`, `item.tsx`, `incident-list-page.tsx`, `navigation-menu.tsx`, `popover.tsx`, `breadcrumb.tsx`, `hover-card.tsx`, `empty.tsx`, `toggle-group.tsx`, `form-fields.tsx`, `incident-impact-summary.tsx`, `sidebar-panel.tsx`?**
   _High betweenness centrality (0.359) - this node is a cross-community bridge._
-- **Why does `dependencies` connect `dependencies` to `cmdk`, `class-variance-authority`, `devDependencies`, `react`, `date-fns`, `clsx`, `lucide-react`, `embla-carousel-react`, `@hookform/resolvers`, `input-otp`, `@radix-ui/react-avatar`, `next-themes`, `@radix-ui/react-accordion`, `@radix-ui/react-alert-dialog`, `@radix-ui/react-aspect-ratio`, `@radix-ui/react-checkbox`, `@radix-ui/react-collapsible`, `@radix-ui/react-context-menu`, `@radix-ui/react-dialog`, `@radix-ui/react-dropdown-menu`, `@radix-ui/react-hover-card`, `@radix-ui/react-menubar`, `@radix-ui/react-navigation-menu`, `@radix-ui/react-tabs`, `@radix-ui/react-progress`, `@radix-ui/react-radio-group`, `@radix-ui/react-scroll-area`, `@radix-ui/react-select`, `@radix-ui/react-separator`, `@radix-ui/react-slider`, `@radix-ui/react-slot`, `@radix-ui/react-switch`, `@radix-ui/react-toggle`, `@radix-ui/react-toggle-group`, `react-day-picker`, `react-dom`, `react-hook-form`, `react-leaflet`, `@radix-ui/react-toast`, `recharts`, `sonner`, `tailwind-merge`, `@types/leaflet`, `vaul`, `@vercel/analytics`, `zod`, `leaflet`?**
+- **Why does `dependencies` connect `dependencies` to `cmdk`, `class-variance-authority`, `devDependencies`, `react`, `autoprefixer`, `clsx`, `lucide-react`, `embla-carousel-react`, `@hookform/resolvers`, `input-otp`, `@radix-ui/react-avatar`, `next-themes`, `@radix-ui/react-accordion`, `@radix-ui/react-alert-dialog`, `@radix-ui/react-aspect-ratio`, `@radix-ui/react-checkbox`, `@radix-ui/react-collapsible`, `@radix-ui/react-context-menu`, `@radix-ui/react-dialog`, `@radix-ui/react-dropdown-menu`, `@radix-ui/react-hover-card`, `@radix-ui/react-menubar`, `@radix-ui/react-navigation-menu`, `@radix-ui/react-tabs`, `@radix-ui/react-progress`, `@radix-ui/react-radio-group`, `@radix-ui/react-scroll-area`, `@radix-ui/react-select`, `@radix-ui/react-separator`, `@radix-ui/react-slider`, `@radix-ui/react-slot`, `@radix-ui/react-switch`, `@radix-ui/react-toggle`, `@radix-ui/react-toggle-group`, `react-day-picker`, `react-dom`, `react-hook-form`, `react-leaflet`, `@radix-ui/react-toast`, `recharts`, `sonner`, `tailwind-merge`, `@types/leaflet`, `vaul`, `@vercel/analytics`, `zod`, `leaflet`?**
   _High betweenness centrality (0.172) - this node is a cross-community bridge._
 - **Why does `react` connect `react` to `carousel.tsx`, `sidebar.tsx`, `incident-report.tsx`, `form.tsx`, `utils.ts`, `hooks/use-toast.ts`, `dependencies`, `toggle-group.tsx`?**
   _High betweenness centrality (0.166) - this node is a cross-community bridge._
