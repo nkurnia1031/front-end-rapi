@@ -15,6 +15,11 @@ const incidentExportControllerSource = await readFile(new URL("../../api-server/
 const navbarSource = await readFile(new URL("../components/navbar.tsx", import.meta.url), "utf8")
 const incidentReportPageSource = await readFile(new URL("../app/dashboard/kejadian/page.tsx", import.meta.url), "utf8")
 const incidentReportSource = await readFile(new URL("../components/incident-report.tsx", import.meta.url), "utf8")
+const asyncUtilsSource = await readFile(new URL("../lib/async-utils.ts", import.meta.url), "utf8")
+const serverDbSource = await readFile(new URL("../../api-server/app/DB.php", import.meta.url), "utf8")
+const serverModelNewSource = await readFile(new URL("../../api-server/app/Model/ModelNew.php", import.meta.url), "utf8")
+const serverCrudSourceLegacy = await readFile(new URL("../../api-server/app/Crud.php", import.meta.url), "utf8")
+const serverModelSourceLegacy = await readFile(new URL("../../api-server/app/Model/Model.php", import.meta.url), "utf8")
 
 for (const method of ["POST", "PUT", "DELETE"]) {
   test(`BFF ${method} remains disabled for writes`, () => {
@@ -66,6 +71,19 @@ test("incident report submission uses one atomic, idempotent write boundary", ()
   assert.match(incidentMutationsSource, /initialActivity\.id = createSubmissionId\("LOG"\)/)
   assert.match(incidentMutationsSource, /photoActivity\.id = createSubmissionId\("LOG"\)/)
   assert.match(incidentMutationsSource, /photoDraft\.id = createSubmissionId\("PHT"\)/)
+})
+
+test("database and related-data request paths bound per-request connection pressure", () => {
+  assert.match(serverDbSource, /public static function instance\(\)/)
+  assert.match(serverDbSource, /return self::instance\(\)->db;/)
+  assert.match(serverModelNewSource, /\$this->DB = DB::instance\(\);/)
+  assert.doesNotMatch(serverModelNewSource, /\$DB2 = new DB/)
+  assert.match(serverCrudSourceLegacy, /private static \$connection = null;/)
+  assert.match(serverCrudSourceLegacy, /DB::con\(\)->getPdo\(\)/)
+  assert.doesNotMatch(serverCrudSourceLegacy, /new \\PDO/)
+  assert.match(serverModelSourceLegacy, /Fungsi::fields\(\$this->table, Crud::idupin\(\)\)/)
+  assert.match(asyncUtilsSource, /await task\(\)/)
+  assert.match(incidentMutationsSource, /settleSequential\(\[/)
 })
 
 test("BFF does not expose panel member data to viewer sessions", () => {

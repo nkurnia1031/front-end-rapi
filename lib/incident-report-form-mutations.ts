@@ -6,6 +6,7 @@ import { getPhotoService } from "@/api/PhotoApi"
 import { getVictimService } from "@/api/VictimApi"
 import { createSubmissionId, deriveServerIncidentId, submitIncidentReport } from "@/api/IncidentReportApi"
 import type { ReportFormData } from "@/components/report-form"
+import { settleSequential } from "@/lib/async-utils"
 
 function actorLabel(data: ReportFormData, session: AuthSession) {
   return data.incident.reporterManualName || data.incident.reporterName || session.user.id
@@ -44,11 +45,11 @@ async function syncIncidentChildren(incident: Incident, data: ReportFormData, se
     // The form keeps a snapshot for the UI, but the server is the source of
     // truth for edit/delete reconciliation. Re-read related IDs so a delayed
     // hydration or a stale modal cannot leave orphaned children behind.
-    const relatedResults = await Promise.allSettled([
-      victimService.getByIncidentId(incident.id),
-      needService.getByIncidentId(incident.id),
-      photoService.getByIncidentId(incident.id),
-    ])
+    const relatedResults = await settleSequential([
+      () => victimService.getByIncidentId(incident.id),
+      () => needService.getByIncidentId(incident.id),
+      () => photoService.getByIncidentId(incident.id),
+    ] as const)
     const existingVictims = relatedResults[0].status === "fulfilled" ? relatedResults[0].value : []
     const existingNeeds = relatedResults[1].status === "fulfilled" ? relatedResults[1].value : []
     const existingPhotos = relatedResults[2].status === "fulfilled" ? relatedResults[2].value : []

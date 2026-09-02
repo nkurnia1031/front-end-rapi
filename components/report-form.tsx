@@ -82,6 +82,7 @@ import { getNeedService } from "@/api/NeedApi"
 import { getPhotoService } from "@/api/PhotoApi"
 import { getVictimService } from "@/api/VictimApi"
 import { incidentLocationFromInput, incidentVictimsSummaryFromInput } from "@/lib/incident-contract"
+import { settleSequential } from "@/lib/async-utils"
 import { cn } from "@/lib/utils"
 import { useModalA11y } from "@/hooks/use-modal-a11y"
 import { ProtectedIncidentVideo } from "@/components/protected-incident-video"
@@ -550,11 +551,11 @@ export default function ReportForm({
     const timer = window.setTimeout(() => {
       setIsLoadingRelated(true)
       setRelatedLoadError(null)
-      Promise.allSettled([
-        getVictimService().getByIncidentId(initialIncident.id),
-        getNeedService().getByIncidentId(initialIncident.id),
-        getPhotoService().getByIncidentId(initialIncident.id),
-      ]).then((results) => {
+      settleSequential([
+        () => getVictimService().getByIncidentId(initialIncident.id),
+        () => getNeedService().getByIncidentId(initialIncident.id),
+        () => getPhotoService().getByIncidentId(initialIncident.id),
+      ] as const).then((results) => {
         if (!active) return
         const loadedVictims = results[0].status === "fulfilled" ? results[0].value : []
         const loadedNeeds = results[1].status === "fulfilled" ? results[1].value : []
