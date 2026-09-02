@@ -51,9 +51,10 @@ class MemberRepository extends ApiRepository<Member> {
   }
 
   async create(entity: Member): Promise<Member> {
+    const { id: _clientGeneratedId, ...input } = entity
     const envelope = await bffFetch<ApiEnvelope<CrudPayload<Member>>>("Members", {
       method: "POST",
-      body: JSON.stringify({ input: entity }),
+      body: JSON.stringify({ input }),
     })
 
     return requireCrudData(envelope, "pembuatan member")

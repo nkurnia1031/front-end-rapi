@@ -1,5 +1,6 @@
 import { ApiRepository, BaseService, type ListQueryParams, type ListResult } from "./BaseApi"
 import type { CustomMarker, CustomMarkerStatus } from "@/types/entities"
+import { createEntityDraftId } from "./EntityFactory"
 
 function numberOrZero(value: unknown): number {
   const parsed = typeof value === "number" ? value : Number(value)
@@ -106,7 +107,7 @@ class CustomMarkerService extends BaseService<CustomMarker> {
 
     return this.repository.create({
       ...original,
-      id: `CM-${Date.now()}`,
+      id: createEntityDraftId("CM"),
       title: `${original.title} (Copy)`,
       status: "inactive",
       createdBy,

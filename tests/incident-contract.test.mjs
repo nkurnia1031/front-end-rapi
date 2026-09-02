@@ -171,7 +171,7 @@ test("incident payload normalization protects downstream report consumers", () =
 test("shelter factory keeps the current safe defaults", () => {
   const shelter = EntityFactory.createShelter({})
 
-  assert.match(shelter.id, /^SHL-\d+$/)
+  assert.match(shelter.id, /^SHL-[A-Za-z0-9-]+$/)
   assert.equal(shelter.name, "Posko Baru")
   assert.equal(shelter.type, "primary")
   assert.equal(shelter.status, "active")

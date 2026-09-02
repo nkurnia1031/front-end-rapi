@@ -1,5 +1,6 @@
 import { ApiRepository, BaseService } from "./BaseApi"
 import type { Need, NeedDistributionHistory } from "@/types/entities"
+import { createEntityDraftId } from "./EntityFactory"
 
 class NeedRepository extends ApiRepository<Need> {
   constructor() {
@@ -61,7 +62,7 @@ class NeedService extends BaseService<Need> {
     if (!existing) return undefined
 
     await this.historyRepository.create({
-      id: `HIST-${Date.now()}`,
+      id: createEntityDraftId("NDH"),
       needId,
       changedAt: new Date().toISOString(),
       previousQuantityRequired: existing.quantityRequired,

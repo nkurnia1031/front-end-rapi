@@ -16,7 +16,7 @@ import { getShelterService } from "@/api/ShelterApi"
 import { getEvacuationPointService } from "@/api/EvacuationPointApi"
 import customMarkerService from "@/api/CustomMarkerApi"
 import customMarkerTypeService from "@/api/CustomMarkerTypeApi"
-import { EntityFactory } from "@/api/EntityFactory"
+import { createEntityDraftId, EntityFactory } from "@/api/EntityFactory"
 import { useAuth } from "@/hooks/use-auth"
 import Navbar from "@/components/navbar"
 import { MapEntitiesPanel, type MobilePanelState } from "@/components/map-entities-panel"
@@ -446,7 +446,7 @@ export default function HomePage() {
     const now = new Date().toISOString()
     const payload: CustomMarker = {
       ...data,
-      id: editingCustomMarker?.id || `CM-${Date.now()}`,
+      id: editingCustomMarker?.id || createEntityDraftId("CM"),
       createdAt: editingCustomMarker?.createdAt || now,
       updatedAt: now,
       createdBy: editingCustomMarker?.createdBy || session?.user.id || data.createdBy,

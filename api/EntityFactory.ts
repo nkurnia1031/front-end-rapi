@@ -31,14 +31,15 @@ import type {
 // FACTORY PATTERN - Entity creation
 // =============================================
 
-let incidentCounter = 100
-let victimCounter = 100
-let needCounter = 100
-let photoCounter = 100
-let logCounter = 100
-let memberCounter = 100
-let shelterCounter = 100
-let evacuationPointCounter = 100
+/**
+ * A draft key is only a client-side React/form key. The API must replace it
+ * with a server-owned primary key before persistence.
+ */
+export function createEntityDraftId(prefix: string): string {
+  const entropy = globalThis.crypto?.randomUUID?.().replaceAll("-", "").slice(0, 10)
+    || Math.random().toString(36).slice(2, 12)
+  return `${prefix}-${Date.now().toString(36)}-${entropy}`
+}
 
 export class EntityFactory {
   static createIncident(params: {
@@ -72,10 +73,9 @@ export class EntityFactory {
     impactedLivelihoods?: ImpactedLivelihood[]
     conditionUpdates?: ConditionUpdate[]
   }): Incident {
-    incidentCounter++
     const now = new Date().toISOString()
     return {
-      id: `INC-${String(incidentCounter).padStart(3, "0")}`,
+      id: createEntityDraftId("INC"),
       title: params.title,
       category: params.category,
       description: params.description,
@@ -125,10 +125,9 @@ export class EntityFactory {
     notes?: string
     createdBy?: string
   }): Victim {
-    victimCounter++
     const now = new Date().toISOString()
     return {
-      id: `VIC-${String(victimCounter).padStart(3, "0")}`,
+      id: createEntityDraftId("VIC"),
       incidentId: params.incidentId,
       fullName: params.fullName,
       groupedIdentifier: params.groupedIdentifier,
@@ -154,10 +153,9 @@ export class EntityFactory {
     notes?: string
     createdBy?: string
   }): Need {
-    needCounter++
     const now = new Date().toISOString()
     return {
-      id: `NEED-${String(needCounter).padStart(3, "0")}`,
+      id: createEntityDraftId("NEED"),
       incidentId: params.incidentId,
       category: params.category,
       itemName: params.itemName,
@@ -183,10 +181,9 @@ export class EntityFactory {
     thumbnailUrl?: string
     uploadState?: "pending" | "ready" | "failed" | "deleted"
   }): IncidentPhoto {
-    photoCounter++
     const now = new Date().toISOString()
     return {
-      id: `PHT-${String(photoCounter).padStart(3, "0")}`,
+      id: createEntityDraftId("PHT"),
       incidentId: params.incidentId,
       url: params.url,
       caption: params.caption,
@@ -210,10 +207,9 @@ export class EntityFactory {
     description: string
     createdBy: string
   }): ActivityLog {
-    logCounter++
     const now = new Date().toISOString()
     return {
-      id: `LOG-${String(logCounter).padStart(3, "0")}`,
+      id: createEntityDraftId("LOG"),
       incidentId: params.incidentId,
       type: params.type,
       referenceId: params.referenceId,
@@ -295,10 +291,9 @@ export class EntityFactory {
       paymentReceiptFile?: string
     }
   }): Member {
-    memberCounter++
     const now = new Date().toISOString()
     return {
-      id: `MBR-${String(memberCounter).padStart(3, "0")}`,
+      id: createEntityDraftId("MBR"),
       fullName: params.fullName,
       onAirName: params.onAirName,
       nik: params.nik,
@@ -326,10 +321,9 @@ export class EntityFactory {
   }
 
   static createShelter(params: Partial<Shelter>): Shelter {
-    shelterCounter++
     const now = new Date().toISOString()
     return {
-      id: `SHL-${String(shelterCounter).padStart(3, "0")}`,
+      id: createEntityDraftId("SHL"),
       name: params.name || "Posko Baru",
       type: params.type || "primary",
       description: params.description || "",
@@ -372,10 +366,9 @@ export class EntityFactory {
   }
 
   static createEvacuationPoint(params: Partial<EvacuationPoint>): EvacuationPoint {
-    evacuationPointCounter++
     const now = new Date().toISOString()
     return {
-      id: `EVP-${String(evacuationPointCounter).padStart(3, "0")}`,
+      id: createEntityDraftId("EVP"),
       name: params.name || "Titik Evakuasi Baru",
       type: params.type || "permanent",
       description: params.description || "",

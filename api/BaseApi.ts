@@ -425,9 +425,10 @@ export class ApiRepository<T extends { id: string }> implements BaseRepository<T
   }
 
   async create(entity: T): Promise<T> {
+    const { id: _clientGeneratedId, ...input } = entity
     const envelope = await apiFetch<ApiEnvelope<CrudPayload<T>>>(this.crudEndpoint, {
       method: "POST",
-      body: JSON.stringify({ input: entity }),
+      body: JSON.stringify({ input }),
     })
 
     return requireCrudData(envelope, "pembuatan data")

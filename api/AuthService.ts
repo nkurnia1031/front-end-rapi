@@ -260,7 +260,6 @@ class AuthService {
         method: "POST",
         body: JSON.stringify({
           input: {
-            id: `USR-${Date.now()}`,
             email,
             password,
             role: "member",

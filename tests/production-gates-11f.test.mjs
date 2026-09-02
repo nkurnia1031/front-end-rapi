@@ -32,6 +32,7 @@ const markerTypeApiSource = await readRepoFile("../api/CustomMarkerTypeApi.ts")
 const logsPageSource = await readRepoFile("../app/dashboard/logs/page.tsx")
 const modelSource = await readRepoFile("../../api-server/app/Model/RapiEntityModel.php")
 const indexSource = await readRepoFile("../../api-server/index.php")
+const factorySource = await readRepoFile("../api/EntityFactory.ts")
 
 test("11F impact enums match the locked production vocabulary", () => {
   assert.deepEqual(FACILITY_CATEGORIES, [
@@ -67,6 +68,9 @@ test("CRUD rejects malformed envelopes and the frontend rejects false-success re
   assert.match(controllerSource, /Payload input wajib berupa object/)
   assert.match(controllerSource, /http_response_code\(\$status \? 200 : \$responseStatus\)/)
   assert.match(modelSource, /Payload input wajib berupa object/)
+  assert.match(modelSource, /unset\(\$input\[\$this->primary\]\)/)
+  assert.match(modelSource, /generatePrimaryKey\(/)
+  assert.match(baseApiSource, /const \{ id: _clientGeneratedId, \.\.\.input \} = entity/)
   assert.match(indexSource, /application\/x-www-form-urlencoded/)
   assert.match(baseApiSource, /requireCrudData\(/)
   assert.match(baseApiSource, /Server tidak mengembalikan daftar data/)
@@ -110,11 +114,24 @@ test("11F media gate uses shared-host-compatible private storage and signature c
   assert.match(mediaSource, /normalizeUploadedFile/)
   assert.match(mediaSource, /inputFiles\['name'\]\['url'\]/)
   assert.match(mediaSource, /\$_GET\['kind'\]/)
-  assert.match(mediaSource, /allocatePhotoId/)
-  assert.match(mediaSource, /Never let a new upload collide/)
+  assert.match(mediaSource, /storeUploadedMedia/)
+  assert.doesNotMatch(mediaSource, /requiredId\(\$input->id/)
+  assert.doesNotMatch(mediaSource, /allocatePhotoId/)
   assert.match(mediaSource, /str_contains\(\$relativePath, '\.\.'/)
   assert.match(videoSource, /getIncidentMediaBlob/)
   assert.match(detailSource, /ProtectedIncidentVideo/)
+})
+
+test("11F create keys are server-owned and report retries use a separate key", () => {
+  assert.match(reportsSource, /submissionKey/)
+  assert.match(reportsSource, /allocateIncidentId\(/)
+  assert.match(reportsSource, /allocateId\(/)
+  assert.match(reportsSource, /photoIdMap/)
+  assert.match(mutationSource, /const submissionKey = createSubmissionId\("REQ"\)/)
+  assert.match(mutationSource, /deriveServerIncidentId\(submissionKey\)/)
+  assert.match(baseApiSource, /body: JSON\.stringify\(\{ input \}\)/)
+  assert.match(factorySource, /createEntityDraftId\(/)
+  assert.doesNotMatch(factorySource, /let .*Counter|String\(.*padStart\(/)
 })
 
 test("11F export keeps one filtered incident scope across the required sheets", () => {

@@ -53,7 +53,6 @@ class PhotoRepository extends ApiRepository<IncidentPhoto> {
 
   async createWithFile(input: Omit<IncidentPhoto, "url">, file: File): Promise<IncidentPhoto> {
     const formData = new FormData()
-    formData.append("input[id]", input.id)
     formData.append("input[incidentId]", input.incidentId)
     formData.append("input[url]", file)
     formData.append("input[caption]", input.caption || "")

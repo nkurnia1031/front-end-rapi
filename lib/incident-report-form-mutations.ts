@@ -4,7 +4,7 @@ import { getIncidentService } from "@/api/IncidentApi"
 import { getNeedService } from "@/api/NeedApi"
 import { getPhotoService } from "@/api/PhotoApi"
 import { getVictimService } from "@/api/VictimApi"
-import { createSubmissionId, submitIncidentReport } from "@/api/IncidentReportApi"
+import { createSubmissionId, deriveServerIncidentId, submitIncidentReport } from "@/api/IncidentReportApi"
 import type { ReportFormData } from "@/components/report-form"
 
 function actorLabel(data: ReportFormData, session: AuthSession) {
@@ -266,7 +266,9 @@ export async function saveIncidentReportForm(data: ReportFormData, session: Auth
     return { id: photo.id, caption: photo.caption, file: value.file, mediaType: value.mediaType, durationSeconds: value.durationSeconds }
   })
 
-  await submitIncidentReport({
+  const submissionKey = createSubmissionId("REQ")
+  const response = await submitIncidentReport({
+    submissionKey,
     incident,
     victims,
     needs,
@@ -274,7 +276,11 @@ export async function saveIncidentReportForm(data: ReportFormData, session: Auth
     photos,
   })
 
-  const created = await getIncidentService().getById(incident.id)
+  const responseIncident = response.data.data && typeof response.data.data === "object"
+    ? response.data.data as Partial<Incident>
+    : undefined
+  const persistedIncidentId = responseIncident?.id || deriveServerIncidentId(submissionKey)
+  const created = await getIncidentService().getById(persistedIncidentId)
   if (!created) throw new Error("Laporan tersimpan tetapi detail belum dapat dimuat.")
   return created
 }

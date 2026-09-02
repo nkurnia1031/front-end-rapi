@@ -1526,7 +1526,7 @@ function createHistory(values: EntityFormState): NeedDistributionHistory {
     newQuantityFulfilled: partial.newQuantityFulfilled || 0,
     updatedBy: partial.updatedBy || "",
     notes: partial.notes,
-    id: `HIST-${Date.now()}`,
+    id: createSubmissionId("NDH"),
     createdAt: now,
     updatedAt: now,
   }

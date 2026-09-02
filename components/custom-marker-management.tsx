@@ -28,6 +28,7 @@ import { CustomMarkerPreview } from "./custom-marker-preview"
 import customMarkerTypeService from "@/api/CustomMarkerTypeApi"
 import customMarkerService from "@/api/CustomMarkerApi"
 import type { CustomMarkerType, CustomMarker } from "@/types/entities"
+import { createEntityDraftId } from "@/api/EntityFactory"
 import { useListQuery } from "@/hooks/use-list-query"
 import { toast } from "sonner"
 import { Plus } from "lucide-react"
@@ -153,7 +154,7 @@ export function CustomMarkerManagement() {
       } else {
         const newType: CustomMarkerType = {
           ...typeData,
-          id: `CMT-${Date.now()}`,
+          id: createEntityDraftId("CMT"),
           createdAt: new Date().toISOString(),
           updatedAt: new Date().toISOString(),
         }
@@ -205,7 +206,7 @@ export function CustomMarkerManagement() {
       } else {
         const newMarker: CustomMarker = {
           ...markerData,
-          id: `CM-${Date.now()}`,
+          id: createEntityDraftId("CM"),
           createdAt: new Date().toISOString(),
           updatedAt: new Date().toISOString(),
         }

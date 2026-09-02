@@ -11,6 +11,7 @@ export interface IncidentReportPhotoInput {
 }
 
 export interface IncidentReportSubmission {
+  submissionKey: string
   incident: Incident
   victims: Victim[]
   needs: Need[]
@@ -41,11 +42,17 @@ export function createSubmissionId(prefix: string): string {
   return `${prefix}-${Date.now().toString(36)}-${randomPart}`
 }
 
+export function deriveServerIncidentId(submissionKey: string): string {
+  const normalized = submissionKey.replace(/[^A-Za-z0-9]/g, "")
+  return `INC-${(normalized || "retry").slice(-24)}`
+}
+
 export async function submitIncidentReport(input: IncidentReportSubmission): Promise<IncidentReportResponse> {
   const formData = new FormData()
   formData.append(
     "report",
     JSON.stringify({
+      submissionKey: input.submissionKey,
       incident: input.incident,
       victims: input.victims,
       needs: input.needs,
@@ -68,7 +75,7 @@ export async function submitIncidentReport(input: IncidentReportSubmission): Pro
     // Read the stable incident key before surfacing the original error.
     if (!(error instanceof ApiRequestError) || error.status >= 500 || error.status === 0) {
       try {
-        const existing = await getIncidentService().getById(input.incident.id)
+        const existing = await getIncidentService().getById(deriveServerIncidentId(input.submissionKey))
         if (existing) {
           return {
             status: true,
