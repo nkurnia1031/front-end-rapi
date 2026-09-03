@@ -3,7 +3,7 @@
 import { useState, useCallback, useEffect, type ReactNode } from "react"
 import dynamic from "next/dynamic"
 import Image from "next/image"
-import type { Incident, Shelter, EvacuationPoint, CustomMarker, CustomMarkerType } from "@/types/entities"
+import type { Incident, Shelter, EvacuationPoint, CustomMarker, CustomMarkerType, TrackingUnit } from "@/types/entities"
 import {
   CUSTOM_MARKER_STATUS_LABELS,
   EVACUATION_POINT_STATUS_LABELS,
@@ -16,6 +16,8 @@ import { getShelterService } from "@/api/ShelterApi"
 import { getEvacuationPointService } from "@/api/EvacuationPointApi"
 import customMarkerService from "@/api/CustomMarkerApi"
 import customMarkerTypeService from "@/api/CustomMarkerTypeApi"
+import { getTrackingLive } from "@/api/TrackingApi"
+import { isTrackingEnabled } from "@/lib/tracking-config"
 import { createEntityDraftId, EntityFactory } from "@/api/EntityFactory"
 import { useAuth } from "@/hooks/use-auth"
 import Navbar from "@/components/navbar"
@@ -40,7 +42,7 @@ import { MapControls, MapControlsHorizontal } from "@/components/map-controls"
 import type { MapControlMethods } from "@/components/disaster-map"
 import { useModalA11y } from "@/hooks/use-modal-a11y"
 import { cn } from "@/lib/utils"
-import { Edit3, Home, MapPin, MapPinned, Navigation2, Phone, X } from "lucide-react"
+import { Edit3, Home, MapPin, MapPinned, Navigation2, Phone, Radio, X } from "lucide-react"
 
 const DisasterMap = dynamic(() => import("@/components/disaster-map"), {
   ssr: false,
@@ -65,6 +67,12 @@ function detailStatusClass(status: string) {
     under_construction: "bg-amber-100 text-amber-700",
   }
   return styles[status] || "bg-muted text-muted-foreground"
+}
+
+function formatTrackingTime(value?: string | null) {
+  if (!value) return "Belum ada"
+  const date = new Date(value)
+  return Number.isNaN(date.getTime()) ? "Waktu tidak valid" : date.toISOString().slice(11, 16)
 }
 
 function InfoRow({ label, value }: { label: string; value?: ReactNode }) {
@@ -187,6 +195,11 @@ export default function HomePage() {
   }, [])
   const customMarkerDialogRef = useModalA11y<HTMLDivElement>(closeCustomMarkerForm, { enabled: showCustomMarkerForm })
 
+  // Tracking layer is polled independently so an API hiccup cannot reset the existing map data.
+  const [trackingUnits, setTrackingUnits] = useState<TrackingUnit[]>([])
+  const [selectedTrackingUnit, setSelectedTrackingUnit] = useState<TrackingUnit | null>(null)
+  const [trackingError, setTrackingError] = useState<string | null>(null)
+
   // Map controls
   const [mapControls, setMapControls] = useState<MapControlMethods | null>(null)
   const [currentMapLayer, setCurrentMapLayer] = useState("light")
@@ -262,12 +275,40 @@ export default function HomePage() {
     setIsLoading(false)
   }, [loadIncidents, loadShelters, loadEvacuationPoints, loadCustomMarkers, loadCustomMarkerTypes])
 
+  const loadTrackingUnits = useCallback(async () => {
+    if (!session || !isTrackingEnabled()) return
+    try {
+      const snapshot = await getTrackingLive()
+      setTrackingUnits(snapshot.units)
+      setSelectedTrackingUnit((current) => current ? snapshot.units.find((unit) => unit.id === current.id) || null : null)
+      setTrackingError(null)
+    } catch (error) {
+      setTrackingError(error instanceof Error ? error.message : "Live tracking belum dapat dimuat.")
+    }
+  }, [session])
+
   useEffect(() => {
     const timer = window.setTimeout(() => {
       void loadAllMapData()
     }, 0)
     return () => window.clearTimeout(timer)
   }, [loadAllMapData])
+
+  useEffect(() => {
+    if (!session || !isTrackingEnabled()) {
+      const clearTimer = window.setTimeout(() => {
+        setTrackingUnits([])
+        setSelectedTrackingUnit(null)
+      }, 0)
+      return () => window.clearTimeout(clearTimer)
+    }
+    const initialLoad = window.setTimeout(() => void loadTrackingUnits(), 0)
+    const timer = window.setInterval(() => void loadTrackingUnits(), 10000)
+    return () => {
+      window.clearTimeout(initialLoad)
+      window.clearInterval(timer)
+    }
+  }, [loadTrackingUnits, session])
 
   // When user logs out, keep Dashboard as the single map entry point.
   const handleLogout = useCallback(() => {
@@ -288,12 +329,22 @@ export default function HomePage() {
     setShowDetail(true)
   }, [])
 
+  const handleSelectTrackingUnit = useCallback((unit: TrackingUnit) => {
+    setSelectedTrackingUnit(unit)
+    setSelectedIncident(null)
+    setSelectedShelter(null)
+    setSelectedEvacuationPoint(null)
+    setSelectedCustomMarker(null)
+    setShowDetail(true)
+  }, [])
+
   const handleCloseDetail = useCallback(() => {
     setShowDetail(false)
     setSelectedIncident(null)
     setSelectedShelter(null)
     setSelectedEvacuationPoint(null)
     setSelectedCustomMarker(null)
+    setSelectedTrackingUnit(null)
   }, [])
 
   const handleMapClick = useCallback((lat: number, lng: number) => {
@@ -615,16 +666,27 @@ export default function HomePage() {
                 selectedShelter={selectedShelter}
                 selectedEvacuationPoint={selectedEvacuationPoint}
                 selectedCustomMarker={selectedCustomMarker}
+                trackingUnits={trackingUnits}
+                selectedTrackingUnitId={selectedTrackingUnit?.id || null}
                 onSelectIncident={handleSelectIncident}
                 onSelectShelter={handleSelectShelter}
                 onSelectEvacuationPoint={handleSelectEvacuationPoint}
                 onSelectCustomMarker={handleSelectCustomMarker}
+                onSelectTrackingUnit={handleSelectTrackingUnit}
                 onMapClick={handleMapClick}
                 onMapReady={setMapControls}
                 currentLayer={currentMapLayer}
               />
             )}
           </div>
+
+          {trackingError && isTrackingEnabled() && (
+            <div className="pointer-events-none absolute inset-x-4 top-4 z-[700] flex justify-center md:justify-end">
+              <div role="status" className="pointer-events-auto max-w-sm rounded-lg border border-amber-200 bg-amber-50/95 px-3 py-2 text-xs font-medium text-amber-900 shadow-operational">
+                Live tracking belum tersambung. Marker terakhir tetap dipertahankan.
+              </div>
+            </div>
+          )}
 
           {/* Floating Sidebar - Left: Unified entities panel */}
           <div className="layer-map-panel absolute left-4 top-4 hidden h-[calc(100%-2rem)] md:block">
@@ -654,6 +716,7 @@ export default function HomePage() {
                   <span className="text-xs font-bold text-violet-600">{customMarkers.filter((m) => m.status === "active").length}</span>
                   <span className="text-[10px] text-muted-foreground">Marker</span>
                 </div>
+                {isTrackingEnabled() && <div className="flex flex-col items-center gap-1"><span className="text-xs font-bold text-emerald-600">{trackingUnits.filter((unit) => unit.isOnline).length}</span><span className="text-[10px] text-muted-foreground">Tracking</span></div>}
               </div>
             ) : (
               <div className="h-full overflow-hidden rounded-xl shadow-lg">
@@ -864,6 +927,30 @@ export default function HomePage() {
                   </EntityDetailPanel>
                 )
               })()}
+            </div>
+          )}
+
+          {showDetail && selectedTrackingUnit && (
+            <div className="absolute inset-x-0 top-12 bottom-0 z-[600] md:inset-x-auto md:right-4 md:top-4 md:bottom-auto md:h-[90%]">
+              <EntityDetailPanel
+                title={selectedTrackingUnit.name}
+                subtitle={`Unit ${selectedTrackingUnit.code}`}
+                icon={<Radio className="h-5 w-5" />}
+                status={selectedTrackingUnit.status}
+                statusLabel={selectedTrackingUnit.isOnline ? selectedTrackingUnit.status.replaceAll("_", " ") : "Offline"}
+                typeLabel={selectedTrackingUnit.type.replaceAll("_", " ")}
+                description={selectedTrackingUnit.description || undefined}
+                address={selectedTrackingUnit.latestPosition ? `${selectedTrackingUnit.latestPosition.latitude.toFixed(6)}, ${selectedTrackingUnit.latestPosition.longitude.toFixed(6)}` : "Belum ada koordinat GPS"}
+                canEdit={false}
+                onEdit={() => undefined}
+                onClose={handleCloseDetail}
+              >
+                <InfoRow label="Status koneksi" value={selectedTrackingUnit.isOnline ? "Online" : "Offline / tidak ada heartbeat 30 detik"} />
+                <InfoRow label="Personel" value={`${selectedTrackingUnit.rosterCount ?? 0} orang`} />
+                <InfoRow label="Update terakhir" value={formatTrackingTime(selectedTrackingUnit.lastSeenAt)} />
+                <InfoRow label="Kecepatan" value={selectedTrackingUnit.latestPosition?.speedKph != null ? `${selectedTrackingUnit.latestPosition.speedKph.toFixed(1)} km/jam` : "Belum tersedia"} />
+                <InfoRow label="Akurasi GPS" value={selectedTrackingUnit.latestPosition?.accuracyM != null ? `${Math.round(selectedTrackingUnit.latestPosition.accuracyM)} m` : "Belum tersedia"} />
+              </EntityDetailPanel>
             </div>
           )}
 

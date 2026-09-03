@@ -40,6 +40,95 @@ export type ActivityLogType =
   | "note"
   | "photo_added"
 
+export type TrackingUnitType =
+  | "fire_truck"
+  | "fire_personnel"
+  | "ambulance"
+  | "sar"
+  | "rapi"
+  | "police"
+  | "other"
+
+export type TrackingUnitStatus =
+  | "available"
+  | "dispatched"
+  | "responding"
+  | "on_scene"
+  | "returning"
+  | "offline"
+
+export type TrackingDispatchStatus =
+  | "requested"
+  | "acknowledged"
+  | "responding"
+  | "on_scene"
+  | "completed"
+  | "cancelled"
+
+export type TrackingSosStatus = "active" | "acknowledged" | "resolved"
+
+export const TRACKING_UNIT_TYPE_LABELS: Record<TrackingUnitType, string> = {
+  fire_truck: "Mobil pemadam",
+  fire_personnel: "Personel pemadam",
+  ambulance: "Ambulans",
+  sar: "Tim SAR",
+  rapi: "RAPI / komunikasi",
+  police: "Kepolisian",
+  other: "Unit operasional lain",
+}
+
+export const TRACKING_UNIT_STATUS_LABELS: Record<TrackingUnitStatus, string> = {
+  available: "Siap",
+  dispatched: "Ditugaskan",
+  responding: "Menuju lokasi",
+  on_scene: "Di lokasi",
+  returning: "Kembali",
+  offline: "Offline",
+}
+
+export const TRACKING_DISPATCH_STATUS_LABELS: Record<TrackingDispatchStatus, string> = {
+  requested: "Diminta",
+  acknowledged: "Dikonfirmasi",
+  responding: "Menuju lokasi",
+  on_scene: "Di lokasi",
+  completed: "Selesai",
+  cancelled: "Dibatalkan",
+}
+
+export const TRACKING_SOS_STATUS_LABELS: Record<TrackingSosStatus, string> = {
+  active: "SOS aktif",
+  acknowledged: "SOS diterima",
+  resolved: "SOS selesai",
+}
+
+export const TRACKING_UNIT_TYPES: TrackingUnitType[] = [
+  "fire_truck",
+  "fire_personnel",
+  "ambulance",
+  "sar",
+  "rapi",
+  "police",
+  "other",
+]
+
+export const TRACKING_UNIT_STATUSES: TrackingUnitStatus[] = [
+  "available",
+  "dispatched",
+  "responding",
+  "on_scene",
+  "returning",
+  "offline",
+]
+
+export const TRACKING_DISPATCH_STATUSES: TrackingDispatchStatus[] = [
+  "requested",
+  "acknowledged",
+  "responding",
+  "on_scene",
+  "completed",
+  "cancelled",
+]
+
 // =============================================
 // INCIDENT
 // =============================================
@@ -50,6 +139,115 @@ export interface IncidentLocation {
   fullAddress: string
   latitude: number
   longitude: number
+}
+
+export interface TrackingPosition {
+  id: string
+  unitId: string
+  trackerUserId: string
+  sessionId: string
+  latitude: number
+  longitude: number
+  accuracyM?: number | null
+  altitudeM?: number | null
+  speedKph?: number | null
+  headingDeg?: number | null
+  capturedAt: string
+  receivedAt: string
+  source: "browser_geolocation" | string
+}
+
+export interface TrackingUnitAssignment {
+  id: string
+  unitId: string
+  userId: string
+  userLabel?: string
+  assignmentRole: string
+  isActive: boolean
+  startsAt: string
+  endsAt?: string | null
+  createdBy?: string
+  updatedBy?: string
+  createdAt: string
+  updatedAt: string
+}
+
+export interface TrackingUnit extends BaseEntity {
+  code: string
+  name: string
+  type: TrackingUnitType
+  status: TrackingUnitStatus
+  configuredStatus?: TrackingUnitStatus
+  isActive: boolean
+  isOnline: boolean
+  lastSeenAt?: string | null
+  description?: string | null
+  rosterCount?: number
+  latestPosition?: Omit<TrackingPosition, "id" | "unitId" | "trackerUserId"> | null
+}
+
+export interface TrackingSession {
+  id: string
+  unitId: string
+  userId: string
+  status: "active" | "stopped"
+  startedAt: string
+  lastHeartbeatAt: string
+  endedAt?: string | null
+  createdAt: string
+  updatedAt: string
+}
+
+export interface TrackingDispatch {
+  id: string
+  incidentId: string
+  unitId: string
+  unitCode?: string | null
+  unitName?: string | null
+  incidentTitle?: string | null
+  status: TrackingDispatchStatus
+  distanceM?: number | null
+  etaSeconds?: number | null
+  routeProvider?: string | null
+  notes?: string | null
+  requestedBy: string
+  acknowledgedBy?: string | null
+  requestedAt: string
+  acknowledgedAt?: string | null
+  arrivedAt?: string | null
+  completedAt?: string | null
+  cancelledAt?: string | null
+  createdAt: string
+  updatedAt: string
+}
+
+export interface TrackingSosAlert {
+  id: string
+  unitId: string
+  unitCode?: string | null
+  unitName?: string | null
+  userId: string
+  latitude: number
+  longitude: number
+  accuracyM?: number | null
+  status: TrackingSosStatus
+  triggeredAt: string
+  acknowledgedBy?: string | null
+  acknowledgedAt?: string | null
+  resolvedBy?: string | null
+  resolvedAt?: string | null
+  note?: string | null
+  createdAt: string
+  updatedAt: string
+}
+
+export interface TrackingLivePayload {
+  units: TrackingUnit[]
+  dispatches: TrackingDispatch[]
+  sosAlerts: TrackingSosAlert[]
+  serverTime: string
+  pollIntervalMs: number
+  offlineAfterMs: number
 }
 
 export interface VictimsSummary {

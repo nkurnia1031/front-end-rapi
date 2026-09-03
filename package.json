@@ -9,7 +9,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "test:contract": "node --experimental-strip-types --test tests/incident-contract.test.mjs tests/boundary-contract.test.mjs tests/auth-contract.test.mjs tests/custom-marker-contract.test.mjs tests/overlay-contract.test.mjs tests/production-gates-11f.test.mjs"
+    "test:contract": "node --experimental-strip-types --test tests/incident-contract.test.mjs tests/boundary-contract.test.mjs tests/auth-contract.test.mjs tests/custom-marker-contract.test.mjs tests/overlay-contract.test.mjs tests/production-gates-11f.test.mjs tests/tracking-contract.test.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.1",

@@ -11,6 +11,7 @@ import type {
   SeverityLevel,
   ShelterStatus,
   EvacuationPointStatus,
+  TrackingUnit,
 } from "@/types/entities"
 import {
   INCIDENT_CATEGORY_LABELS,
@@ -21,6 +22,7 @@ import {
   EVACUATION_POINT_TYPE_LABELS,
   EVACUATION_POINT_STATUS_LABELS,
   CUSTOM_MARKER_STATUS_LABELS,
+  TRACKING_UNIT_STATUS_LABELS,
 } from "@/types/entities"
 import { getImpactItemLabel, getIncidentImpactData, getIncidentImpactSummary } from "@/lib/incident-impact"
 
@@ -252,6 +254,58 @@ function createCustomMarkerIcon(markerType?: CustomMarkerType, selected = false,
   })
 }
 
+function trackingUnitColor(unit: TrackingUnit): string {
+  if (!unit.isOnline || unit.status === "offline") return "#64748b"
+  if (unit.status === "responding" || unit.status === "dispatched") return "#dc2626"
+  if (unit.status === "on_scene") return "#f59e0b"
+  if (unit.status === "returning") return "#2563eb"
+  return "#059669"
+}
+
+function createTrackingUnitMarkerIcon(unit: TrackingUnit, selected = false, offset: MarkerOffset = { x: 0, y: 0 }): L.DivIcon | null {
+  if (!L) return null
+  const color = trackingUnitColor(unit)
+  const code = escapeHtml(unit.code.slice(0, 6))
+  return L.divIcon({
+    className: "custom-marker",
+    html: `
+      <div style="position:relative;width:42px;height:42px;display:flex;align-items:center;justify-content:center;${markerOffsetStyle(offset)}">
+        <div style="width:38px;height:38px;background:${color};border-radius:11px;border:3px solid white;box-shadow:0 2px 8px rgba(0,0,0,0.35);display:flex;align-items:center;justify-content:center;${selected ? "outline:3px solid #124d36;outline-offset:2px;" : ""}">
+          <span style="color:white;font:700 9px/1 system-ui,sans-serif;letter-spacing:.02em;text-align:center;max-width:31px;overflow:hidden;text-overflow:ellipsis;">${code}</span>
+        </div>
+        ${unit.isOnline ? "<span style=\"position:absolute;right:0;top:0;width:10px;height:10px;border-radius:9999px;background:#22c55e;border:2px solid white;\"></span>" : ""}
+      </div>
+    `,
+    iconSize: [42, 42],
+    iconAnchor: [21, 21],
+    popupAnchor: [0, -21],
+  })
+}
+
+function buildTrackingUnitPopup(unit: TrackingUnit): string {
+  const position = unit.latestPosition
+  const coordinates = position ? `${position.latitude.toFixed(6)}, ${position.longitude.toFixed(6)}` : "Belum ada posisi"
+  const lastSeen = unit.lastSeenAt ? new Date(unit.lastSeenAt).toLocaleString("id-ID") : "Belum ada heartbeat"
+  return `
+    <div style="min-width:220px;font-family:system-ui,sans-serif;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+        <strong style="font-size:14px;color:#124d36;">${escapeHtml(unit.code)}</strong>
+        <span style="background:${trackingUnitColor(unit)};color:#fff;padding:2px 8px;border-radius:9999px;font-size:11px;font-weight:600;">${escapeHtml(TRACKING_UNIT_STATUS_LABELS[unit.status] || unit.status)}</span>
+      </div>
+      <div style="font-size:12px;color:#555;line-height:1.6;">
+        <div>${escapeHtml(unit.name)}</div>
+        <div>GPS: ${escapeHtml(coordinates)}</div>
+        <div>Update: ${escapeHtml(lastSeen)}</div>
+        ${position?.speedKph != null ? `<div>Kecepatan: ${position.speedKph.toFixed(1)} km/jam</div>` : ""}
+      </div>
+      <button onclick="window.dispatchEvent(new CustomEvent('select-tracking-unit', { detail: '${escapeHtml(unit.id)}' }))"
+        style="margin-top:8px;width:100%;padding:6px;background:#124d36;color:white;border:none;border-radius:6px;cursor:pointer;font-size:12px;font-weight:600;">
+        Lihat Unit
+      </button>
+    </div>
+  `
+}
+
 // =============================================
 // POPUP BUILDERS
 // =============================================
@@ -464,14 +518,17 @@ interface DisasterMapProps {
   selectedShelter: Shelter | null
   selectedEvacuationPoint: EvacuationPoint | null
   selectedCustomMarker?: CustomMarker | null
+  trackingUnits?: TrackingUnit[]
+  selectedTrackingUnitId?: string | null
   onSelectIncident: (incident: Incident) => void
   onSelectShelter: (shelter: Shelter) => void
   onSelectEvacuationPoint: (point: EvacuationPoint) => void
   onSelectCustomMarker?: (marker: CustomMarker) => void
+  onSelectTrackingUnit?: (unit: TrackingUnit) => void
   onMapClick?: (lat: number, lng: number) => void
   onMapReady?: (controls: MapControlMethods) => void
   currentLayer?: string
-  visibleLayers?: { incidents: boolean; shelters: boolean; evacuation: boolean; customMarkers?: boolean }
+  visibleLayers?: { incidents: boolean; shelters: boolean; evacuation: boolean; customMarkers?: boolean; tracking?: boolean }
 }
 
 // =============================================
@@ -488,14 +545,17 @@ export default function DisasterMap({
   selectedShelter,
   selectedEvacuationPoint,
   selectedCustomMarker,
+  trackingUnits = [],
+  selectedTrackingUnitId = null,
   onSelectIncident,
   onSelectShelter,
   onSelectEvacuationPoint,
   onSelectCustomMarker,
+  onSelectTrackingUnit,
   onMapClick,
   onMapReady,
   currentLayer = "light",
-  visibleLayers = { incidents: true, shelters: true, evacuation: true, customMarkers: true },
+  visibleLayers = { incidents: true, shelters: true, evacuation: true, customMarkers: true, tracking: true },
 }: DisasterMapProps) {
   const mapRef = useRef<HTMLDivElement>(null)
   const mapInstanceRef = useRef<L.Map | null>(null)
@@ -503,6 +563,7 @@ export default function DisasterMap({
   const shelterLayerRef = useRef<L.LayerGroup | null>(null)
   const evacuationLayerRef = useRef<L.LayerGroup | null>(null)
   const customMarkerLayerRef = useRef<L.LayerGroup | null>(null)
+  const trackingLayerRef = useRef<L.LayerGroup | null>(null)
   const tileLayerRef = useRef<L.TileLayer | null>(null)
   const currentLayerRef = useRef(currentLayer)
   const isInitializing = useRef(false)
@@ -512,7 +573,7 @@ export default function DisasterMap({
 
   const overlapOffsets = useMemo(() => {
     const groups = new Map<string, string[]>()
-    const add = (kind: string, id: string, location: { latitude?: unknown; longitude?: unknown }) => {
+    const add = (kind: string, id: string, location: { latitude?: unknown; longitude?: unknown } | null | undefined) => {
       const key = getCoordinateKey(location)
       if (!key) return
       const ids = groups.get(key) || []
@@ -524,6 +585,7 @@ export default function DisasterMap({
     shelters.forEach((item) => add("shelter", item.id, item.location))
     evacuationPoints.forEach((item) => add("evacuation", item.id, item.location))
     customMarkers.forEach((item) => add("custom-marker", item.id, item.location))
+    trackingUnits.forEach((item) => add("tracking", item.id, item.latestPosition || undefined))
 
     const offsets = new Map<string, MarkerOffset>()
     groups.forEach((ids) => {
@@ -537,7 +599,7 @@ export default function DisasterMap({
       })
     })
     return offsets
-  }, [customMarkers, evacuationPoints, incidents, shelters])
+  }, [customMarkers, evacuationPoints, incidents, shelters, trackingUnits])
 
   const getLayerConfig = useCallback((layer: string): BasemapConfig => {
     const layers: Record<string, BasemapConfig> = {
@@ -664,6 +726,26 @@ export default function DisasterMap({
       })
   }, [customMarkerTypes, customMarkers, onSelectCustomMarker, overlapOffsets, selectedCustomMarker, visibleLayers.customMarkers])
 
+  const renderTrackingUnits = useCallback(() => {
+    if (!L || !trackingLayerRef.current) return
+    trackingLayerRef.current.clearLayers()
+    if (visibleLayers.tracking === false) return
+
+    trackingUnits.forEach((unit) => {
+      const coordinates = getValidCoordinates(unit.latestPosition)
+      if (!coordinates) return
+      const icon = createTrackingUnitMarkerIcon(unit, selectedTrackingUnitId === unit.id, overlapOffsets.get(`tracking:${unit.id}`))
+      if (!icon || !L) return
+      const status = TRACKING_UNIT_STATUS_LABELS[unit.status] || unit.status
+      const accessibleName = markerAccessibleName("Unit tracking", `${unit.code} ${unit.name}`, status, `${coordinates[0]}, ${coordinates[1]}`)
+      const marker = L.marker(coordinates, { icon, title: accessibleName, alt: accessibleName })
+      marker.bindPopup(buildTrackingUnitPopup(unit), { maxWidth: 300, className: "custom-popup" })
+      marker.on("click", () => onSelectTrackingUnit?.(unit))
+      trackingLayerRef.current?.addLayer(marker)
+      applyMarkerAccessibility(marker, accessibleName)
+    })
+  }, [onSelectTrackingUnit, overlapOffsets, selectedTrackingUnitId, trackingUnits, visibleLayers.tracking])
+
   // Basemap changes must not recreate the Leaflet map or its marker layer groups.
   useEffect(() => {
     currentLayerRef.current = currentLayer
@@ -700,6 +782,7 @@ export default function DisasterMap({
       shelterLayerRef.current = L.layerGroup().addTo(map)
       evacuationLayerRef.current = L.layerGroup().addTo(map)
       customMarkerLayerRef.current = L.layerGroup().addTo(map)
+      trackingLayerRef.current = L.layerGroup().addTo(map)
 
       if (onMapClick) {
         map.on("click", (e: L.LeafletMouseEvent) => {
@@ -777,6 +860,10 @@ useEffect(() => {
   if (isMapReady) renderCustomMarkers()
 }, [renderCustomMarkers, isMapReady])
 
+useEffect(() => {
+  if (isMapReady) renderTrackingUnits()
+}, [renderTrackingUnits, isMapReady])
+
   // Fly to selected entities
   useEffect(() => {
     const coordinates = getValidCoordinates(selectedIncident?.location)
@@ -801,6 +888,13 @@ useEffect(() => {
     if (!mapInstanceRef.current || !coordinates) return
     mapInstanceRef.current.flyTo(coordinates, 15, { duration: getMapAnimationDuration() })
   }, [selectedCustomMarker])
+
+  useEffect(() => {
+    const unit = trackingUnits.find((item) => item.id === selectedTrackingUnitId)
+    const coordinates = getValidCoordinates(unit?.latestPosition)
+    if (!mapInstanceRef.current || !coordinates) return
+    mapInstanceRef.current.flyTo(coordinates, 15, { duration: getMapAnimationDuration() })
+  }, [selectedTrackingUnitId, trackingUnits])
 
   return (
     <div className="relative h-full w-full">

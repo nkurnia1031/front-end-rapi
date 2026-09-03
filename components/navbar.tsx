@@ -105,6 +105,12 @@ const operationsItem: NavItem = {
   icon: ChartNoAxesCombined,
 }
 
+const trackingItem: NavItem = {
+  label: "Live tracking",
+  href: "/dashboard/tracking",
+  icon: Radio,
+}
+
 const shelterItem: NavItem = {
   label: "Posko",
   href: "/dashboard/shelters",
@@ -283,8 +289,8 @@ export default function Navbar({
 
   const mainItems = isLoggedIn ? [dashboardItem, aboutItem] : [aboutItem]
   const reportItems = isLoggedIn && !isViewer ? [reportItem] : []
-  const operationalItems = isLoggedIn && !isViewer
-    ? [incidentItem, ...(isAdmin ? [operationsItem] : []), shelterItem, evacuationItem]
+  const operationalItems = isLoggedIn
+    ? [trackingItem, ...(isViewer ? [] : [incidentItem, ...(isAdmin ? [operationsItem] : []), shelterItem, evacuationItem])]
     : []
   const administrationItems = isAdmin ? [logsItem, usersItem, markersItem] : []
   const managementGroups: NavGroup[] = [
