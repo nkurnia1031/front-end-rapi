@@ -11,6 +11,15 @@ const apiRoot = path.resolve(root, "..", "api-server")
 const apiEnv = fs.readFileSync(path.join(apiRoot, ".env.example"), "utf8")
 const routes = fs.readFileSync(path.join(apiRoot, "Link.php"), "utf8")
 const migration = fs.readFileSync(path.join(apiRoot, "sql", "2026_09_03_tracking_mvp.sql"), "utf8")
+const apiEnvPhp = fs.readFileSync(path.join(apiRoot, "env.php"), "utf8")
+const trackingSupport = fs.readFileSync(path.join(apiRoot, "app", "Controller", "TrackingSupport.php"), "utf8")
+const trackingAssignmentController = fs.readFileSync(path.join(apiRoot, "app", "Controller", "TrackingAssignmentsController.php"), "utf8")
+const trackingSessionController = fs.readFileSync(path.join(apiRoot, "app", "Controller", "TrackingSessionController.php"), "utf8")
+const trackingUnitStatusController = fs.readFileSync(path.join(apiRoot, "app", "Controller", "TrackingUnitStatusController.php"), "utf8")
+const trackingUnitsController = fs.readFileSync(path.join(apiRoot, "app", "Controller", "TrackingUnitsController.php"), "utf8")
+const incidentReportsController = fs.readFileSync(path.join(apiRoot, "app", "Controller", "IncidentReportsController.php"), "utf8")
+const rapiEntityModel = fs.readFileSync(path.join(apiRoot, "app", "Model", "RapiEntityModel.php"), "utf8")
+const cleanupScript = fs.readFileSync(path.join(apiRoot, "scripts", "cleanup-tracking.php"), "utf8")
 const positionController = fs.readFileSync(path.join(apiRoot, "app", "Controller", "TrackingPositionController.php"), "utf8")
 const liveController = fs.readFileSync(path.join(apiRoot, "app", "Controller", "TrackingLiveController.php"), "utf8")
 const dispatchController = fs.readFileSync(path.join(apiRoot, "app", "Controller", "TrackingDispatchController.php"), "utf8")
@@ -47,6 +56,21 @@ test("tracking backend routes and additive tables are present", () => {
   assert.match(positionController, /tracking_positions.*idempotencyKey/)
   assert.match(positionController, /concurrent retry/i)
   assert.match(liveController, /'note' => \$row->note/)
+})
+
+test("tracking lifecycle uses PHP Jakarta time as the single clock", () => {
+  assert.match(apiEnvPhp, /define\('APP_TIMEZONE',\s*'Asia\/Jakarta'\)/)
+  assert.match(apiEnvPhp, /date_default_timezone_set\(APP_TIMEZONE\)/)
+  assert.match(trackingSupport, /date_default_timezone_set\(self::timezoneName\(\)\)/)
+  for (const controller of [trackingAssignmentController, trackingSessionController, trackingUnitStatusController, trackingUnitsController, liveController]) {
+    assert.doesNotMatch(controller, /NOW\(\)/)
+    assert.match(controller, /TrackingSupport::now\(\)/)
+  }
+  for (const source of [incidentReportsController, rapiEntityModel, trackingSupport]) {
+    assert.doesNotMatch(source, /gmdate\(/)
+  }
+  assert.match(cleanupScript, /new DateTimeZone\(APP_TIMEZONE\)/)
+  assert.doesNotMatch(cleanupScript, /new DateTimeZone\(['"]Asia\/Jakarta['"]\)/)
 })
 
 test("tracking live snapshot and UI preserve the MVP boundaries", () => {
