@@ -498,7 +498,7 @@ export function TrackingDashboard() {
   const activeDispatches = dispatches.filter((dispatch) => !["completed", "cancelled"].includes(dispatch.status))
 
   return (
-    <section className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto bg-background p-4 md:p-6">
+    <section className="h-full min-h-0 flex flex-1 flex-col gap-4 overflow-y-auto bg-background p-4 md:p-6">
       <header className="mx-auto flex w-full max-w-[1500px] flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-primary"><Radio className="size-4" aria-hidden="true" />Operasional live</div>
