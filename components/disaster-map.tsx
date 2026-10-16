@@ -12,6 +12,7 @@ import type {
   ShelterStatus,
   EvacuationPointStatus,
   TrackingUnit,
+  TrackingUnitType,
 } from "@/types/entities"
 import {
   INCIDENT_CATEGORY_LABELS,
@@ -22,6 +23,7 @@ import {
   EVACUATION_POINT_TYPE_LABELS,
   EVACUATION_POINT_STATUS_LABELS,
   CUSTOM_MARKER_STATUS_LABELS,
+  TRACKING_UNIT_TYPE_LABELS,
   TRACKING_UNIT_STATUS_LABELS,
 } from "@/types/entities"
 import { getImpactItemLabel, getIncidentImpactData, getIncidentImpactSummary } from "@/lib/incident-impact"
@@ -262,18 +264,41 @@ function trackingUnitColor(unit: TrackingUnit): string {
   return "#059669"
 }
 
+const TRACKING_UNIT_MARKER_ICONS: Record<TrackingUnitType, string> = {
+  fire_truck: "🚒",
+  fire_personnel: "🧑‍🚒",
+  ambulance: "🚑",
+  sar: "🛟",
+  rapi: "📻",
+  police: "🚓",
+  other: "🚐",
+}
+
+function getTrackingUnitMarkerIcon(type: string): { icon: string; label: string } {
+  const knownType = Object.prototype.hasOwnProperty.call(TRACKING_UNIT_MARKER_ICONS, type)
+    ? (type as TrackingUnitType)
+    : "other"
+  return {
+    icon: TRACKING_UNIT_MARKER_ICONS[knownType],
+    label: TRACKING_UNIT_TYPE_LABELS[knownType],
+  }
+}
+
 function createTrackingUnitMarkerIcon(unit: TrackingUnit, selected = false, offset: MarkerOffset = { x: 0, y: 0 }): L.DivIcon | null {
   if (!L) return null
   const color = trackingUnitColor(unit)
   const code = escapeHtml(unit.code.slice(0, 6))
+  const typeIcon = getTrackingUnitMarkerIcon(unit.type)
+  const typeLabel = escapeHtml(typeIcon.label)
   return L.divIcon({
     className: "custom-marker",
     html: `
       <div style="position:relative;width:42px;height:42px;display:flex;align-items:center;justify-content:center;${markerOffsetStyle(offset)}">
-        <div style="width:38px;height:38px;background:${color};border-radius:11px;border:3px solid white;box-shadow:0 2px 8px rgba(0,0,0,0.35);display:flex;align-items:center;justify-content:center;${selected ? "outline:3px solid #124d36;outline-offset:2px;" : ""}">
-          <span style="color:white;font:700 9px/1 system-ui,sans-serif;letter-spacing:.02em;text-align:center;max-width:31px;overflow:hidden;text-overflow:ellipsis;">${code}</span>
+        <div class="tracking-unit-marker-body" style="width:38px;height:38px;background:${color};border-radius:11px;border:3px solid white;box-shadow:0 2px 8px rgba(0,0,0,0.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;${selected ? "outline:3px solid #124d36;outline-offset:2px;" : ""}">
+          <span class="tracking-unit-type-icon" role="img" aria-label="${typeLabel}" style="font-size:17px;line-height:17px;">${typeIcon.icon}</span>
+          <span style="color:white;font:700 8px/1 system-ui,sans-serif;letter-spacing:.02em;text-align:center;max-width:31px;overflow:hidden;text-overflow:ellipsis;">${code}</span>
         </div>
-        ${unit.isOnline ? "<span style=\"position:absolute;right:0;top:0;width:10px;height:10px;border-radius:9999px;background:#22c55e;border:2px solid white;\"></span>" : ""}
+        ${unit.isOnline ? "<span class=\"tracking-unit-online-indicator\" style=\"position:absolute;right:0;top:0;width:10px;height:10px;border-radius:9999px;background:#22c55e;border:2px solid white;\"></span>" : ""}
       </div>
     `,
     iconSize: [42, 42],
@@ -737,7 +762,8 @@ export default function DisasterMap({
       const icon = createTrackingUnitMarkerIcon(unit, selectedTrackingUnitId === unit.id, overlapOffsets.get(`tracking:${unit.id}`))
       if (!icon || !L) return
       const status = TRACKING_UNIT_STATUS_LABELS[unit.status] || unit.status
-      const accessibleName = markerAccessibleName("Unit tracking", `${unit.code} ${unit.name}`, status, `${coordinates[0]}, ${coordinates[1]}`)
+      const typeLabel = getTrackingUnitMarkerIcon(unit.type).label
+      const accessibleName = markerAccessibleName("Unit tracking", `${unit.code} ${unit.name} ${typeLabel}`, status, `${coordinates[0]}, ${coordinates[1]}`)
       const marker = L.marker(coordinates, { icon, title: accessibleName, alt: accessibleName })
       marker.bindPopup(buildTrackingUnitPopup(unit), { maxWidth: 300, className: "custom-popup" })
       marker.on("click", () => onSelectTrackingUnit?.(unit))
