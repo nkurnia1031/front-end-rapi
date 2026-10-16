@@ -37,7 +37,7 @@ import {
   updateTrackingSosStatus,
   updateTrackingUnitStatus,
 } from "@/api/TrackingApi"
-import { isTrackingEnabled } from "@/lib/tracking-config"
+import { isTrackingEnabled, isTrackingStale } from "@/lib/tracking-config"
 import type {
   Incident,
   TrackingDispatch,
@@ -158,17 +158,26 @@ export function TrackingDashboard() {
   const [error, setError] = useState<string | null>(null)
   const [geoError, setGeoError] = useState<string | null>(null)
   const [actionError, setActionError] = useState<string | null>(null)
-  const [notice, setNotice] = useState<string | null>(null)
+  const [notice, setNotice] = useState<{ kind: "success" | "gps-waiting"; message: string } | null>(null)
   const [newUnit, setNewUnit] = useState({ code: "", name: "", type: "fire_truck" as TrackingUnitType })
   const [assignmentForm, setAssignmentForm] = useState({ unitId: "", userId: "", assignmentRole: "personnel" })
   const [dispatchForm, setDispatchForm] = useState({ incidentId: "", unitId: "", notes: "" })
   const [watching, setWatching] = useState(false)
+  const [gpsUnavailable, setGpsUnavailable] = useState(false)
   const latestGpsRef = useRef<TrackingPosition | null>(null)
   const sessionRef = useRef<TrackingSession | null>(null)
+  const gpsUnavailableRef = useRef(false)
   const watchIdRef = useRef<number | null>(null)
   const heartbeatTimerRef = useRef<number | null>(null)
   const firstFixSentRef = useRef(false)
   const heartbeatSequenceRef = useRef(0)
+  const updateGpsUnavailable = useCallback((unavailable: boolean) => {
+    gpsUnavailableRef.current = unavailable
+    setGpsUnavailable(unavailable)
+  }, [])
+  const clearGpsWaitingNotice = useCallback(() => {
+    setNotice((current) => current?.kind === "gps-waiting" ? null : current)
+  }, [])
 
   const refreshLive = useCallback(async (silent = false) => {
     if (!isTrackingEnabled()) return
@@ -277,6 +286,10 @@ export function TrackingDashboard() {
     const activeSession = sessionRef.current
     const position = latestGpsRef.current
     if (!activeSession || !position) return
+    if (gpsUnavailableRef.current || isTrackingStale(position.receivedAt)) {
+      updateGpsUnavailable(true)
+      return
+    }
     const heartbeatSequence = heartbeatSequenceRef.current + 1
     heartbeatSequenceRef.current = heartbeatSequence
     try {
@@ -297,7 +310,7 @@ export function TrackingDashboard() {
     } catch (heartbeatError) {
       setGeoError(heartbeatError instanceof Error ? heartbeatError.message : "Posisi belum dapat dikirim.")
     }
-  }, [refreshLive])
+  }, [refreshLive, updateGpsUnavailable])
 
   const handleGeoPosition = useCallback((position: GeolocationPosition) => {
     const next: TrackingPosition = {
@@ -316,20 +329,23 @@ export function TrackingDashboard() {
       source: "browser_geolocation",
     }
     latestGpsRef.current = next
+    updateGpsUnavailable(false)
     setLatestPosition(next)
     setGeoError(null)
+    clearGpsWaitingNotice()
     if (!firstFixSentRef.current) {
       firstFixSentRef.current = true
       void sendHeartbeat()
     }
-  }, [sendHeartbeat, session?.user.id])
+  }, [clearGpsWaitingNotice, sendHeartbeat, session?.user.id, updateGpsUnavailable])
 
   const handleGeoError = useCallback((positionError: GeolocationPositionError) => {
-    const message = positionError.code === positionError.PERMISSION_DENIED
+    updateGpsUnavailable(true)
+    clearGpsWaitingNotice()
+    setGeoError(positionError.code === positionError.PERMISSION_DENIED
       ? "Izin lokasi ditolak. Izinkan lokasi browser untuk mengirim posisi."
-      : "GPS belum tersedia. Tracking tetap aktif dan akan mencoba lagi."
-    setGeoError(message)
-  }, [])
+      : null)
+  }, [clearGpsWaitingNotice, updateGpsUnavailable])
 
   const handleStart = useCallback(async () => {
     const unit = writableUnit
@@ -343,6 +359,8 @@ export function TrackingDashboard() {
     }
     setActionError(null)
     setGeoError(null)
+    updateGpsUnavailable(false)
+    latestGpsRef.current = null
     try {
       const nextSession = await startTracking(unit.id)
       sessionRef.current = nextSession
@@ -352,11 +370,11 @@ export function TrackingDashboard() {
       watchIdRef.current = navigator.geolocation.watchPosition(handleGeoPosition, handleGeoError, { enableHighAccuracy: true, maximumAge: 5000, timeout: 15000 })
       heartbeatTimerRef.current = window.setInterval(() => void sendHeartbeat(), 10000)
       setWatching(true)
-      setNotice(`Tracking ${unit.code} aktif. Menunggu posisi GPS...`)
+      setNotice({ kind: "gps-waiting", message: `Tracking ${unit.code} aktif. Menunggu posisi GPS...` })
     } catch (startError) {
       setActionError(startError instanceof Error ? startError.message : "Tracking belum dapat dimulai.")
     }
-  }, [handleGeoError, handleGeoPosition, sendHeartbeat, writableUnit])
+  }, [handleGeoError, handleGeoPosition, sendHeartbeat, updateGpsUnavailable, writableUnit])
 
   const handleStop = useCallback(async () => {
     const activeSession = sessionRef.current
@@ -370,12 +388,13 @@ export function TrackingDashboard() {
       sessionRef.current = null
       setTrackingSession(null)
       setWatching(false)
-      setNotice("Tracking dihentikan.")
+      updateGpsUnavailable(false)
+      setNotice({ kind: "success", message: "Tracking dihentikan." })
       void refreshLive(true)
     } catch (stopError) {
       setActionError(stopError instanceof Error ? stopError.message : "Tracking belum dapat dihentikan.")
     }
-  }, [refreshLive])
+  }, [refreshLive, updateGpsUnavailable])
 
   const submitUnit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -384,7 +403,7 @@ export function TrackingDashboard() {
       const created = await createTrackingUnit(newUnit)
       setNewUnit({ code: "", name: "", type: "fire_truck" })
       setSelectedUnitId(created.id)
-      setNotice("Unit tracking berhasil dibuat.")
+      setNotice({ kind: "success", message: "Unit tracking berhasil dibuat." })
       await refreshLive(true)
     } catch (createError) {
       setActionError(createError instanceof Error ? createError.message : "Unit belum dapat dibuat.")
@@ -397,7 +416,7 @@ export function TrackingDashboard() {
     try {
       await createTrackingAssignment(assignmentForm)
       setAssignmentForm({ unitId: "", userId: "", assignmentRole: "personnel" })
-      setNotice("Assignment roster berhasil dibuat.")
+      setNotice({ kind: "success", message: "Assignment roster berhasil dibuat." })
       setAssignments(await getTrackingAssignments({ active: true }))
     } catch (assignmentError) {
       setActionError(assignmentError instanceof Error ? assignmentError.message : "Assignment belum dapat dibuat.")
@@ -410,7 +429,7 @@ export function TrackingDashboard() {
     try {
       await createTrackingDispatch(dispatchForm)
       setDispatchForm({ incidentId: "", unitId: "", notes: "" })
-      setNotice("Dispatch berhasil dibuat.")
+      setNotice({ kind: "success", message: "Dispatch berhasil dibuat." })
       await refreshLive(true)
     } catch (dispatchError) {
       setActionError(dispatchError instanceof Error ? dispatchError.message : "Dispatch belum dapat dibuat.")
@@ -425,7 +444,7 @@ export function TrackingDashboard() {
     if (!window.confirm("Kirim SOS ke operator sekarang?")) return
     try {
       await triggerTrackingSos(trackingSession.id, "SOS dikirim dari browser tracker")
-      setNotice("SOS dikirim ke operator.")
+      setNotice({ kind: "success", message: "SOS dikirim ke operator." })
       await refreshLive(true)
     } catch (sosError) {
       setActionError(sosError instanceof Error ? sosError.message : "SOS belum dapat dikirim.")
@@ -436,7 +455,7 @@ export function TrackingDashboard() {
     if (!writableUnit) return
     try {
       await updateTrackingUnitStatus(writableUnit.id, status)
-      setNotice("Status unit diperbarui.")
+      setNotice({ kind: "success", message: "Status unit diperbarui." })
       await refreshLive(true)
     } catch (statusError) {
       setActionError(statusError instanceof Error ? statusError.message : "Status belum dapat diperbarui.")
@@ -446,7 +465,7 @@ export function TrackingDashboard() {
   const handleDispatchStatus = async (id: string, status: TrackingDispatch["status"]) => {
     try {
       await updateTrackingDispatchStatus(id, status)
-      setNotice("Status dispatch diperbarui.")
+      setNotice({ kind: "success", message: "Status dispatch diperbarui." })
       await refreshLive(true)
     } catch (statusError) {
       setActionError(statusError instanceof Error ? statusError.message : "Status dispatch belum dapat diperbarui.")
@@ -456,7 +475,7 @@ export function TrackingDashboard() {
   const handleSosStatus = async (id: string, action: "acknowledge" | "resolve") => {
     try {
       await updateTrackingSosStatus(id, action)
-      setNotice(action === "acknowledge" ? "SOS diakui operator." : "SOS diselesaikan.")
+      setNotice({ kind: "success", message: action === "acknowledge" ? "SOS diakui operator." : "SOS diselesaikan." })
       await refreshLive(true)
     } catch (statusError) {
       setActionError(statusError instanceof Error ? statusError.message : "Status SOS belum dapat diperbarui.")
@@ -506,7 +525,7 @@ export function TrackingDashboard() {
           {error && <div role="alert" className="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900"><AlertTriangle className="mt-0.5 size-4 shrink-0" />Snapshot gagal dimuat; marker terakhir tetap ditampilkan. <button type="button" className="ml-auto underline" onClick={() => setError(null)}>Tutup</button></div>}
           {actionError && <div role="alert" className="flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800"><AlertTriangle className="mt-0.5 size-4 shrink-0" />{actionError}<button type="button" className="ml-auto" onClick={() => setActionError(null)} aria-label="Tutup error"><X className="size-4" /></button></div>}
           {geoError && <div role="status" className="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900"><MapPin className="mt-0.5 size-4 shrink-0" />{geoError}</div>}
-          {notice && <div role="status" className="flex items-start gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-800"><Check className="mt-0.5 size-4 shrink-0" />{notice}<button type="button" className="ml-auto" onClick={() => setNotice(null)} aria-label="Tutup notifikasi"><X className="size-4" /></button></div>}
+          {notice && <div role="status" className="flex items-start gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-800"><Check className="mt-0.5 size-4 shrink-0" />{notice.message}<button type="button" className="ml-auto" onClick={() => setNotice(null)} aria-label="Tutup notifikasi"><X className="size-4" /></button></div>}
         </div>
       )}
 
@@ -537,7 +556,7 @@ export function TrackingDashboard() {
           <div className="flex items-center justify-between gap-3">
             <div>
               <h2 className="font-semibold text-foreground">Tracker browser</h2>
-              <p className="mt-1 text-xs leading-5 text-muted-foreground">GPS hanya dikirim untuk unit yang diizinkan server. Posisi dikirim saat mendapat fix pertama lalu setiap 10 detik.</p>
+              <p className="mt-1 text-xs leading-5 text-muted-foreground">GPS hanya dikirim untuk unit yang diizinkan server. Jika GPS tidak tersedia, sesi tetap aktif dan posisi terakhir tidak dikirim ulang.</p>
             </div>
             <Gauge className="size-5 text-primary" />
           </div>
@@ -551,7 +570,9 @@ export function TrackingDashboard() {
               <div className="mt-3 flex flex-wrap gap-2">
                 {trackingSession ? <button type="button" onClick={() => void handleStop()} className="inline-flex h-10 items-center gap-2 rounded-md bg-slate-800 px-4 text-sm font-semibold text-white hover:bg-slate-700"><PauseCircle className="size-4" />Hentikan tracking</button> : <button type="button" onClick={() => void handleStart()} disabled={!writableUnit} className="inline-flex h-10 items-center gap-2 rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-50"><PlayCircle className="size-4" />Mulai tracking</button>}
                 <button type="button" onClick={() => void handleSos()} className="inline-flex h-10 items-center gap-2 rounded-md border border-red-300 bg-red-50 px-4 text-sm font-semibold text-red-700 hover:bg-red-100"><Siren className="size-4" />Kirim SOS</button>
-                {watching && <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700"><span className="size-2 animate-pulse rounded-full bg-emerald-500" />GPS aktif</span>}
+                {watching && (gpsUnavailable
+                  ? <span title="GPS tidak tersedia. Sesi tetap aktif dan posisi ini sudah usang." className="inline-flex items-center gap-1 text-xs font-semibold text-amber-700">Posisi terakhir · tidak terkini</span>
+                  : <span role="status" aria-live="polite" className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700"><span className="size-2 animate-pulse rounded-full bg-emerald-500" />GPS aktif</span>)}
               </div>
               <div className="mt-4 flex flex-wrap gap-2">
                 {TRACKING_UNIT_STATUSES.filter((status) => status !== "offline").map((status) => <button type="button" key={status} onClick={() => void handleStatus(status)} disabled={!writableUnit} className={cn("rounded-full border px-2.5 py-1 text-xs font-semibold disabled:cursor-not-allowed disabled:opacity-40", statusTone(status))}>{TRACKING_UNIT_STATUS_LABELS[status]}</button>)}
