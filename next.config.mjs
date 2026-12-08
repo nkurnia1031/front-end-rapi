@@ -2,6 +2,7 @@
 const nextConfig = {
   experimental: {
     agentUpgrade: 'security',
+    turbopackPluginRuntimeStrategy: 'forceWorkerThreads',
   },
   typescript: {
     ignoreBuildErrors: true,
