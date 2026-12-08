@@ -614,7 +614,7 @@ export default function DisasterMap({
       .filter((item) => item.status === "active" && activeCustomMarkerTypeIds.has(item.markerTypeId))
       .forEach((item) => add("custom-marker", item.id, item.location))
     trackingUnits
-      .filter((item) => item.isActive === true)
+      .filter((item) => item.isActive === true && item.isOnline === true)
       .forEach((item) => add("tracking", item.id, item.latestPosition || undefined))
 
     const offsets = new Map<string, MarkerOffset>()
@@ -762,7 +762,7 @@ export default function DisasterMap({
     trackingLayerRef.current.clearLayers()
     if (visibleLayers.tracking === false) return
 
-    trackingUnits.filter((unit) => unit.isActive === true).forEach((unit) => {
+    trackingUnits.filter((unit) => unit.isActive === true && unit.isOnline === true).forEach((unit) => {
       const coordinates = getValidCoordinates(unit.latestPosition)
       if (!coordinates) return
       const icon = createTrackingUnitMarkerIcon(unit, selectedTrackingUnitId === unit.id, overlapOffsets.get(`tracking:${unit.id}`))
