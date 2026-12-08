@@ -86,7 +86,7 @@ export function DashboardPageShell({
         onLogout={handleLogout}
         isLoggingIn={isLoggingIn}
       />
-      <main id="main-content" className="app-shell-content">{children}</main>
+      <main id="main-content" className={`app-shell-content${activeMenu === "tracking" ? " flex flex-col" : ""}`}>{children}</main>
     </div>
   )
 }

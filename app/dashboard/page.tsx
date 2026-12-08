@@ -17,6 +17,7 @@ import { getEvacuationPointService } from "@/api/EvacuationPointApi"
 import customMarkerService from "@/api/CustomMarkerApi"
 import customMarkerTypeService from "@/api/CustomMarkerTypeApi"
 import { getTrackingLive } from "@/api/TrackingApi"
+import { resetMapMarkers } from "@/api/MapMarkersApi"
 import { isTrackingEnabled } from "@/lib/tracking-config"
 import { createEntityDraftId, EntityFactory } from "@/api/EntityFactory"
 import { useAuth } from "@/hooks/use-auth"
@@ -42,7 +43,7 @@ import { MapControls, MapControlsHorizontal } from "@/components/map-controls"
 import type { MapControlMethods } from "@/components/disaster-map"
 import { useModalA11y } from "@/hooks/use-modal-a11y"
 import { cn } from "@/lib/utils"
-import { Edit3, Home, MapPin, MapPinned, Navigation2, Phone, Radio, X } from "lucide-react"
+import { Edit3, Home, MapPin, MapPinned, Navigation2, Phone, Radio, RotateCcw, X } from "lucide-react"
 
 const DisasterMap = dynamic(() => import("@/components/disaster-map"), {
   ssr: false,
@@ -208,6 +209,8 @@ export default function HomePage() {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
   const [mobilePanelState, setMobilePanelState] = useState<MobilePanelState>("peek")
   const [mapDataError, setMapDataError] = useState<string | null>(null)
+  const [isResettingMap, setIsResettingMap] = useState(false)
+  const [mapResetMessage, setMapResetMessage] = useState<string | null>(null)
 
   // Navigation
   const [activeMenu, setActiveMenu] = useState("dashboard")
@@ -274,6 +277,38 @@ export default function HomePage() {
     await Promise.all([loadIncidents(), loadShelters(), loadEvacuationPoints(), loadCustomMarkers(), loadCustomMarkerTypes()])
     setIsLoading(false)
   }, [loadIncidents, loadShelters, loadEvacuationPoints, loadCustomMarkers, loadCustomMarkerTypes])
+
+  const handleResetMapMarkers = useCallback(async () => {
+    if (session?.user.role !== "admin" || isResettingMap) return
+    const confirmed = window.confirm(
+      "Reset semua marker kejadian, posko, titik evakuasi, dan marker kustom? Record akan di-soft-delete dan tetap tersimpan untuk audit."
+    )
+    if (!confirmed) return
+
+    setIsResettingMap(true)
+    setMapResetMessage(null)
+    try {
+      const result = await resetMapMarkers()
+      const deletedCount = Object.values(result.deleted).reduce((total, count) => total + Number(count || 0), 0)
+      setIncidents([])
+      setShelters([])
+      setEvacuationPoints([])
+      setCustomMarkers([])
+      setSelectedIncident(null)
+      setSelectedShelter(null)
+      setSelectedEvacuationPoint(null)
+      setSelectedCustomMarker(null)
+      setShowDetail(false)
+      setMapDataError(null)
+      setMapResetMessage(deletedCount > 0
+        ? `Peta dibersihkan. ${deletedCount} record di-soft-delete.`
+        : "Tidak ada record marker aktif untuk dihapus.")
+    } catch (resetError) {
+      setMapResetMessage(resetError instanceof Error ? resetError.message : "Marker peta belum dapat direset.")
+    } finally {
+      setIsResettingMap(false)
+    }
+  }, [isResettingMap, session])
 
   const loadTrackingUnits = useCallback(async () => {
     if (!session || !isTrackingEnabled()) return
@@ -685,6 +720,26 @@ export default function HomePage() {
               <div role="status" className="pointer-events-auto max-w-sm rounded-lg border border-amber-200 bg-amber-50/95 px-3 py-2 text-xs font-medium text-amber-900 shadow-operational">
                 Live tracking belum tersambung. Marker terakhir tetap dipertahankan.
               </div>
+            </div>
+          )}
+
+          {session?.user.role === "admin" && (
+            <div className="absolute right-4 top-16 z-[650] flex max-w-[calc(100%-2rem)] flex-col items-end gap-2 md:top-4">
+              <button
+                type="button"
+                onClick={() => void handleResetMapMarkers()}
+                disabled={isResettingMap}
+                className="focus-ring inline-flex min-h-10 items-center gap-2 rounded-lg border border-red-200 bg-card px-3 text-xs font-semibold text-red-700 shadow-operational transition-colors hover:bg-red-50 disabled:cursor-wait disabled:opacity-70"
+                aria-label="Reset semua marker peta dengan soft delete"
+              >
+                <RotateCcw className={`size-4${isResettingMap ? " animate-spin" : ""}`} aria-hidden="true" />
+                {isResettingMap ? "Mereset marker..." : "Reset semua marker"}
+              </button>
+              {mapResetMessage && (
+                <p role="status" className="max-w-sm rounded-lg border border-border bg-card/95 px-3 py-2 text-xs text-foreground shadow-operational">
+                  {mapResetMessage}
+                </p>
+              )}
             </div>
           )}
 

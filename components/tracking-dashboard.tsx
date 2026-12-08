@@ -185,8 +185,9 @@ export function TrackingDashboard() {
     setIsRefreshing(true)
     try {
       const snapshot = await getTrackingLive()
-      setUnits(snapshot.units)
-      setSelectedUnitId((current) => current && snapshot.units.some((unit) => unit.id === current) ? current : snapshot.units[0]?.id || null)
+      const activeUnits = snapshot.units.filter((unit) => unit.isActive === true)
+      setUnits(activeUnits)
+      setSelectedUnitId((current) => current && activeUnits.some((unit) => unit.id === current) ? current : activeUnits[0]?.id || null)
       setDispatches(snapshot.dispatches)
       setSosAlerts(snapshot.sosAlerts)
       setLastRefresh(snapshot.serverTime)
@@ -245,6 +246,7 @@ export function TrackingDashboard() {
   const filteredUnits = useMemo(() => {
     const needle = search.trim().toLowerCase()
     return units.filter((unit) => {
+      if (unit.isActive !== true) return false
       const matchesSearch = !needle || `${unit.code} ${unit.name} ${unit.type}`.toLowerCase().includes(needle)
       const matchesType = typeFilter === "all" || unit.type === typeFilter
       const matchesStatus = statusFilter === "all" || unit.status === statusFilter
@@ -253,7 +255,7 @@ export function TrackingDashboard() {
   }, [search, statusFilter, typeFilter, units])
 
   const selectedUnit = units.find((unit) => unit.id === selectedUnitId) || null
-  const activeUnitIds = new Set(units.filter((unit) => unit.isOnline).map((unit) => unit.id))
+  const activeUnitIds = new Set(units.filter((unit) => unit.isActive === true && unit.isOnline).map((unit) => unit.id))
   const assignedUnitIds = new Set(assignments.filter((assignment) => assignment.isActive).map((assignment) => assignment.unitId))
   const writableUnit = isAdmin || isMember
     ? (isMember ? units.find((unit) => assignedUnitIds.has(unit.id)) || null : selectedUnit)
@@ -498,7 +500,7 @@ export function TrackingDashboard() {
   const activeDispatches = dispatches.filter((dispatch) => !["completed", "cancelled"].includes(dispatch.status))
 
   return (
-    <section className="h-full min-h-0 flex flex-1 flex-col gap-4 overflow-y-auto bg-background p-4 md:p-6">
+    <section className="min-h-0 min-w-0 flex flex-1 flex-col gap-4 overflow-y-auto bg-background p-4 md:p-6">
       <header className="mx-auto flex w-full max-w-[1500px] flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-primary"><Radio className="size-4" aria-hidden="true" />Operasional live</div>
