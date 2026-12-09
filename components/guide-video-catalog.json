@@ -2,72 +2,72 @@
   {
     "id": "report-incident",
     "title": "Buat laporan kejadian",
-    "description": "Isi informasi kejadian, lokasi, dampak, kebutuhan, dan bukti pendukung agar laporan siap ditindaklanjuti.",
+    "description": "Isi informasi kejadian, lokasi GPS, dampak, korban, dan kebutuhan secara bertahap agar laporan siap ditindaklanjuti.",
     "category": "Kejadian",
     "audience": "Anggota dan administrator",
     "status": "available",
-    "duration": "40 detik",
+    "duration": "58 detik",
     "icon": "AlertTriangle",
     "video": {
       "src": "/videos/panduan-report-incident.mp4",
       "poster": "/videos/panduan-report-incident-poster.png",
       "captionsSrc": "/videos/panduan-report-incident.vtt",
-      "durationSeconds": 39.667,
+      "durationSeconds": 58.3,
       "chapters": [
         {
-          "time": 5.6493,
+          "time": 8.096,
+          "label": "Buka form"
+        },
+        {
+          "time": 16.104,
           "label": "Isi kejadian"
         },
         {
-          "time": 11.96,
-          "label": "Titik lokasi"
+          "time": 24.808,
+          "label": "Lokasi & GPS"
         },
         {
-          "time": 17.3747,
-          "label": "Lengkapi dampak"
+          "time": 34.186,
+          "label": "Dampak & korban"
         },
         {
-          "time": 23.1307,
-          "label": "Kuis cepat"
-        },
-        {
-          "time": 33.488,
+          "time": 42.388,
           "label": "Kirim laporan"
         }
       ],
       "transcript": [
-        "Ada kejadian di sekitar? Bikin laporan yang jelas biar tim cepat gerak.",
-        "Mulai dari Buat Kejadian, isi judul, jenis, dan cerita singkat sesuai fakta.",
-        "Tambahkan kecamatan, alamat, lalu cek titik lokasi sebelum lanjut.",
-        "Isi dampak, korban, kebutuhan, kondisi, serta bukti yang membantu petugas.",
-        "Apa yang bikin laporan gampang ditindaklanjuti?",
-        "Lokasi yang tepat dan dampak yang konkret. Cek lagi, lalu kirim laporan.",
-        "Simpan nomor atau status laporan untuk memantau tindak lanjut."
+        "Ada kejadian di lapangan? Yuk buat laporan yang lengkap agar tim RAPI bisa langsung bergerak.",
+        "Dari halaman Kejadian, klik tombol hijau Buat Kejadian di pojok kanan atas untuk membuka formulir.",
+        "Ketik judul kejadian yang jelas, pilih kategori Banjir dari daftar, lalu tuliskan deskripsi kondisi terkini.",
+        "Pada bagian Lokasi, klik tombol GPS agar koordinat terisi otomatis, lalu lengkapi kecamatan dan alamat lengkap.",
+        "Gulir ke bawah untuk memilih tingkat keparahan Sedang, lalu isi jumlah warga terdampak dan kebutuhan mendesak.",
+        "Periksa indikator kelengkapan di atas, lalu klik Kirim Laporan. Tunggu konfirmasi berhasil muncul di layar.",
+        "Laporan baru langsung tampil di daftar Kejadian dengan status Dilaporkan dan siap ditindaklanjuti petugas."
       ],
       "steps": [
         {
-          "title": "Isi kejadian",
-          "description": "Tulis judul dan jenis kejadian berdasarkan informasi yang sudah terkonfirmasi.",
+          "title": "Buka form Lapor Kejadian",
+          "description": "Dari halaman Kejadian, klik tombol Buat Kejadian untuk membuka formulir.",
           "icon": "AlertTriangle"
         },
         {
-          "title": "Pastikan lokasi",
-          "description": "Tambahkan kecamatan, alamat, dan titik peta yang tepat.",
+          "title": "Isi informasi utama",
+          "description": "Tulis judul kejadian, pilih kategori yang sesuai, dan isi deskripsi singkat.",
           "icon": "MapPinned"
         },
         {
-          "title": "Lengkapi dampak",
-          "description": "Tambahkan korban, kebutuhan, kondisi, dan media yang membantu petugas.",
+          "title": "Tentukan lokasi & GPS",
+          "description": "Klik tombol GPS atau isi kecamatan dan alamat lengkap agar titik peta akurat.",
           "icon": "CheckCircle2"
         },
         {
-          "title": "Periksa lalu kirim",
-          "description": "Tinjau bagian wajib dan simpan nomor laporan untuk memantau tindak lanjut.",
+          "title": "Lengkapi dampak & kirim",
+          "description": "Atur tingkat keparahan, jumlah korban, kebutuhan, lalu klik Kirim Laporan.",
           "icon": "ClipboardList"
         }
       ],
-      "intro": "Dari laporan awal sampai terkirim, ikuti urutan yang membuat informasi kejadian mudah ditindaklanjuti.",
-      "ariaLabel": "Video panduan Buat laporan kejadian dengan narasi Kokoro bahasa Indonesia dan caption",
+      "intro": "Ikuti langkah demi langkah mulai dari membuka form Lapor Kejadian, mengisi lokasi GPS, melengkapi dampak, hingga mengirim laporan.",
+      "ariaLabel": "Video panduan Buat laporan kejadian dengan narasi bahasa Indonesia dan caption",
       "roleCta": {
         "href": "/dashboard/incidents",
         "label": "Buka Kejadian",
@@ -84,72 +84,72 @@
   {
     "id": "manage-incident",
     "title": "Tinjau kejadian dan perbarui statusnya",
-    "description": "Cek detail dan dampak laporan, lalu perbarui status penanganan berdasarkan informasi yang terverifikasi.",
+    "description": "Cari laporan masuk, periksa tab detail dan dampak, lalu perbarui status penanganan lengkap dengan catatan verifikasi.",
     "category": "Kejadian",
     "audience": "Administrator",
     "status": "available",
-    "duration": "38 detik",
+    "duration": "61 detik",
     "icon": "ClipboardList",
     "video": {
       "src": "/videos/panduan-manage-incident.mp4",
       "poster": "/videos/panduan-manage-incident-poster.png",
       "captionsSrc": "/videos/panduan-manage-incident.vtt",
-      "durationSeconds": 38.458,
+      "durationSeconds": 60.502,
       "chapters": [
         {
-          "time": 5.5,
-          "label": "Pilih kejadian"
+          "time": 9.704,
+          "label": "Cari & buka"
         },
         {
-          "time": 11.4053,
-          "label": "Tinjau detail"
+          "time": 17.952,
+          "label": "Tinjau tab detail"
         },
         {
-          "time": 16.948,
-          "label": "Perbarui status"
+          "time": 27.954,
+          "label": "Buka ubah status"
         },
         {
-          "time": 22.4053,
-          "label": "Cek status"
+          "time": 36.394,
+          "label": "Pilih & catat"
         },
         {
-          "time": 33.296,
-          "label": "Buka riwayat"
+          "time": 54.118,
+          "label": "Cek riwayat"
         }
       ],
       "transcript": [
-        "Laporan masuk? Buka Kejadian untuk cek konteks sebelum ubah status.",
-        "Pilih judulnya, cek waktu, lokasi, pelapor, dampak, serta aktivitas terbaru.",
-        "Gunakan tab Ringkasan, Aktivitas, Kebutuhan, Korban, Distribusi, dan Media.",
-        "Kalau ada info baru, pilih status yang sesuai bukti dan catat alasannya.",
-        "Status selesai berarti semua beres?",
-        "Tandai selesai setelah tindak lanjut dikonfirmasi. Kalau belum, pilih status yang tepat.",
-        "Perubahan status tersimpan di riwayat kejadian."
+        "Ada laporan baru masuk? Sebelum mengubah status, pastikan kamu meninjau detail kejadiannya terlebih dahulu.",
+        "Ketik kata kunci di kotak pencarian atau pilih filter status, lalu klik ikon Detail pada baris kejadian.",
+        "Di panel detail, cek tab Ringkasan, lalu buka tab Korban, Kebutuhan, dan Media untuk memastikan bukti lapangan.",
+        "Setelah data terverifikasi, klik tombol Ubah Status di pojok kanan atas untuk membuka dialog pembaruan.",
+        "Pilih status Ditangani dari dropdown, lalu tuliskan catatan singkat tentang tim yang sedang menuju lokasi.",
+        "Klik Simpan Status. Ingat, pilih Selesai hanya setelah seluruh penanganan benar-benar terkonfirmasi tuntas.",
+        "Badge status langsung berubah menjadi Ditangani dan catatan perubahan tersimpan rapi di tab Aktivitas."
       ],
       "steps": [
         {
-          "title": "Pilih laporan",
-          "description": "Gunakan judul, lokasi, dan status untuk membuka kejadian yang tepat.",
+          "title": "Cari & buka laporan",
+          "description": "Gunakan kotak pencarian dan filter status untuk menemukan kejadian yang tepat.",
           "icon": "AlertTriangle"
         },
         {
-          "title": "Tinjau detail",
-          "description": "Periksa Ringkasan, Aktivitas, Kebutuhan, Korban, Distribusi, dan Media.",
+          "title": "Periksa tab detail",
+          "description": "Buka tab Ringkasan, Korban, Kebutuhan, dan Media untuk memverifikasi kondisi.",
           "icon": "MapPinned"
         },
         {
-          "title": "Perbarui status",
-          "description": "Pilih status berdasarkan perkembangan yang sudah diverifikasi.",
+          "title": "Ubah status penanganan",
+          "description": "Klik Ubah Status, pilih status baru sesuai bukti, dan tulis catatan alasan.",
           "icon": "CheckCircle2"
         },
         {
-          "title": "Cek riwayat",
-          "description": "Pastikan perubahan dan catatan tampil di aktivitas kejadian.",
+          "title": "Verifikasi riwayat",
+          "description": "Pastikan badge status terbarui dan tercatat otomatis di tab Aktivitas.",
           "icon": "ClipboardList"
         }
       ],
-      "intro": "Tinjau konteks laporan dari detail sampai riwayat, lalu pilih status yang sesuai dengan kondisi lapangan.",
-      "ariaLabel": "Video panduan Tinjau kejadian dan perbarui statusnya dengan narasi Kokoro bahasa Indonesia dan caption",
+      "intro": "Tinjau konteks laporan dari tab Ringkasan hingga Media, lalu ubah status penanganan sesuai bukti lapangan.",
+      "ariaLabel": "Video panduan Tinjau kejadian dan perbarui statusnya dengan narasi bahasa Indonesia dan caption",
       "roleCta": {
         "href": "/dashboard/incidents",
         "label": "Buka daftar kejadian",
@@ -165,72 +165,72 @@
   {
     "id": "member-tracking",
     "title": "Mulai Live Tracking di lapangan",
-    "description": "Pilih unit tugas, nyalakan GPS, perbarui status, gunakan SOS saat darurat, lalu hentikan tracking setelah selesai.",
+    "description": "Pilih unit penugasan, aktifkan GPS, perbarui status pergerakan, gunakan tombol SOS saat darurat, lalu akhiri sesi.",
     "category": "Operasional",
     "audience": "Anggota lapangan",
     "status": "available",
-    "duration": "40 detik",
+    "duration": "62 detik",
     "icon": "Radio",
     "video": {
       "src": "/videos/panduan-member-tracking.mp4",
       "poster": "/videos/panduan-member-tracking-poster.png",
       "captionsSrc": "/videos/panduan-member-tracking.vtt",
-      "durationSeconds": 40.458,
+      "durationSeconds": 62.5,
       "chapters": [
         {
-          "time": 7.6333,
+          "time": 10.304,
           "label": "Pilih unit"
         },
         {
-          "time": 13.1973,
-          "label": "Mulai tracking"
+          "time": 20.064,
+          "label": "Mulai & izin GPS"
         },
         {
-          "time": 18.868,
-          "label": "Status dan SOS"
+          "time": 37.762,
+          "label": "Status & SOS"
         },
         {
-          "time": 24.9867,
-          "label": "Kuis tracking"
-        },
-        {
-          "time": 32.8053,
+          "time": 48.1,
           "label": "Hentikan sesi"
+        },
+        {
+          "time": 56.086,
+          "label": "Sesi selesai"
         }
       ],
       "transcript": [
-        "Di lapangan? Jika Live Tracking sudah diaktifkan admin, posko bisa melihat posisi unit dan statusmu.",
-        "Pastikan assignment dan izin lokasi aktif, lalu pilih unit yang ditugaskan.",
-        "Tekan Mulai Tracking, izinkan GPS, dan tunggu posisi pertama terkirim.",
-        "Pilih status yang sesuai kondisi. Kirim SOS hanya saat butuh bantuan segera.",
-        "Ganti unit sebelum berhenti?",
-        "Hentikan tracking dulu, lalu pilih assignment yang benar.",
-        "Setelah tugas selesai, tekan Hentikan Tracking agar lokasimu tidak terus dikirim."
+        "Sedang bertugas di lapangan? Aktifkan Live Tracking agar posko bisa memantau posisi dan status unitmu secara langsung.",
+        "Buka menu Live Tracking, lalu klik dropdown Unit Penugasan dan pilih unit tugasmu, misalnya TRC-01 Regu A.",
+        "Klik tombol hijau Mulai Tracking, lalu tekan Izinkan pada dialog akses GPS agar titik lokasi muncul di peta.",
+        "Saat indikator LIVE menyala hijau, posisi unitmu terus diperbarui otomatis di peta operasional posko.",
+        "Perbarui status unit dari Menuju Lokasi menjadi Di Lokasi. Gunakan tombol merah SOS hanya saat butuh bantuan darurat.",
+        "Setelah tugas selesai atau sebelum berganti unit, klik Hentikan Tracking lalu konfirmasi penghentian sesi.",
+        "Status kembali Nonaktif dan pengiriman lokasi berhenti otomatis sehingga privasi perangkat tetap terjaga."
       ],
       "steps": [
         {
-          "title": "Pilih assignment",
-          "description": "Pastikan unit dan assignment aktif sesuai penugasanmu.",
+          "title": "Pilih unit penugasan",
+          "description": "Buka Live Tracking dan pilih unit aktif yang sesuai dengan penugasanmu.",
           "icon": "AlertTriangle"
         },
         {
-          "title": "Mulai tracking",
-          "description": "Izinkan GPS dan tunggu posisi pertama terkirim.",
+          "title": "Nyalakan GPS & mulai",
+          "description": "Klik Mulai Tracking dan izinkan akses lokasi agar posisi pertama terkirim ke posko.",
           "icon": "MapPinned"
         },
         {
-          "title": "Perbarui status",
-          "description": "Pilih status unit yang benar; kirim SOS jika butuh bantuan segera.",
+          "title": "Perbarui status & SOS",
+          "description": "Ubah status sesuai kondisi lapangan; tekan SOS hanya saat darurat.",
           "icon": "CheckCircle2"
         },
         {
-          "title": "Akhiri sesi",
-          "description": "Hentikan tracking setelah tugas selesai agar posisi tidak terus dikirim.",
+          "title": "Hentikan sesi",
+          "description": "Klik Hentikan Tracking setelah tugas selesai agar lokasi berhenti dikirim.",
           "icon": "ClipboardList"
         }
       ],
-      "intro": "Aktifkan lokasi hanya untuk unit tugasmu, perbarui status, dan hentikan sesi setelah pekerjaan selesai.",
-      "ariaLabel": "Video panduan Mulai Live Tracking di lapangan dengan narasi Kokoro bahasa Indonesia dan caption",
+      "intro": "Bagikan lokasi unit secara akurat selama bertugas di lapangan, perbarui status, dan hentikan sesi setelah tugas selesai.",
+      "ariaLabel": "Video panduan Mulai Live Tracking di lapangan dengan narasi bahasa Indonesia dan caption",
       "roleCta": {
         "href": "/dashboard/tracking",
         "label": "Buka Live Tracking",
@@ -247,72 +247,72 @@
   {
     "id": "operator-tracking",
     "title": "Kelola unit, roster, dispatch, dan SOS",
-    "description": "Siapkan unit dan personel, kirim dispatch ke kejadian, lalu tindak lanjuti status dispatch serta alert SOS.",
+    "description": "Daftarkan unit baru, atur roster personel, kirim dispatch ke lokasi kejadian, dan tangani alert SOS secara terkoordinasi.",
     "category": "Operasional",
     "audience": "Administrator",
     "status": "available",
-    "duration": "38 detik",
+    "duration": "69 detik",
     "icon": "Siren",
     "video": {
       "src": "/videos/panduan-operator-tracking.mp4",
       "poster": "/videos/panduan-operator-tracking-poster.png",
       "captionsSrc": "/videos/panduan-operator-tracking.vtt",
-      "durationSeconds": 38.417,
+      "durationSeconds": 68.616,
       "chapters": [
         {
-          "time": 7.1213,
+          "time": 10.52,
           "label": "Tambah unit"
         },
         {
-          "time": 11.9173,
+          "time": 23.018,
           "label": "Atur roster"
         },
         {
-          "time": 17.268,
+          "time": 32.636,
           "label": "Kirim dispatch"
         },
         {
-          "time": 23.1947,
+          "time": 52.302,
           "label": "Respons SOS"
         },
         {
-          "time": 31.7387,
-          "label": "Selesaikan dispatch"
+          "time": 62.184,
+          "label": "Selesaikan tugas"
         }
       ],
       "transcript": [
-        "Jika Live Tracking sudah aktif, koordinasi makin rapi saat roster dan dispatch up to date.",
-        "Daftarkan unit dengan kode yang konsisten, nama, dan tipe yang tepat.",
-        "Atur roster dengan personel aktif. Pilih peran serta unit penugasannya.",
-        "Kirim dispatch pada kejadian dan unit tersedia, lalu tambahkan catatan akses.",
-        "Apa arti SOS aktif?",
-        "Tinjau lokasi dan unitnya, akui alert, lalu koordinasikan bantuan.",
-        "Perbarui status dispatch sampai selesai supaya peta tim tetap akurat."
+        "Sebagai operator posko, kamu bisa mengatur unit, roster, dispatch, dan respons SOS langsung dari panel Live Tracking.",
+        "Buka tab Unit lalu klik Tambah Unit. Ketik kode TRC-04, nama Tim Reaksi Cepat 04, pilih tipe Evakuasi, lalu simpan.",
+        "Pindah ke tab Roster, pilih personel aktif Budi Santoso, tentukan peran Komandan Regu, lalu simpan penugasan.",
+        "Di tab Dispatch, klik Kirim Dispatch. Pilih kejadian Banjir Bukit Datuk, pilih unit TRC-04, tambah catatan akses, lalu kirim.",
+        "Rute menuju titik kejadian langsung tergambar di peta dan unit lapangan menerima tugas secara real-time.",
+        "Jika alert SOS merah muncul, klik notifikasinya untuk memfokuskan peta, lalu klik Akui Alert dan koordinasikan bantuan.",
+        "Setelah bantuan terkoordinasi, klik Selesaikan agar status dispatch dan alert tetap bersih serta akurat."
       ],
       "steps": [
         {
-          "title": "Daftarkan unit",
-          "description": "Gunakan kode unik, nama jelas, dan tipe unit yang tepat.",
+          "title": "Tambah unit operasional",
+          "description": "Daftarkan unit baru dengan kode unik, nama jelas, dan tipe kendaraan/regu.",
           "icon": "AlertTriangle"
         },
         {
-          "title": "Atur roster",
-          "description": "Pasangkan unit dengan personel aktif dan peran lapangan.",
+          "title": "Atur roster personel",
+          "description": "Pasangkan personel aktif ke unit beserta peran lapangannya.",
           "icon": "MapPinned"
         },
         {
           "title": "Kirim dispatch",
-          "description": "Pilih kejadian dan unit tersedia, lalu tambahkan catatan akses.",
+          "description": "Pilih kejadian dan unit tersedia, isi catatan akses, lalu kirim penugasan.",
           "icon": "CheckCircle2"
         },
         {
-          "title": "Tindak lanjuti SOS",
-          "description": "Tinjau posisi, akui alert, dan selesaikan setelah bantuan terkoordinasi.",
+          "title": "Respons alert SOS",
+          "description": "Klik alert SOS untuk memfokuskan peta, akui alert, dan selesaikan setelah bantuan tiba.",
           "icon": "ClipboardList"
         }
       ],
-      "intro": "Jaga data unit, personel, dispatch, dan alert tetap sinkron agar tim lapangan dan posko melihat informasi yang sama.",
-      "ariaLabel": "Video panduan Kelola unit, roster, dispatch, dan SOS dengan narasi Kokoro bahasa Indonesia dan caption",
+      "intro": "Kelola seluruh operasi lapangan dari satu layar: mulai dari pendaftaran unit, penugasan roster, dispatch rute, hingga respons SOS.",
+      "ariaLabel": "Video panduan Kelola unit, roster, dispatch, dan SOS dengan narasi bahasa Indonesia dan caption",
       "roleCta": {
         "href": "/dashboard/tracking",
         "label": "Kelola operasi",
@@ -328,72 +328,72 @@
   {
     "id": "map-resources",
     "title": "Kelola Posko dan Titik Evakuasi",
-    "description": "Perbarui lokasi, kapasitas, fasilitas, akses, dan status sumber daya yang tampil di peta.",
+    "description": "Tambahkan data Posko dan Titik Evakuasi secara terpisah lengkap dengan kapasitas, fasilitas, akses, dan koordinat peta.",
     "category": "Peta & data",
     "audience": "Administrator",
     "status": "available",
-    "duration": "37 detik",
+    "duration": "66 detik",
     "icon": "MapPinned",
     "video": {
       "src": "/videos/panduan-map-resources.mp4",
       "poster": "/videos/panduan-map-resources-poster.png",
       "captionsSrc": "/videos/panduan-map-resources.vtt",
-      "durationSeconds": 37.208,
+      "durationSeconds": 65.75,
       "chapters": [
         {
-          "time": 5.0093,
-          "label": "Data Posko"
+          "time": 8.48,
+          "label": "Buka Posko"
         },
         {
-          "time": 11.576,
-          "label": "Titik evakuasi"
+          "time": 16.944,
+          "label": "Isi data Posko"
         },
         {
-          "time": 18.2707,
-          "label": "Cek fungsi"
+          "time": 28.218,
+          "label": "Titik Evakuasi"
         },
         {
-          "time": 27.6893,
-          "label": "Cek alamat"
+          "time": 38.22,
+          "label": "Akses & koordinat"
         },
         {
-          "time": 30.6933,
-          "label": "Perbarui kondisi"
+          "time": 47.646,
+          "label": "Update okupansi"
         }
       ],
       "transcript": [
-        "Posko dan titik evakuasi sama-sama penting, tapi fungsinya berbeda.",
-        "Di Posko, isi nama, alamat, status, kapasitas, fasilitas, dan kontak koordinator.",
-        "Di Titik Evakuasi, catat kapasitas, akses kendaraan, aksesibilitas, serta fasilitas.",
-        "Bisa pakai satu entri buat dua fungsi?",
-        "Buat entri terpisah. Posko dan titik evakuasi punya alur sendiri.",
-        "Cek lagi alamat peta sebelum simpan.",
-        "Perbarui okupansi dan status setiap kali kondisi lapangan berubah."
+        "Posko dan Titik Evakuasi punya peran berbeda, jadi keduanya harus dicatat pada menu masing-masing.",
+        "Klik menu Kelola di bilah atas, pilih Posko, lalu klik tombol Tambah Posko untuk membuka formulir.",
+        "Ketik nama Posko Bukit Datuk, isi alamat, kapasitas 120 orang, centang fasilitas Dapur Umum dan Medis, lalu klik Simpan.",
+        "Selanjutnya buka menu Titik Evakuasi dan klik Tambah Titik. Isi nama Lapangan Merdeka dan kapasitas 300 orang.",
+        "Pilih akses kendaraan Truk dan Ambulans, centang aksesibilitas, lalu klik lokasi di peta untuk mengunci koordinat.",
+        "Saat jumlah pengungsi bertambah, klik ikon Edit pada baris data untuk memperbarui okupansi dan statusnya.",
+        "Dengan data Posko dan Titik Evakuasi yang terpisah dan selalu diperbarui, keputusan di lapangan jadi lebih cepat."
       ],
       "steps": [
         {
-          "title": "Catat Posko",
-          "description": "Isi alamat, status, kapasitas, fasilitas, dan kontak koordinator.",
+          "title": "Tambah data Posko",
+          "description": "Buka menu Kelola lalu Posko, isi nama, alamat, kapasitas, fasilitas, dan koordinator.",
           "icon": "AlertTriangle"
         },
         {
-          "title": "Catat titik evakuasi",
-          "description": "Tambahkan kapasitas, akses kendaraan, aksesibilitas, serta fasilitas.",
+          "title": "Tambah Titik Evakuasi",
+          "description": "Buat entri terpisah di menu Titik Evakuasi dengan akses kendaraan dan aksesibilitas.",
           "icon": "MapPinned"
         },
         {
-          "title": "Cek koordinat",
-          "description": "Pastikan alamat dan titik peta sesuai kondisi di lapangan.",
+          "title": "Tentukan titik peta",
+          "description": "Klik lokasi di peta atau cek koordinat agar posisi tampil akurat.",
           "icon": "CheckCircle2"
         },
         {
-          "title": "Perbarui kondisi",
-          "description": "Ubah okupansi dan status setiap kali situasi berubah.",
+          "title": "Perbarui okupansi",
+          "description": "Edit status dan jumlah pengungsi setiap kali kondisi lapangan berubah.",
           "icon": "ClipboardList"
         }
       ],
-      "intro": "Pisahkan data Posko dan Titik Evakuasi, lalu isi lokasi dan kapasitas agar peta membantu keputusan lapangan.",
-      "ariaLabel": "Video panduan Kelola Posko dan Titik Evakuasi dengan narasi Kokoro bahasa Indonesia dan caption",
+      "intro": "Pelajari cara mengisi form Posko dan Titik Evakuasi secara terpisah serta memperbarui okupansi saat kondisi berubah.",
+      "ariaLabel": "Video panduan Kelola Posko dan Titik Evakuasi dengan narasi bahasa Indonesia dan caption",
       "roleCta": {
         "href": "/dashboard/shelters",
         "label": "Buka Posko",
@@ -409,72 +409,72 @@
   {
     "id": "custom-markers",
     "title": "Buat marker kustom dan atur jenisnya",
-    "description": "Atur jenis marker, tambahkan titik ke peta, dan lengkapi atribut agar lokasi mudah dikenali.",
+    "description": "Buat jenis marker baru lengkap dengan warna, ikon, dan atribut, lalu tambahkan titik marker ke peta.",
     "category": "Peta & data",
     "audience": "Administrator",
     "status": "available",
-    "duration": "33 detik",
+    "duration": "64 detik",
     "icon": "MapPinned",
     "video": {
       "src": "/videos/panduan-custom-markers.mp4",
       "poster": "/videos/panduan-custom-markers-poster.png",
       "captionsSrc": "/videos/panduan-custom-markers.vtt",
-      "durationSeconds": 32.625,
+      "durationSeconds": 64.167,
       "chapters": [
         {
-          "time": 4.8813,
-          "label": "Atur jenis"
+          "time": 9.152,
+          "label": "Buat Jenis"
         },
         {
-          "time": 10.2747,
-          "label": "Tambah titik"
+          "time": 16.92,
+          "label": "Warna & atribut"
         },
         {
-          "time": 14.9853,
-          "label": "Isi lokasi"
+          "time": 26.994,
+          "label": "Tab Marker"
         },
         {
-          "time": 19.9307,
-          "label": "Kenapa jenis dulu?"
+          "time": 35.53,
+          "label": "Isi koordinat"
         },
         {
-          "time": 27.28,
-          "label": "Cek marker"
+          "time": 45.748,
+          "label": "Aktifkan & simpan"
         }
       ],
       "transcript": [
-        "Ada lokasi khusus yang belum punya tipe? Buat jenis marker dulu.",
-        "Atur nama, warna, ikon, bentuk, dan atribut yang dibutuhkan petugas.",
-        "Simpan jenis, lalu buka tab Marker untuk menambah titik baru.",
-        "Pilih jenisnya, isi judul, alamat, koordinat, dan atribut tambahan.",
-        "Kenapa bikin jenis dulu?",
-        "Supaya titik seragam dan gampang dikenali di peta.",
-        "Cek status aktif dan posisi marker sebelum selesai."
+        "Perlu menandai lokasi khusus seperti pompa air atau gudang logistik? Buat Jenis Marker terlebih dahulu.",
+        "Di halaman Marker Kustom, pastikan berada di tab Jenis Marker, lalu klik tombol Buat Jenis.",
+        "Ketik nama Pompa Air, pilih warna biru cerah, pilih ikon dan bentuk pin, lalu tambahkan atribut Kapasitas liter per detik.",
+        "Klik Simpan Jenis. Setelah tersimpan, pindah ke tab Marker lalu klik tombol Tambah Marker.",
+        "Pilih jenis Pompa Air, ketik judul dan alamat, klik titik pada peta untuk mengisi koordinat, lalu isi nilai kapasitasnya.",
+        "Pastikan sakelar Status Aktif dalam posisi menyala, lalu klik Simpan Marker untuk menampilkan titik di peta.",
+        "Marker kustom langsung tampil seragam di peta lengkap dengan warna, ikon, dan info atribut saat diklik."
       ],
       "steps": [
         {
-          "title": "Buat jenis",
-          "description": "Tentukan nama, warna, ikon, bentuk, dan atribut yang diperlukan.",
+          "title": "Buat Jenis Marker",
+          "description": "Tentukan nama jenis, warna, ikon, bentuk pin, dan atribut kustom.",
           "icon": "AlertTriangle"
         },
         {
-          "title": "Tambah titik",
-          "description": "Pilih jenis, tulis judul, alamat, koordinat, dan atribut tambahan.",
+          "title": "Simpan template jenis",
+          "description": "Simpan jenis baru agar bisa dipakai ulang untuk banyak titik serupa.",
           "icon": "MapPinned"
         },
         {
-          "title": "Cek tampilan peta",
-          "description": "Pastikan posisi dan status marker sesuai informasi lapangan.",
+          "title": "Tambahkan titik Marker",
+          "description": "Pindah ke tab Marker, pilih jenisnya, isi judul, alamat, koordinat, dan atribut.",
           "icon": "CheckCircle2"
         },
         {
-          "title": "Jaga format konsisten",
-          "description": "Gunakan jenis yang sama untuk lokasi dengan fungsi serupa.",
+          "title": "Aktifkan & cek di peta",
+          "description": "Pastikan toggle Aktif menyala dan periksa tampilan marker di peta.",
           "icon": "ClipboardList"
         }
       ],
-      "intro": "Buat jenis marker lebih dulu, lalu gunakan format yang sama untuk menambahkan titik di peta.",
-      "ariaLabel": "Video panduan Buat marker kustom dan atur jenisnya dengan narasi Kokoro bahasa Indonesia dan caption",
+      "intro": "Atur template Jenis Marker lebih dulu agar semua titik khusus di peta punya warna, ikon, dan atribut yang seragam.",
+      "ariaLabel": "Video panduan Buat marker kustom dan atur jenisnya dengan narasi bahasa Indonesia dan caption",
       "roleCta": {
         "href": "/custom-marker",
         "label": "Kelola marker kustom",
@@ -490,72 +490,72 @@
   {
     "id": "members-access",
     "title": "Kelola akun anggota dan akses",
-    "description": "Cari akun, periksa status aktif, dan kelola informasi serta hak akses sesuai tanggung jawabnya.",
+    "description": "Cari akun pengguna, periksa role dan status aktif, tambahkan anggota baru dengan akses minimum, dan perbarui saat tugas berubah.",
     "category": "Akun & audit",
     "audience": "Administrator",
     "status": "available",
-    "duration": "33 detik",
+    "duration": "60 detik",
     "icon": "Users",
     "video": {
       "src": "/videos/panduan-members-access.mp4",
       "poster": "/videos/panduan-members-access-poster.png",
       "captionsSrc": "/videos/panduan-members-access.vtt",
-      "durationSeconds": 33.292,
+      "durationSeconds": 60.458,
       "chapters": [
         {
-          "time": 4.2627,
+          "time": 8.072,
           "label": "Cari akun"
         },
         {
-          "time": 9.336,
-          "label": "Buat user"
+          "time": 16.704,
+          "label": "Tambah akun"
         },
         {
-          "time": 13.876,
-          "label": "Atur akses"
+          "time": 24.64,
+          "label": "Isi data"
         },
         {
-          "time": 19.3333,
-          "label": "Cek role"
+          "time": 33.082,
+          "label": "Pilih role"
         },
         {
-          "time": 27.8987,
-          "label": "Perbarui akun"
+          "time": 41.476,
+          "label": "Simpan & edit"
         }
       ],
       "transcript": [
-        "Akses yang pas bikin kerjaan tim lebih aman dan jelas.",
-        "Cari akun lewat nama atau email, lalu cek role dan status aktif.",
-        "Buat akun baru dengan email, role yang sesuai, dan kata sandi.",
-        "Berikan akses minimum sesuai tugas, lalu pastikan anggota sudah aktif.",
-        "Semua akun perlu jadi admin?",
-        "Nggak. Pilih role sesuai kebutuhan, admin hanya untuk pengelola.",
-        "Perbarui informasi akun saat tanggung jawab berubah."
+        "Pengaturan hak akses yang rapi menjaga data kejadian tetap aman dan tanggung jawab tim selalu jelas.",
+        "Di halaman Pengguna, ketik nama atau email pada kotak pencarian untuk memeriksa role serta status aktif akun.",
+        "Untuk mendaftarkan anggota baru, klik tombol hijau Tambah Pengguna di kanan atas hingga modal terbuka.",
+        "Ketik nama lengkap Siti Rahma dan alamat emailnya, lalu buka dropdown Role untuk memilih peran yang sesuai.",
+        "Pilih role Anggota untuk petugas lapangan, karena role Administrator hanya diberikan kepada pengelola sistem.",
+        "Isi kata sandi, nyalakan status Aktif, lalu klik Simpan Pengguna. Gunakan ikon Edit kapan saja jika peran berubah.",
+        "Akun baru langsung aktif di daftar pengguna dengan hak akses yang aman dan terkontrol."
       ],
       "steps": [
         {
-          "title": "Cari akun",
-          "description": "Gunakan nama, email, atau ID anggota untuk menemukan akun yang tepat.",
+          "title": "Cari & cek akun",
+          "description": "Gunakan kolom pencarian nama atau email untuk memeriksa role dan status aktif.",
           "icon": "AlertTriangle"
         },
         {
-          "title": "Cek role dan status",
-          "description": "Pastikan akun aktif dan aksesnya sesuai tanggung jawab.",
+          "title": "Tambah pengguna baru",
+          "description": "Klik Tambah Pengguna, isi nama, email, dan kata sandi sementara.",
           "icon": "MapPinned"
         },
         {
-          "title": "Buat atau perbarui",
-          "description": "Isi email dan role untuk akun baru; periksa perubahan sebelum menyimpan.",
+          "title": "Terapkan akses minimum",
+          "description": "Pilih role Anggota untuk petugas lapangan; Administrator hanya untuk pengelola.",
           "icon": "CheckCircle2"
         },
         {
-          "title": "Tinjau kembali",
-          "description": "Sesuaikan akses ketika tugas anggota berubah.",
+          "title": "Perbarui saat tugas berubah",
+          "description": "Klik ikon Edit untuk mengubah role atau menonaktifkan akun bila diperlukan.",
           "icon": "ClipboardList"
         }
       ],
-      "intro": "Tinjau akun sebelum mengubahnya dan berikan role sesuai pekerjaan, supaya akses tetap terkontrol.",
-      "ariaLabel": "Video panduan Kelola akun anggota dan akses dengan narasi Kokoro bahasa Indonesia dan caption",
+      "intro": "Jaga keamanan operasional dengan memeriksa role setiap akun dan memberikan hak akses sesuai tanggung jawab masing-masing.",
+      "ariaLabel": "Video panduan Kelola akun anggota dan akses dengan narasi bahasa Indonesia dan caption",
       "roleCta": {
         "href": "/dashboard/anggota",
         "label": "Buka pengguna",
@@ -571,72 +571,72 @@
   {
     "id": "logs-reports",
     "title": "Baca Log Sistem dan ekspor laporan kejadian",
-    "description": "Telusuri log perubahan, filter laporan kejadian, lalu ekspor ringkasan saat dibutuhkan.",
+    "description": "Filter Log Sistem baca-saja untuk memeriksa jejak perubahan, lalu saring Laporan Kejadian dan ekspor ke Excel.",
     "category": "Akun & audit",
     "audience": "Administrator",
     "status": "available",
-    "duration": "36 detik",
+    "duration": "68 detik",
     "icon": "FileText",
     "video": {
       "src": "/videos/panduan-logs-reports.mp4",
       "poster": "/videos/panduan-logs-reports-poster.png",
       "captionsSrc": "/videos/panduan-logs-reports.vtt",
-      "durationSeconds": 36.458,
+      "durationSeconds": 67.917,
       "chapters": [
         {
-          "time": 5.18,
+          "time": 10.112,
           "label": "Filter Log Sistem"
         },
         {
-          "time": 11.384,
-          "label": "Pilih filter laporan"
+          "time": 20.186,
+          "label": "Cek detail payload"
         },
         {
-          "time": 17.9933,
+          "time": 29.924,
+          "label": "Buka laporan"
+        },
+        {
+          "time": 38.774,
+          "label": "Filter & grafik"
+        },
+        {
+          "time": 48.632,
           "label": "Ekspor Excel"
-        },
-        {
-          "time": 22.2133,
-          "label": "Cek perbedaan"
-        },
-        {
-          "time": 31.056,
-          "label": "Simpan ekspor"
         }
       ],
       "transcript": [
-        "Butuh jejak aksi dan ringkasan? Dua menu ini punya peran berbeda.",
-        "Log Sistem bersifat baca saja. Filter entitas atau aksi lalu cek detail.",
-        "Gunakan halaman laporan untuk memilih rentang tanggal, status, kategori, atau kecamatan.",
-        "Tinjau grafik dan daftar kejadian sebelum ekspor Excel.",
-        "Export Excel menggantikan log?",
-        "Tidak. Laporan merangkum kejadian; log mencatat perubahan sistem.",
-        "Simpan file ekspor sesuai kebijakan organisasi."
+        "Butuh melacak riwayat perubahan sekaligus membuat rekap laporan? Gunakan Log Sistem dan Laporan Kejadian sesuai fungsinya.",
+        "Buka menu Log Sistem yang bersifat baca-saja. Pilih filter Entitas Kejadian dan aksi Ubah Status untuk menyaring data.",
+        "Klik salah satu baris log untuk membuka panel detail, sehingga kamu bisa melihat aktor, waktu, dan payload perubahannya.",
+        "Sekarang buka halaman Laporan Kejadian untuk melihat ringkasan angka, tren grafik, dan daftar kejadian terfilter.",
+        "Atur rentang tanggal, pilih kecamatan Dumai Selatan dan kategori Banjir, lalu amati grafik serta ringkasan ikut diperbarui.",
+        "Setelah data sesuai, klik tombol hijau Ekspor Excel di kanan atas untuk mengunduh ringkasan dalam format spreadsheet.",
+        "Ingat, ekspor Excel merangkum kejadian, sedangkan Log Sistem tetap menjadi jejak audit perubahan yang tidak bisa diubah."
       ],
       "steps": [
         {
           "title": "Filter Log Sistem",
-          "description": "Cari entitas, aksi, tipe, atau rentang waktu pada data baca saja.",
+          "description": "Saring catatan baca-saja berdasarkan entitas dan jenis aksi.",
           "icon": "AlertTriangle"
         },
         {
-          "title": "Tinjau detail",
-          "description": "Periksa payload dan aktor sebelum mengambil tindak lanjut.",
+          "title": "Periksa detail payload",
+          "description": "Klik baris log untuk melihat aktor, waktu, dan rincian perubahan data.",
           "icon": "MapPinned"
         },
         {
-          "title": "Atur laporan kejadian",
-          "description": "Pilih tanggal, kecamatan, kategori, tingkat, dan status yang relevan.",
+          "title": "Saring Laporan Kejadian",
+          "description": "Atur rentang tanggal, kecamatan, kategori, dan status untuk membaca grafik.",
           "icon": "CheckCircle2"
         },
         {
-          "title": "Ekspor Excel",
-          "description": "Tinjau grafik dan daftar sebelum menyimpan ringkasan.",
+          "title": "Ekspor ke Excel",
+          "description": "Klik Ekspor Excel setelah hasil filter dan grafik sesuai kebutuhan.",
           "icon": "ClipboardList"
         }
       ],
-      "intro": "Gunakan Log Sistem untuk jejak perubahan dan laporan kejadian untuk membaca pola serta mengekspor ringkasan.",
-      "ariaLabel": "Video panduan Baca Log Sistem dan ekspor laporan kejadian dengan narasi Kokoro bahasa Indonesia dan caption",
+      "intro": "Pahami perbedaan Log Sistem untuk audit aktivitas dan halaman Laporan Kejadian untuk analisis grafik serta ekspor Excel.",
+      "ariaLabel": "Video panduan Baca Log Sistem dan ekspor laporan kejadian dengan narasi bahasa Indonesia dan caption",
       "roleCta": {
         "href": "/dashboard/logs",
         "label": "Buka Log Sistem",

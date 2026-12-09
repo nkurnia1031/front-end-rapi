@@ -148,3 +148,4 @@ dist
 
 # Generated local code graph and reports
 /graphify-out/
+guide-video-series/projects/*/assets/voice/audio-mix.wav

@@ -1,79 +1,617 @@
 {
-  "provider": "Kokoro-82M local",
-  "voice": "af_heart",
-  "language": "id (eSpeak phonemizer)",
-  "sampleRate": 24000,
-  "duration": 37.84,
+  "provider": "Microsoft Edge Neural TTS (edge-tts)",
+  "voice": "id-ID-GadisNeural",
+  "rate": "+4%",
+  "language": "id-ID",
+  "sampleRate": 48000,
+  "duration": 61.292,
   "segments": [
     {
       "id": "hook",
-      "text": "Ada kejadian di sekitar? Bikin laporan yang jelas biar tim cepat gerak.",
-      "start": 0.0,
-      "end": 5.2693,
-      "duration": 5.2693,
-      "pauseAfter": 0.38,
-      "quiz": false,
-      "answer": false
+      "stepLabel": "Pengantar",
+      "text": "Ada kejadian di lapangan? Yuk buat laporan yang lengkap agar tim RAPI bisa langsung bergerak.",
+      "start": 0.35,
+      "end": 7.646,
+      "duration": 7.296,
+      "pauseAfter": 0.45,
+      "words": [
+        {
+          "text": "Ada",
+          "start": 0.45,
+          "end": 0.7985
+        },
+        {
+          "text": "kejadian",
+          "start": 0.7985,
+          "end": 1.4596
+        },
+        {
+          "text": "di",
+          "start": 1.4596,
+          "end": 1.5918
+        },
+        {
+          "text": "lapangan",
+          "start": 1.5918,
+          "end": 2.2649
+        },
+        {
+          "text": "Yuk",
+          "start": 3.0682,
+          "end": 3.3207
+        },
+        {
+          "text": "buat",
+          "start": 3.3207,
+          "end": 3.561
+        },
+        {
+          "text": "laporan",
+          "start": 3.561,
+          "end": 3.9697
+        },
+        {
+          "text": "yang",
+          "start": 3.9697,
+          "end": 4.1019
+        },
+        {
+          "text": "lengkap",
+          "start": 4.1019,
+          "end": 4.4865
+        },
+        {
+          "text": "agar",
+          "start": 4.4865,
+          "end": 4.8351
+        },
+        {
+          "text": "tim",
+          "start": 4.8351,
+          "end": 5.1235
+        },
+        {
+          "text": "RAPI",
+          "start": 5.1235,
+          "end": 5.5442
+        },
+        {
+          "text": "bisa",
+          "start": 5.5443,
+          "end": 5.9048
+        },
+        {
+          "text": "langsung",
+          "start": 5.9048,
+          "end": 6.3735
+        },
+        {
+          "text": "bergerak",
+          "start": 6.3735,
+          "end": 6.8303
+        }
+      ]
     },
     {
-      "id": "step-1",
-      "text": "Mulai dari Buat Kejadian, isi judul, jenis, dan cerita singkat sesuai fakta.",
-      "start": 5.6493,
-      "end": 11.58,
-      "duration": 5.9307,
-      "pauseAfter": 0.38,
-      "quiz": false,
-      "answer": false
+      "id": "open-modal",
+      "stepLabel": "Langkah 1 · Buka Form",
+      "text": "Dari halaman Kejadian, klik tombol hijau Buat Kejadian di pojok kanan atas untuk membuka formulir.",
+      "start": 8.096,
+      "end": 15.704,
+      "duration": 7.608,
+      "pauseAfter": 0.4,
+      "words": [
+        {
+          "text": "Dari",
+          "start": 8.196,
+          "end": 8.5566
+        },
+        {
+          "text": "halaman",
+          "start": 8.5566,
+          "end": 8.9892
+        },
+        {
+          "text": "Kejadian",
+          "start": 8.9892,
+          "end": 9.7104
+        },
+        {
+          "text": "klik",
+          "start": 10.095,
+          "end": 10.3114
+        },
+        {
+          "text": "tombol",
+          "start": 10.3114,
+          "end": 10.672
+        },
+        {
+          "text": "hijau",
+          "start": 10.672,
+          "end": 11.0926
+        },
+        {
+          "text": "Buat",
+          "start": 11.0926,
+          "end": 11.345
+        },
+        {
+          "text": "Kejadian",
+          "start": 11.345,
+          "end": 11.91
+        },
+        {
+          "text": "di",
+          "start": 11.91,
+          "end": 12.0061
+        },
+        {
+          "text": "pojok",
+          "start": 12.0061,
+          "end": 12.3667
+        },
+        {
+          "text": "kanan",
+          "start": 12.3667,
+          "end": 12.7392
+        },
+        {
+          "text": "atas",
+          "start": 12.7393,
+          "end": 13.22
+        },
+        {
+          "text": "untuk",
+          "start": 13.22,
+          "end": 13.6647
+        },
+        {
+          "text": "membuka",
+          "start": 13.6647,
+          "end": 14.1095
+        },
+        {
+          "text": "formulir",
+          "start": 14.1095,
+          "end": 14.9027
+        }
+      ]
     },
     {
-      "id": "step-2",
-      "text": "Tambahkan kecamatan, alamat, lalu cek titik lokasi sebelum lanjut.",
-      "start": 11.96,
-      "end": 16.9947,
-      "duration": 5.0347,
-      "pauseAfter": 0.38,
-      "quiz": false,
-      "answer": false
+      "id": "fill-info",
+      "stepLabel": "Langkah 2 · Info Kejadian",
+      "text": "Ketik judul kejadian yang jelas, pilih kategori Banjir dari daftar, lalu tuliskan deskripsi kondisi terkini.",
+      "start": 16.104,
+      "end": 24.408,
+      "duration": 8.304,
+      "pauseAfter": 0.4,
+      "words": [
+        {
+          "text": "Ketik",
+          "start": 16.204,
+          "end": 16.5886
+        },
+        {
+          "text": "judul",
+          "start": 16.5886,
+          "end": 16.9492
+        },
+        {
+          "text": "kejadian",
+          "start": 16.9492,
+          "end": 17.478
+        },
+        {
+          "text": "yang",
+          "start": 17.478,
+          "end": 17.6343
+        },
+        {
+          "text": "jelas",
+          "start": 17.6343,
+          "end": 18.1391
+        },
+        {
+          "text": "pilih",
+          "start": 18.4396,
+          "end": 18.8242
+        },
+        {
+          "text": "kategori",
+          "start": 18.8242,
+          "end": 19.305
+        },
+        {
+          "text": "Banjir",
+          "start": 19.305,
+          "end": 19.7857
+        },
+        {
+          "text": "dari",
+          "start": 19.7858,
+          "end": 20.0021
+        },
+        {
+          "text": "daftar",
+          "start": 20.0021,
+          "end": 20.6391
+        },
+        {
+          "text": "lalu",
+          "start": 20.9396,
+          "end": 21.2641
+        },
+        {
+          "text": "tuliskan",
+          "start": 21.2641,
+          "end": 21.7809
+        },
+        {
+          "text": "deskripsi",
+          "start": 21.7809,
+          "end": 22.3578
+        },
+        {
+          "text": "kondisi",
+          "start": 22.3578,
+          "end": 22.9107
+        },
+        {
+          "text": "terkini",
+          "start": 22.9108,
+          "end": 23.5958
+        }
+      ]
     },
     {
-      "id": "step-3",
-      "text": "Isi dampak, korban, kebutuhan, kondisi, serta bukti yang membantu petugas.",
-      "start": 17.3747,
-      "end": 22.7507,
-      "duration": 5.376,
-      "pauseAfter": 0.38,
-      "quiz": false,
-      "answer": false
+      "id": "fill-location",
+      "stepLabel": "Langkah 3 · Lokasi & GPS",
+      "text": "Pada bagian Lokasi, klik tombol GPS agar koordinat terisi otomatis, lalu lengkapi kecamatan dan alamat lengkap.",
+      "start": 24.808,
+      "end": 33.736,
+      "duration": 8.928,
+      "pauseAfter": 0.45,
+      "words": [
+        {
+          "text": "Pada",
+          "start": 24.9065,
+          "end": 25.3392
+        },
+        {
+          "text": "bagian",
+          "start": 25.3392,
+          "end": 25.6878
+        },
+        {
+          "text": "Lokasi",
+          "start": 25.6878,
+          "end": 26.3368
+        },
+        {
+          "text": "klik",
+          "start": 26.6974,
+          "end": 26.8777
+        },
+        {
+          "text": "tombol",
+          "start": 26.8777,
+          "end": 27.2262
+        },
+        {
+          "text": "GPS",
+          "start": 27.2263,
+          "end": 27.8513
+        },
+        {
+          "text": "agar",
+          "start": 27.8513,
+          "end": 28.2118
+        },
+        {
+          "text": "koordinat",
+          "start": 28.2118,
+          "end": 28.7527
+        },
+        {
+          "text": "terisi",
+          "start": 28.7527,
+          "end": 29.1133
+        },
+        {
+          "text": "otomatis",
+          "start": 29.1133,
+          "end": 30.0147
+        },
+        {
+          "text": "lalu",
+          "start": 30.3273,
+          "end": 30.6398
+        },
+        {
+          "text": "lengkapi",
+          "start": 30.6398,
+          "end": 31.0965
+        },
+        {
+          "text": "kecamatan",
+          "start": 31.0965,
+          "end": 31.7695
+        },
+        {
+          "text": "dan",
+          "start": 31.7695,
+          "end": 31.9739
+        },
+        {
+          "text": "alamat",
+          "start": 31.9739,
+          "end": 32.4787
+        },
+        {
+          "text": "lengkap",
+          "start": 32.4787,
+          "end": 32.9234
+        }
+      ]
     },
     {
-      "id": "question",
-      "text": "Apa yang bikin laporan gampang ditindaklanjuti?",
-      "start": 23.1307,
-      "end": 26.1813,
-      "duration": 3.0507,
-      "pauseAfter": 1.7,
-      "quiz": true,
-      "answer": false
+      "id": "fill-impact",
+      "stepLabel": "Langkah 4 · Dampak & Korban",
+      "text": "Gulir ke bawah untuk memilih tingkat keparahan Sedang, lalu isi jumlah warga terdampak dan kebutuhan mendesak.",
+      "start": 34.186,
+      "end": 41.938,
+      "duration": 7.752,
+      "pauseAfter": 0.45,
+      "words": [
+        {
+          "text": "Gulir",
+          "start": 34.286,
+          "end": 34.7067
+        },
+        {
+          "text": "ke",
+          "start": 34.7067,
+          "end": 34.8269
+        },
+        {
+          "text": "bawah",
+          "start": 34.8269,
+          "end": 35.1875
+        },
+        {
+          "text": "untuk",
+          "start": 35.1875,
+          "end": 35.6201
+        },
+        {
+          "text": "memilih",
+          "start": 35.6201,
+          "end": 35.9687
+        },
+        {
+          "text": "tingkat",
+          "start": 35.9687,
+          "end": 36.3533
+        },
+        {
+          "text": "keparahan",
+          "start": 36.3533,
+          "end": 36.834
+        },
+        {
+          "text": "Sedang",
+          "start": 36.8341,
+          "end": 37.3629
+        },
+        {
+          "text": "lalu",
+          "start": 37.7115,
+          "end": 38.024
+        },
+        {
+          "text": "isi",
+          "start": 38.024,
+          "end": 38.3245
+        },
+        {
+          "text": "jumlah",
+          "start": 38.3245,
+          "end": 38.697
+        },
+        {
+          "text": "warga",
+          "start": 38.697,
+          "end": 39.0215
+        },
+        {
+          "text": "terdampak",
+          "start": 39.0216,
+          "end": 39.7788
+        },
+        {
+          "text": "dan",
+          "start": 39.7788,
+          "end": 39.9951
+        },
+        {
+          "text": "kebutuhan",
+          "start": 39.9951,
+          "end": 40.6201
+        },
+        {
+          "text": "mendesak",
+          "start": 40.6201,
+          "end": 41.1249
+        }
+      ]
     },
     {
-      "id": "answer",
-      "text": "Lokasi yang tepat dan dampak yang konkret. Cek lagi, lalu kirim laporan.",
-      "start": 27.8813,
-      "end": 33.108,
-      "duration": 5.2267,
-      "pauseAfter": 0.38,
-      "quiz": false,
-      "answer": true
+      "id": "submit",
+      "stepLabel": "Langkah 5 · Kirim Laporan",
+      "text": "Periksa indikator kelengkapan di atas, lalu klik Kirim Laporan. Tunggu konfirmasi berhasil muncul di layar.",
+      "start": 42.388,
+      "end": 51.412,
+      "duration": 9.024,
+      "pauseAfter": 0.5,
+      "words": [
+        {
+          "text": "Periksa",
+          "start": 42.4861,
+          "end": 43.027
+        },
+        {
+          "text": "indikator",
+          "start": 43.027,
+          "end": 43.6159
+        },
+        {
+          "text": "kelengkapan",
+          "start": 43.6159,
+          "end": 44.2048
+        },
+        {
+          "text": "di",
+          "start": 44.2048,
+          "end": 44.289
+        },
+        {
+          "text": "atas",
+          "start": 44.289,
+          "end": 44.8779
+        },
+        {
+          "text": "lalu",
+          "start": 45.1543,
+          "end": 45.4668
+        },
+        {
+          "text": "klik",
+          "start": 45.4668,
+          "end": 45.7553
+        },
+        {
+          "text": "Kirim",
+          "start": 45.7553,
+          "end": 46.1399
+        },
+        {
+          "text": "Laporan",
+          "start": 46.1399,
+          "end": 46.813
+        },
+        {
+          "text": "Tunggu",
+          "start": 47.6183,
+          "end": 48.039
+        },
+        {
+          "text": "konfirmasi",
+          "start": 48.039,
+          "end": 48.7481
+        },
+        {
+          "text": "berhasil",
+          "start": 48.7481,
+          "end": 49.2529
+        },
+        {
+          "text": "muncul",
+          "start": 49.2529,
+          "end": 49.8178
+        },
+        {
+          "text": "di",
+          "start": 49.8178,
+          "end": 49.974
+        },
+        {
+          "text": "layar",
+          "start": 49.974,
+          "end": 50.599
+        }
+      ]
     },
     {
       "id": "wrap",
-      "text": "Simpan nomor atau status laporan untuk memantau tindak lanjut.",
-      "start": 33.488,
-      "end": 37.84,
-      "duration": 4.352,
-      "pauseAfter": 0.0,
-      "quiz": false,
-      "answer": false
+      "stepLabel": "Selesai · Pantau Daftar",
+      "text": "Laporan baru langsung tampil di daftar Kejadian dengan status Dilaporkan dan siap ditindaklanjuti petugas.",
+      "start": 51.912,
+      "end": 59.592,
+      "duration": 7.68,
+      "pauseAfter": 0.8,
+      "words": [
+        {
+          "text": "Laporan",
+          "start": 52.012,
+          "end": 52.5889
+        },
+        {
+          "text": "baru",
+          "start": 52.5889,
+          "end": 52.8293
+        },
+        {
+          "text": "langsung",
+          "start": 52.8293,
+          "end": 53.2259
+        },
+        {
+          "text": "tampil",
+          "start": 53.226,
+          "end": 53.6586
+        },
+        {
+          "text": "di",
+          "start": 53.6586,
+          "end": 53.7668
+        },
+        {
+          "text": "daftar",
+          "start": 53.7668,
+          "end": 54.1514
+        },
+        {
+          "text": "Kejadian",
+          "start": 54.1514,
+          "end": 54.7884
+        },
+        {
+          "text": "dengan",
+          "start": 54.7885,
+          "end": 55.125
+        },
+        {
+          "text": "status",
+          "start": 55.125,
+          "end": 55.6538
+        },
+        {
+          "text": "Dilaporkan",
+          "start": 55.6538,
+          "end": 56.423
+        },
+        {
+          "text": "dan",
+          "start": 56.423,
+          "end": 56.6514
+        },
+        {
+          "text": "siap",
+          "start": 56.6514,
+          "end": 57.024
+        },
+        {
+          "text": "ditindaklanjuti",
+          "start": 57.024,
+          "end": 57.9615
+        },
+        {
+          "text": "petugas",
+          "start": 57.9615,
+          "end": 58.7908
+        }
+      ]
     }
   ]
 }

@@ -1,79 +1,677 @@
 {
-  "provider": "Kokoro-82M local",
-  "voice": "af_heart",
-  "language": "id (eSpeak phonemizer)",
-  "sampleRate": 24000,
-  "duration": 34.6187,
+  "provider": "Microsoft Edge Neural TTS (edge-tts)",
+  "voice": "id-ID-GadisNeural",
+  "rate": "+4%",
+  "language": "id-ID",
+  "sampleRate": 48000,
+  "duration": 67.918,
   "segments": [
     {
       "id": "hook",
-      "text": "Butuh jejak aksi dan ringkasan? Dua menu ini punya peran berbeda.",
-      "start": 0.0,
-      "end": 4.8,
-      "duration": 4.8,
-      "pauseAfter": 0.38,
-      "quiz": false,
-      "answer": false
+      "stepLabel": "Pengantar",
+      "text": "Butuh melacak riwayat perubahan sekaligus membuat rekap laporan? Gunakan Log Sistem dan Laporan Kejadian sesuai fungsinya.",
+      "start": 0.35,
+      "end": 9.662,
+      "duration": 9.312,
+      "pauseAfter": 0.45,
+      "words": [
+        {
+          "text": "Butuh",
+          "start": 0.45,
+          "end": 0.9428
+        },
+        {
+          "text": "melacak",
+          "start": 0.9428,
+          "end": 1.3995
+        },
+        {
+          "text": "riwayat",
+          "start": 1.3995,
+          "end": 1.7961
+        },
+        {
+          "text": "perubahan",
+          "start": 1.7962,
+          "end": 2.301
+        },
+        {
+          "text": "sekaligus",
+          "start": 2.301,
+          "end": 2.986
+        },
+        {
+          "text": "membuat",
+          "start": 2.986,
+          "end": 3.3586
+        },
+        {
+          "text": "rekap",
+          "start": 3.3587,
+          "end": 3.7072
+        },
+        {
+          "text": "laporan",
+          "start": 3.7072,
+          "end": 4.3322
+        },
+        {
+          "text": "Gunakan",
+          "start": 5.1356,
+          "end": 5.7245
+        },
+        {
+          "text": "Log",
+          "start": 5.7245,
+          "end": 5.9048
+        },
+        {
+          "text": "Sistem",
+          "start": 5.9048,
+          "end": 6.3855
+        },
+        {
+          "text": "dan",
+          "start": 6.3856,
+          "end": 6.5418
+        },
+        {
+          "text": "Laporan",
+          "start": 6.5418,
+          "end": 6.9625
+        },
+        {
+          "text": "Kejadian",
+          "start": 6.9625,
+          "end": 7.5755
+        },
+        {
+          "text": "sesuai",
+          "start": 7.5755,
+          "end": 8.0683
+        },
+        {
+          "text": "fungsinya",
+          "start": 8.0683,
+          "end": 8.8495
+        }
+      ]
     },
     {
-      "id": "step-1",
-      "text": "Log Sistem bersifat baca saja. Filter entitas atau aksi lalu cek detail.",
-      "start": 5.18,
-      "end": 11.004,
-      "duration": 5.824,
-      "pauseAfter": 0.38,
-      "quiz": false,
-      "answer": false
+      "id": "filter-logs",
+      "stepLabel": "Langkah 1 · Filter Log",
+      "text": "Buka menu Log Sistem yang bersifat baca-saja. Pilih filter Entitas Kejadian dan aksi Ubah Status untuk menyaring data.",
+      "start": 10.112,
+      "end": 19.736,
+      "duration": 9.624,
+      "pauseAfter": 0.45,
+      "words": [
+        {
+          "text": "Buka",
+          "start": 10.212,
+          "end": 10.6327
+        },
+        {
+          "text": "menu",
+          "start": 10.6327,
+          "end": 10.8971
+        },
+        {
+          "text": "Log",
+          "start": 10.8971,
+          "end": 11.1255
+        },
+        {
+          "text": "Sistem",
+          "start": 11.1255,
+          "end": 11.5942
+        },
+        {
+          "text": "yang",
+          "start": 11.5942,
+          "end": 11.7264
+        },
+        {
+          "text": "bersifat",
+          "start": 11.7264,
+          "end": 12.3033
+        },
+        {
+          "text": "baca-saja",
+          "start": 12.3033,
+          "end": 13.2769
+        },
+        {
+          "text": "Pilih",
+          "start": 14.0802,
+          "end": 14.4408
+        },
+        {
+          "text": "filter",
+          "start": 14.4408,
+          "end": 14.8495
+        },
+        {
+          "text": "Entitas",
+          "start": 14.8495,
+          "end": 15.3543
+        },
+        {
+          "text": "Kejadian",
+          "start": 15.3543,
+          "end": 15.9432
+        },
+        {
+          "text": "dan",
+          "start": 15.9432,
+          "end": 16.1115
+        },
+        {
+          "text": "aksi",
+          "start": 16.1115,
+          "end": 16.5081
+        },
+        {
+          "text": "Ubah",
+          "start": 16.5082,
+          "end": 16.8327
+        },
+        {
+          "text": "Status",
+          "start": 16.8327,
+          "end": 17.3855
+        },
+        {
+          "text": "untuk",
+          "start": 17.3855,
+          "end": 17.9264
+        },
+        {
+          "text": "menyaring",
+          "start": 17.9264,
+          "end": 18.4072
+        },
+        {
+          "text": "data",
+          "start": 18.4072,
+          "end": 18.924
+        }
+      ]
     },
     {
-      "id": "step-2",
-      "text": "Gunakan halaman laporan untuk memilih rentang tanggal, status, kategori, atau kecamatan.",
-      "start": 11.384,
-      "end": 17.6133,
-      "duration": 6.2293,
-      "pauseAfter": 0.38,
-      "quiz": false,
-      "answer": false
+      "id": "inspect-log",
+      "stepLabel": "Langkah 2 · Cek Detail Log",
+      "text": "Klik salah satu baris log untuk membuka panel detail, sehingga kamu bisa melihat aktor, waktu, dan payload perubahannya.",
+      "start": 20.186,
+      "end": 29.474,
+      "duration": 9.288,
+      "pauseAfter": 0.45,
+      "words": [
+        {
+          "text": "Klik",
+          "start": 20.286,
+          "end": 20.5625
+        },
+        {
+          "text": "salah",
+          "start": 20.5625,
+          "end": 20.8509
+        },
+        {
+          "text": "satu",
+          "start": 20.8509,
+          "end": 21.0913
+        },
+        {
+          "text": "baris",
+          "start": 21.0913,
+          "end": 21.4519
+        },
+        {
+          "text": "log",
+          "start": 21.4519,
+          "end": 21.6442
+        },
+        {
+          "text": "untuk",
+          "start": 21.6442,
+          "end": 22.0408
+        },
+        {
+          "text": "membuka",
+          "start": 22.0408,
+          "end": 22.4014
+        },
+        {
+          "text": "panel",
+          "start": 22.4014,
+          "end": 22.786
+        },
+        {
+          "text": "detail",
+          "start": 22.786,
+          "end": 23.399
+        },
+        {
+          "text": "sehingga",
+          "start": 23.6995,
+          "end": 24.1802
+        },
+        {
+          "text": "kamu",
+          "start": 24.1803,
+          "end": 24.5047
+        },
+        {
+          "text": "bisa",
+          "start": 24.5047,
+          "end": 24.8653
+        },
+        {
+          "text": "melihat",
+          "start": 24.8653,
+          "end": 25.2139
+        },
+        {
+          "text": "aktor",
+          "start": 25.2139,
+          "end": 25.8148
+        },
+        {
+          "text": "waktu",
+          "start": 26.1153,
+          "end": 26.7523
+        },
+        {
+          "text": "dan",
+          "start": 27.0288,
+          "end": 27.2692
+        },
+        {
+          "text": "payload",
+          "start": 27.2692,
+          "end": 27.774
+        },
+        {
+          "text": "perubahannya",
+          "start": 27.774,
+          "end": 28.6634
+        }
+      ]
     },
     {
-      "id": "step-3",
-      "text": "Tinjau grafik dan daftar kejadian sebelum ekspor Excel.",
-      "start": 17.9933,
-      "end": 21.8333,
-      "duration": 3.84,
-      "pauseAfter": 0.38,
-      "quiz": false,
-      "answer": false
+      "id": "open-reports",
+      "stepLabel": "Langkah 3 · Halaman Laporan",
+      "text": "Sekarang buka halaman Laporan Kejadian untuk melihat ringkasan angka, tren grafik, dan daftar kejadian terfilter.",
+      "start": 29.924,
+      "end": 38.324,
+      "duration": 8.4,
+      "pauseAfter": 0.45,
+      "words": [
+        {
+          "text": "Sekarang",
+          "start": 30.024,
+          "end": 30.5769
+        },
+        {
+          "text": "buka",
+          "start": 30.5769,
+          "end": 30.8774
+        },
+        {
+          "text": "halaman",
+          "start": 30.8774,
+          "end": 31.286
+        },
+        {
+          "text": "Laporan",
+          "start": 31.286,
+          "end": 31.6826
+        },
+        {
+          "text": "Kejadian",
+          "start": 31.6827,
+          "end": 32.2235
+        },
+        {
+          "text": "untuk",
+          "start": 32.2235,
+          "end": 32.6442
+        },
+        {
+          "text": "melihat",
+          "start": 32.6442,
+          "end": 33.0047
+        },
+        {
+          "text": "ringkasan",
+          "start": 33.0048,
+          "end": 33.5095
+        },
+        {
+          "text": "angka",
+          "start": 33.5096,
+          "end": 34.0745
+        },
+        {
+          "text": "tren",
+          "start": 34.411,
+          "end": 34.6875
+        },
+        {
+          "text": "grafik",
+          "start": 34.6875,
+          "end": 35.2163
+        },
+        {
+          "text": "dan",
+          "start": 35.5168,
+          "end": 35.7211
+        },
+        {
+          "text": "daftar",
+          "start": 35.7211,
+          "end": 36.1178
+        },
+        {
+          "text": "kejadian",
+          "start": 36.1177,
+          "end": 36.6947
+        },
+        {
+          "text": "terfilter",
+          "start": 36.6947,
+          "end": 37.512
+        }
+      ]
     },
     {
-      "id": "question",
-      "text": "Export Excel menggantikan log?",
-      "start": 22.2133,
-      "end": 24.3467,
-      "duration": 2.1333,
-      "pauseAfter": 1.7,
-      "quiz": true,
-      "answer": false
+      "id": "apply-filters",
+      "stepLabel": "Langkah 4 · Terapkan Filter",
+      "text": "Atur rentang tanggal, pilih kecamatan Dumai Selatan dan kategori Banjir, lalu amati grafik serta ringkasan ikut diperbarui.",
+      "start": 38.774,
+      "end": 48.182,
+      "duration": 9.408,
+      "pauseAfter": 0.45,
+      "words": [
+        {
+          "text": "Atur",
+          "start": 38.874,
+          "end": 39.3067
+        },
+        {
+          "text": "rentang",
+          "start": 39.3067,
+          "end": 39.6672
+        },
+        {
+          "text": "tanggal",
+          "start": 39.6672,
+          "end": 40.2442
+        },
+        {
+          "text": "pilih",
+          "start": 40.5567,
+          "end": 40.9293
+        },
+        {
+          "text": "kecamatan",
+          "start": 40.9293,
+          "end": 41.4942
+        },
+        {
+          "text": "Dumai",
+          "start": 41.4942,
+          "end": 41.8427
+        },
+        {
+          "text": "Selatan",
+          "start": 41.8428,
+          "end": 42.3235
+        },
+        {
+          "text": "dan",
+          "start": 42.3235,
+          "end": 42.5038
+        },
+        {
+          "text": "kategori",
+          "start": 42.5038,
+          "end": 43.0447
+        },
+        {
+          "text": "Banjir",
+          "start": 43.0447,
+          "end": 43.6577
+        },
+        {
+          "text": "lalu",
+          "start": 43.9702,
+          "end": 44.2827
+        },
+        {
+          "text": "amati",
+          "start": 44.2827,
+          "end": 44.6913
+        },
+        {
+          "text": "grafik",
+          "start": 44.6913,
+          "end": 45.1841
+        },
+        {
+          "text": "serta",
+          "start": 45.1841,
+          "end": 45.5326
+        },
+        {
+          "text": "ringkasan",
+          "start": 45.5327,
+          "end": 46.0255
+        },
+        {
+          "text": "ikut",
+          "start": 46.0255,
+          "end": 46.4702
+        },
+        {
+          "text": "diperbarui",
+          "start": 46.4702,
+          "end": 47.3716
+        }
+      ]
     },
     {
-      "id": "answer",
-      "text": "Tidak. Laporan merangkum kejadian; log mencatat perubahan sistem.",
-      "start": 26.0467,
-      "end": 30.676,
-      "duration": 4.6293,
-      "pauseAfter": 0.38,
-      "quiz": false,
-      "answer": true
+      "id": "export-excel",
+      "stepLabel": "Langkah 5 · Ekspor Excel",
+      "text": "Setelah data sesuai, klik tombol hijau Ekspor Excel di kanan atas untuk mengunduh ringkasan dalam format spreadsheet.",
+      "start": 48.632,
+      "end": 57.056,
+      "duration": 8.424,
+      "pauseAfter": 0.45,
+      "words": [
+        {
+          "text": "Setelah",
+          "start": 48.732,
+          "end": 49.2127
+        },
+        {
+          "text": "data",
+          "start": 49.2127,
+          "end": 49.4892
+        },
+        {
+          "text": "sesuai",
+          "start": 49.4892,
+          "end": 50.1502
+        },
+        {
+          "text": "klik",
+          "start": 50.5229,
+          "end": 50.7272
+        },
+        {
+          "text": "tombol",
+          "start": 50.7272,
+          "end": 51.1118
+        },
+        {
+          "text": "hijau",
+          "start": 51.1118,
+          "end": 51.5084
+        },
+        {
+          "text": "Ekspor",
+          "start": 51.5085,
+          "end": 51.9772
+        },
+        {
+          "text": "Excel",
+          "start": 51.9772,
+          "end": 52.4219
+        },
+        {
+          "text": "di",
+          "start": 52.4219,
+          "end": 52.5301
+        },
+        {
+          "text": "kanan",
+          "start": 52.5301,
+          "end": 52.8786
+        },
+        {
+          "text": "atas",
+          "start": 52.8786,
+          "end": 53.2993
+        },
+        {
+          "text": "untuk",
+          "start": 53.2993,
+          "end": 53.732
+        },
+        {
+          "text": "mengunduh",
+          "start": 53.732,
+          "end": 54.0565
+        },
+        {
+          "text": "ringkasan",
+          "start": 54.0565,
+          "end": 54.6815
+        },
+        {
+          "text": "dalam",
+          "start": 54.6815,
+          "end": 55.03
+        },
+        {
+          "text": "format",
+          "start": 55.0301,
+          "end": 55.4267
+        },
+        {
+          "text": "spreadsheet",
+          "start": 55.4267,
+          "end": 56.244
+        }
+      ]
     },
     {
       "id": "wrap",
-      "text": "Simpan file ekspor sesuai kebijakan organisasi.",
-      "start": 31.056,
-      "end": 34.6187,
-      "duration": 3.5627,
-      "pauseAfter": 0.0,
-      "quiz": false,
-      "answer": false
+      "stepLabel": "Selesai · Audit & Rekap Siap",
+      "text": "Ingat, ekspor Excel merangkum kejadian, sedangkan Log Sistem tetap menjadi jejak audit perubahan yang tidak bisa diubah.",
+      "start": 57.506,
+      "end": 66.218,
+      "duration": 8.712,
+      "pauseAfter": 0.8,
+      "words": [
+        {
+          "text": "Ingat",
+          "start": 57.606,
+          "end": 58.0867
+        },
+        {
+          "text": "ekspor",
+          "start": 58.4714,
+          "end": 58.892
+        },
+        {
+          "text": "Excel",
+          "start": 58.892,
+          "end": 59.2767
+        },
+        {
+          "text": "merangkum",
+          "start": 59.2767,
+          "end": 59.7454
+        },
+        {
+          "text": "kejadian",
+          "start": 59.7454,
+          "end": 60.4786
+        },
+        {
+          "text": "sedangkan",
+          "start": 60.8151,
+          "end": 61.332
+        },
+        {
+          "text": "Log",
+          "start": 61.332,
+          "end": 61.5122
+        },
+        {
+          "text": "Sistem",
+          "start": 61.5122,
+          "end": 61.9209
+        },
+        {
+          "text": "tetap",
+          "start": 61.9209,
+          "end": 62.2815
+        },
+        {
+          "text": "menjadi",
+          "start": 62.2815,
+          "end": 62.594
+        },
+        {
+          "text": "jejak",
+          "start": 62.594,
+          "end": 62.9666
+        },
+        {
+          "text": "audit",
+          "start": 62.9666,
+          "end": 63.3392
+        },
+        {
+          "text": "perubahan",
+          "start": 63.3392,
+          "end": 63.88
+        },
+        {
+          "text": "yang",
+          "start": 63.88,
+          "end": 64.0723
+        },
+        {
+          "text": "tidak",
+          "start": 64.0723,
+          "end": 64.3968
+        },
+        {
+          "text": "bisa",
+          "start": 64.3969,
+          "end": 64.7454
+        },
+        {
+          "text": "diubah",
+          "start": 64.7454,
+          "end": 65.3945
+        }
+      ]
     }
   ]
 }

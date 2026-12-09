@@ -1,79 +1,642 @@
 {
-  "provider": "Kokoro-82M local",
-  "voice": "af_heart",
-  "language": "id (eSpeak phonemizer)",
-  "sampleRate": 24000,
-  "duration": 38.6293,
+  "provider": "Microsoft Edge Neural TTS (edge-tts)",
+  "voice": "id-ID-GadisNeural",
+  "rate": "+4%",
+  "language": "id-ID",
+  "sampleRate": 48000,
+  "duration": 65.442,
   "segments": [
     {
       "id": "hook",
-      "text": "Di lapangan? Jika Live Tracking sudah diaktifkan admin, posko bisa melihat posisi unit dan statusmu.",
-      "start": 0.0,
-      "end": 7.2533,
-      "duration": 7.2533,
-      "pauseAfter": 0.38,
-      "quiz": false,
-      "answer": false
+      "stepLabel": "Pengantar",
+      "text": "Sedang bertugas di lapangan? Aktifkan Live Tracking agar posko bisa memantau posisi dan status unitmu secara langsung.",
+      "start": 0.35,
+      "end": 9.854,
+      "duration": 9.504,
+      "pauseAfter": 0.45,
+      "words": [
+        {
+          "text": "Sedang",
+          "start": 0.45,
+          "end": 0.9187
+        },
+        {
+          "text": "bertugas",
+          "start": 0.9187,
+          "end": 1.5798
+        },
+        {
+          "text": "di",
+          "start": 1.5798,
+          "end": 1.724
+        },
+        {
+          "text": "lapangan",
+          "start": 1.724,
+          "end": 2.3971
+        },
+        {
+          "text": "Aktifkan",
+          "start": 3.2005,
+          "end": 3.8015
+        },
+        {
+          "text": "Live",
+          "start": 3.8015,
+          "end": 4.0057
+        },
+        {
+          "text": "Tracking",
+          "start": 4.0057,
+          "end": 4.4985
+        },
+        {
+          "text": "agar",
+          "start": 4.4985,
+          "end": 4.799
+        },
+        {
+          "text": "posko",
+          "start": 4.799,
+          "end": 5.3279
+        },
+        {
+          "text": "bisa",
+          "start": 5.3279,
+          "end": 5.6764
+        },
+        {
+          "text": "memantau",
+          "start": 5.6765,
+          "end": 6.1212
+        },
+        {
+          "text": "posisi",
+          "start": 6.1212,
+          "end": 6.6981
+        },
+        {
+          "text": "dan",
+          "start": 6.6981,
+          "end": 6.9144
+        },
+        {
+          "text": "status",
+          "start": 6.9144,
+          "end": 7.3591
+        },
+        {
+          "text": "unitmu",
+          "start": 7.3591,
+          "end": 7.912
+        },
+        {
+          "text": "secara",
+          "start": 7.912,
+          "end": 8.3688
+        },
+        {
+          "text": "langsung",
+          "start": 8.3688,
+          "end": 9.0298
+        }
+      ]
     },
     {
-      "id": "step-1",
-      "text": "Pastikan assignment dan izin lokasi aktif, lalu pilih unit yang ditugaskan.",
-      "start": 7.6333,
-      "end": 12.8173,
-      "duration": 5.184,
-      "pauseAfter": 0.38,
-      "quiz": false,
-      "answer": false
+      "id": "select-unit",
+      "stepLabel": "Langkah 1 · Pilih Unit",
+      "text": "Buka menu Live Tracking, lalu klik dropdown Unit Penugasan dan pilih unit tugasmu, misalnya TRC-01 Regu A.",
+      "start": 10.304,
+      "end": 19.664,
+      "duration": 9.36,
+      "pauseAfter": 0.4,
+      "words": [
+        {
+          "text": "Buka",
+          "start": 10.404,
+          "end": 10.8247
+        },
+        {
+          "text": "menu",
+          "start": 10.8247,
+          "end": 11.0891
+        },
+        {
+          "text": "Live",
+          "start": 11.0891,
+          "end": 11.3415
+        },
+        {
+          "text": "Tracking",
+          "start": 11.3415,
+          "end": 11.9905
+        },
+        {
+          "text": "lalu",
+          "start": 12.303,
+          "end": 12.6155
+        },
+        {
+          "text": "klik",
+          "start": 12.6155,
+          "end": 12.892
+        },
+        {
+          "text": "dropdown",
+          "start": 12.892,
+          "end": 13.3728
+        },
+        {
+          "text": "Unit",
+          "start": 13.3728,
+          "end": 13.7093
+        },
+        {
+          "text": "Penugasan",
+          "start": 13.7093,
+          "end": 14.3102
+        },
+        {
+          "text": "dan",
+          "start": 14.3102,
+          "end": 14.4785
+        },
+        {
+          "text": "pilih",
+          "start": 14.4785,
+          "end": 14.827
+        },
+        {
+          "text": "unit",
+          "start": 14.8271,
+          "end": 15.1155
+        },
+        {
+          "text": "tugasmu",
+          "start": 15.1155,
+          "end": 15.8127
+        },
+        {
+          "text": "misalnya",
+          "start": 16.1252,
+          "end": 16.666
+        },
+        {
+          "text": "TRC-01",
+          "start": 16.666,
+          "end": 17.9521
+        },
+        {
+          "text": "Regu",
+          "start": 17.9521,
+          "end": 18.3247
+        },
+        {
+          "text": "A",
+          "start": 18.3247,
+          "end": 18.8535
+        }
+      ]
     },
     {
-      "id": "step-2",
-      "text": "Tekan Mulai Tracking, izinkan GPS, dan tunggu posisi pertama terkirim.",
-      "start": 13.1973,
-      "end": 18.488,
-      "duration": 5.2907,
-      "pauseAfter": 0.38,
-      "quiz": false,
-      "answer": false
+      "id": "start-gps",
+      "stepLabel": "Langkah 2 · Mulai & Izin GPS",
+      "text": "Klik tombol hijau Mulai Tracking, lalu tekan Izinkan pada dialog akses GPS agar titik lokasi muncul di peta.",
+      "start": 20.064,
+      "end": 28.704,
+      "duration": 8.64,
+      "pauseAfter": 0.45,
+      "words": [
+        {
+          "text": "Klik",
+          "start": 20.164,
+          "end": 20.4765
+        },
+        {
+          "text": "tombol",
+          "start": 20.4765,
+          "end": 20.8491
+        },
+        {
+          "text": "hijau",
+          "start": 20.8491,
+          "end": 21.2457
+        },
+        {
+          "text": "Mulai",
+          "start": 21.2458,
+          "end": 21.5703
+        },
+        {
+          "text": "Tracking",
+          "start": 21.5703,
+          "end": 22.1953
+        },
+        {
+          "text": "lalu",
+          "start": 22.5678,
+          "end": 22.8803
+        },
+        {
+          "text": "tekan",
+          "start": 22.8803,
+          "end": 23.1808
+        },
+        {
+          "text": "Izinkan",
+          "start": 23.1808,
+          "end": 23.7938
+        },
+        {
+          "text": "pada",
+          "start": 23.7938,
+          "end": 23.9981
+        },
+        {
+          "text": "dialog",
+          "start": 23.9981,
+          "end": 24.3347
+        },
+        {
+          "text": "akses",
+          "start": 24.3347,
+          "end": 24.8996
+        },
+        {
+          "text": "GPS",
+          "start": 24.8996,
+          "end": 25.5606
+        },
+        {
+          "text": "agar",
+          "start": 25.5606,
+          "end": 25.9693
+        },
+        {
+          "text": "titik",
+          "start": 25.9693,
+          "end": 26.3659
+        },
+        {
+          "text": "lokasi",
+          "start": 26.3659,
+          "end": 26.7866
+        },
+        {
+          "text": "muncul",
+          "start": 26.7866,
+          "end": 27.2914
+        },
+        {
+          "text": "di",
+          "start": 27.2914,
+          "end": 27.3996
+        },
+        {
+          "text": "peta",
+          "start": 27.3996,
+          "end": 27.8924
+        }
+      ]
     },
     {
-      "id": "step-3",
-      "text": "Pilih status yang sesuai kondisi. Kirim SOS hanya saat butuh bantuan segera.",
-      "start": 18.868,
-      "end": 24.6067,
-      "duration": 5.7387,
-      "pauseAfter": 0.38,
-      "quiz": false,
-      "answer": false
+      "id": "live-active",
+      "stepLabel": "Langkah 3 · Posisi Aktif",
+      "text": "Saat indikator LIVE menyala hijau, posisi unitmu terus diperbarui otomatis di peta operasional posko.",
+      "start": 29.154,
+      "end": 37.362,
+      "duration": 8.208,
+      "pauseAfter": 0.4,
+      "words": [
+        {
+          "text": "Saat",
+          "start": 29.254,
+          "end": 29.7347
+        },
+        {
+          "text": "indikator",
+          "start": 29.7347,
+          "end": 30.2636
+        },
+        {
+          "text": "LIVE",
+          "start": 30.2636,
+          "end": 30.6002
+        },
+        {
+          "text": "menyala",
+          "start": 30.6002,
+          "end": 30.9487
+        },
+        {
+          "text": "hijau",
+          "start": 30.9487,
+          "end": 31.5977
+        },
+        {
+          "text": "posisi",
+          "start": 31.8983,
+          "end": 32.403
+        },
+        {
+          "text": "unitmu",
+          "start": 32.403,
+          "end": 32.9319
+        },
+        {
+          "text": "terus",
+          "start": 32.9319,
+          "end": 33.3285
+        },
+        {
+          "text": "diperbarui",
+          "start": 33.3285,
+          "end": 33.8573
+        },
+        {
+          "text": "otomatis",
+          "start": 33.8574,
+          "end": 34.7348
+        },
+        {
+          "text": "di",
+          "start": 34.7348,
+          "end": 34.8429
+        },
+        {
+          "text": "peta",
+          "start": 34.843,
+          "end": 35.1314
+        },
+        {
+          "text": "operasional",
+          "start": 35.1314,
+          "end": 35.9367
+        },
+        {
+          "text": "posko",
+          "start": 35.9367,
+          "end": 36.5497
+        }
+      ]
     },
     {
-      "id": "question",
-      "text": "Ganti unit sebelum berhenti?",
-      "start": 24.9867,
-      "end": 27.0133,
-      "duration": 2.0267,
-      "pauseAfter": 1.7,
-      "quiz": true,
-      "answer": false
+      "id": "update-status",
+      "stepLabel": "Langkah 4 · Status & SOS",
+      "text": "Perbarui status unit dari Menuju Lokasi menjadi Di Lokasi. Gunakan tombol merah SOS hanya saat butuh bantuan darurat.",
+      "start": 37.762,
+      "end": 47.65,
+      "duration": 9.888,
+      "pauseAfter": 0.45,
+      "words": [
+        {
+          "text": "Perbarui",
+          "start": 37.8601,
+          "end": 38.5332
+        },
+        {
+          "text": "status",
+          "start": 38.5332,
+          "end": 38.9538
+        },
+        {
+          "text": "unit",
+          "start": 38.9538,
+          "end": 39.3505
+        },
+        {
+          "text": "dari",
+          "start": 39.3505,
+          "end": 39.5668
+        },
+        {
+          "text": "Menuju",
+          "start": 39.5668,
+          "end": 39.9394
+        },
+        {
+          "text": "Lokasi",
+          "start": 39.9394,
+          "end": 40.5163
+        },
+        {
+          "text": "menjadi",
+          "start": 40.5163,
+          "end": 41.1894
+        },
+        {
+          "text": "Di",
+          "start": 41.1894,
+          "end": 41.3697
+        },
+        {
+          "text": "Lokasi",
+          "start": 41.3697,
+          "end": 42.151
+        },
+        {
+          "text": "Gunakan",
+          "start": 42.9563,
+          "end": 43.5572
+        },
+        {
+          "text": "tombol",
+          "start": 43.5572,
+          "end": 43.9177
+        },
+        {
+          "text": "merah",
+          "start": 43.9178,
+          "end": 44.2062
+        },
+        {
+          "text": "SOS",
+          "start": 44.2063,
+          "end": 44.6149
+        },
+        {
+          "text": "hanya",
+          "start": 44.6149,
+          "end": 45.1317
+        },
+        {
+          "text": "saat",
+          "start": 45.1317,
+          "end": 45.4682
+        },
+        {
+          "text": "butuh",
+          "start": 45.4682,
+          "end": 45.8168
+        },
+        {
+          "text": "bantuan",
+          "start": 45.8168,
+          "end": 46.3577
+        },
+        {
+          "text": "darurat",
+          "start": 46.3577,
+          "end": 46.8384
+        }
+      ]
     },
     {
-      "id": "answer",
-      "text": "Hentikan tracking dulu, lalu pilih assignment yang benar.",
-      "start": 28.7133,
-      "end": 32.4253,
-      "duration": 3.712,
-      "pauseAfter": 0.38,
-      "quiz": false,
-      "answer": true
+      "id": "stop-tracking",
+      "stepLabel": "Langkah 5 · Hentikan Sesi",
+      "text": "Setelah tugas selesai atau sebelum berganti unit, klik Hentikan Tracking lalu konfirmasi penghentian sesi.",
+      "start": 48.1,
+      "end": 55.636,
+      "duration": 7.536,
+      "pauseAfter": 0.45,
+      "words": [
+        {
+          "text": "Setelah",
+          "start": 48.2,
+          "end": 48.6807
+        },
+        {
+          "text": "tugas",
+          "start": 48.6807,
+          "end": 49.0173
+        },
+        {
+          "text": "selesai",
+          "start": 49.0173,
+          "end": 49.462
+        },
+        {
+          "text": "atau",
+          "start": 49.462,
+          "end": 49.8226
+        },
+        {
+          "text": "sebelum",
+          "start": 49.8226,
+          "end": 50.2553
+        },
+        {
+          "text": "berganti",
+          "start": 50.2553,
+          "end": 50.724
+        },
+        {
+          "text": "unit",
+          "start": 50.724,
+          "end": 51.1808
+        },
+        {
+          "text": "klik",
+          "start": 51.5293,
+          "end": 51.7577
+        },
+        {
+          "text": "Hentikan",
+          "start": 51.7577,
+          "end": 52.2024
+        },
+        {
+          "text": "Tracking",
+          "start": 52.2024,
+          "end": 52.599
+        },
+        {
+          "text": "lalu",
+          "start": 52.599,
+          "end": 52.9115
+        },
+        {
+          "text": "konfirmasi",
+          "start": 52.9115,
+          "end": 53.5966
+        },
+        {
+          "text": "penghentian",
+          "start": 53.5966,
+          "end": 54.2577
+        },
+        {
+          "text": "sesi",
+          "start": 54.2577,
+          "end": 54.8226
+        }
+      ]
     },
     {
       "id": "wrap",
-      "text": "Setelah tugas selesai, tekan Hentikan Tracking agar lokasimu tidak terus dikirim.",
-      "start": 32.8053,
-      "end": 38.6293,
-      "duration": 5.824,
-      "pauseAfter": 0.0,
-      "quiz": false,
-      "answer": false
+      "stepLabel": "Selesai · Sesi Berakhir",
+      "text": "Status kembali Nonaktif dan pengiriman lokasi berhenti otomatis sehingga privasi perangkat tetap terjaga.",
+      "start": 56.086,
+      "end": 63.742,
+      "duration": 7.656,
+      "pauseAfter": 0.8,
+      "words": [
+        {
+          "text": "Status",
+          "start": 56.186,
+          "end": 56.775
+        },
+        {
+          "text": "kembali",
+          "start": 56.775,
+          "end": 57.1595
+        },
+        {
+          "text": "Nonaktif",
+          "start": 57.1595,
+          "end": 57.8807
+        },
+        {
+          "text": "dan",
+          "start": 57.8807,
+          "end": 58.073
+        },
+        {
+          "text": "pengiriman",
+          "start": 58.073,
+          "end": 58.5538
+        },
+        {
+          "text": "lokasi",
+          "start": 58.5538,
+          "end": 59.0105
+        },
+        {
+          "text": "berhenti",
+          "start": 59.0105,
+          "end": 59.4793
+        },
+        {
+          "text": "otomatis",
+          "start": 59.4793,
+          "end": 60.2845
+        },
+        {
+          "text": "sehingga",
+          "start": 60.2845,
+          "end": 60.8014
+        },
+        {
+          "text": "privasi",
+          "start": 60.8014,
+          "end": 61.2821
+        },
+        {
+          "text": "perangkat",
+          "start": 61.2822,
+          "end": 61.823
+        },
+        {
+          "text": "tetap",
+          "start": 61.823,
+          "end": 62.1836
+        },
+        {
+          "text": "terjaga",
+          "start": 62.1836,
+          "end": 62.9408
+        }
+      ]
     }
   ]
 }

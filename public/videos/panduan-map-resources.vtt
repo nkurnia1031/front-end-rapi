@@ -1,29 +1,29 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:04.809
-Posko dan titik evakuasi sama-sama penting, tapi fungsinya berbeda.
+00:00:00.350 --> 00:00:08.280
+Posko dan Titik Evakuasi punya peran berbeda, jadi keduanya harus dicatat pada menu masing-masing.
 
 2
-00:00:05.009 --> 00:00:11.376
-Di Posko, isi nama, alamat, status, kapasitas, fasilitas, dan kontak koordinator.
+00:00:08.480 --> 00:00:16.794
+Klik menu Kelola di bilah atas, pilih Posko, lalu klik tombol Tambah Posko untuk membuka formulir.
 
 3
-00:00:11.576 --> 00:00:18.071
-Di Titik Evakuasi, catat kapasitas, akses kendaraan, aksesibilitas, serta fasilitas.
+00:00:16.944 --> 00:00:28.018
+Ketik nama Posko Bukit Datuk, isi alamat, kapasitas 120 orang, centang fasilitas Dapur Umum dan Medis, lalu klik Simpan.
 
 4
-00:00:18.271 --> 00:00:22.488
-Bisa pakai satu entri buat dua fungsi?
+00:00:28.218 --> 00:00:38.020
+Selanjutnya buka menu Titik Evakuasi dan klik Tambah Titik. Isi nama Lapangan Merdeka dan kapasitas 300 orang.
 
 5
-00:00:22.488 --> 00:00:27.489
-Buat entri terpisah. Posko dan titik evakuasi punya alur sendiri.
+00:00:38.220 --> 00:00:47.446
+Pilih akses kendaraan Truk dan Ambulans, centang aksesibilitas, lalu klik lokasi di peta untuk mengunci koordinat.
 
 6
-00:00:27.689 --> 00:00:30.493
-Cek lagi alamat peta sebelum simpan.
+00:00:47.646 --> 00:00:55.792
+Saat jumlah pengungsi bertambah, klik ikon Edit pada baris data untuk memperbarui okupansi dan statusnya.
 
 7
-00:00:30.693 --> 00:00:35.387
-Perbarui okupansi dan status setiap kali kondisi lapangan berubah.
+00:00:55.992 --> 00:01:04.306
+Dengan data Posko dan Titik Evakuasi yang terpisah dan selalu diperbarui, keputusan di lapangan jadi lebih cepat.

@@ -1,27 +1,884 @@
 <!doctype html>
-<html lang="id" data-resolution="landscape">
-  <head>
-    <meta charset="utf-8"><meta name="viewport" content="width=1920,height=1080">
-    <script src="assets/vendor/gsap.min.js"></script>
-    <style>
-      * { box-sizing:border-box; } html,body { margin:0;width:1920px;height:1080px;overflow:hidden;background:#F7FAF8; }
-      #root { position:relative;width:1920px;height:1080px;overflow:hidden; }
-    </style>
-  </head>
-  <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="33.261" data-width="1920" data-height="1080">
-      <div id="screen-01" class="clip" data-composition-id="screen-01" data-composition-src="compositions/screen-01.html" data-start="0.000" data-duration="19.553" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:1;"></div><div id="screen-02" class="clip" data-composition-id="screen-02" data-composition-src="compositions/screen-02.html" data-start="19.333" data-duration="13.928" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:2;"></div>
-      <div id="guide-overlays" class="clip" data-composition-id="guide-overlays" data-composition-src="compositions/overlays.html" data-start="0" data-duration="33.261" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:100;"></div>
-      <div id="guide-captions" class="clip" data-composition-id="guide-captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="33.261" data-track-index="2" data-track-kind="captions" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:110;"></div>
-      <audio id="guide-narration" class="clip" data-start="0" data-duration="31.461" data-track-index="3" data-volume="1" src="assets/voice/narration.wav"></audio>
-      <audio id="guide-music" class="clip" data-start="0" data-duration="33.261" data-track-index="4" data-volume="0.043" data-fade-in="0.4" data-fade-out="1.5" src="assets/bgm/track.mp3"></audio>
-    </div>
-    <script>
-      const tl = gsap.timeline({ paused:true });
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1920,height=1080" />
+  <title>Panduan RAPI — Kelola akun anggota dan akses</title>
+  <script src="../../assets/vendor/gsap.min.js"></script>
+  <style>
 
-      window.__timelines = window.__timelines || {};
-      window.__timelines["main"] = tl;
-      tl.seek(0);
-    </script>
-  </body>
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  width: 1920px; height: 1080px;
+  overflow: hidden;
+  background: #0A291E;
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: #132A20;
+  -webkit-font-smoothing: antialiased;
+}
+#root {
+  position: relative;
+  width: 1920px; height: 1080px;
+  overflow: hidden;
+  background: #F7FAF8;
+}
+
+/* Viewport for UI (top 930px — completely clear of bottom caption dock) */
+#stage-viewport {
+  position: absolute;
+  left: 0; top: 0;
+  width: 1920px; height: 930px;
+  overflow: hidden;
+  background: #F7FAF8;
+}
+#camera-stage {
+  position: absolute;
+  left: 0; top: 0;
+  width: 1920px; height: 930px;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+/* RAPI Top Navbar */
+.rapi-nav {
+  position: relative;
+  height: 68px;
+  background: #FFFFFF;
+  border-bottom: 1px solid #E2EBE6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 36px;
+  z-index: 20;
+}
+.rapi-brand {
+  display: flex; align-items: center; gap: 12px;
+}
+.rapi-logo {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0B4F32 0%, #15803D 100%);
+  display: flex; align-items: center; justify-content: center;
+  color: #FFFFFF; font-weight: 800; font-size: 13px; letter-spacing: 0.02em;
+  box-shadow: 0 2px 6px rgba(11,79,50,0.22);
+}
+.rapi-brand-title { font-weight: 800; font-size: 15px; color: #0B4F32; line-height: 1.15; }
+.rapi-brand-sub { font-size: 11px; color: #5B7065; font-weight: 600; }
+.rapi-brand-sep { width: 1px; height: 24px; background: #DDE6E1; margin: 0 6px; }
+.rapi-brand-sys { font-size: 14px; color: #4A6356; font-weight: 500; }
+
+.rapi-nav-links {
+  display: flex; align-items: center; gap: 8px;
+}
+.nav-item {
+  position: relative;
+  padding: 9px 16px;
+  border-radius: 10px;
+  font-size: 14px; font-weight: 600; color: #365043;
+  display: flex; align-items: center; gap: 7px;
+  transition: background 0.15s;
+}
+.nav-item.active {
+  background: #E6F4EC; color: #0B4F32;
+}
+.nav-dropdown {
+  position: absolute;
+  top: 52px; left: 0;
+  width: 220px;
+  background: #FFFFFF;
+  border: 1px solid #D9E5DF;
+  border-radius: 14px;
+  padding: 6px;
+  box-shadow: 0 16px 36px rgba(10,36,24,0.16);
+  opacity: 0; pointer-events: none;
+  transform: translateY(-6px) scale(0.97);
+  z-index: 60;
+}
+.nav-dd-item {
+  padding: 10px 12px;
+  border-radius: 9px;
+  font-size: 13.5px; font-weight: 600; color: #243C31;
+  display: flex; align-items: center; gap: 9px;
+}
+.nav-dd-item.hover { background: #E9F6EF; color: #0B4F32; }
+
+.rapi-nav-right {
+  display: flex; align-items: center; gap: 14px;
+}
+.live-pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 6px 13px; border-radius: 999px;
+  background: #E6F7EE; color: #0E7A45;
+  font-size: 12px; font-weight: 800; letter-spacing: 0.04em;
+}
+.live-dot {
+  width: 8px; height: 8px; border-radius: 50%; background: #16A34A;
+}
+.avatar-chip {
+  display: flex; align-items: center; gap: 10px;
+}
+.avatar-circle {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: #0B4F32; color: #FFFFFF;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 14px;
+}
+.avatar-name { font-size: 13.5px; font-weight: 700; color: #132A20; line-height: 1.15; }
+.avatar-role { font-size: 11.5px; color: #5C7267; }
+
+/* Main Page Body */
+.page-body {
+  padding: 28px 40px;
+  height: 862px;
+  position: relative;
+}
+.page-header {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  margin-bottom: 20px;
+}
+.page-title { font-size: 26px; font-weight: 800; color: #11261C; margin: 0 0 4px 0; letter-spacing: -0.02em; }
+.page-sub { font-size: 14.5px; color: #556C60; margin: 0; }
+.header-actions { display: flex; align-items: center; gap: 12px; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 11px 20px;
+  border-radius: 11px;
+  font-size: 14.5px; font-weight: 700;
+  border: 1px solid transparent;
+  cursor: default;
+  transform-origin: center;
+}
+.btn-primary { background: #0B4F32; color: #FFFFFF; box-shadow: 0 2px 8px rgba(11,79,50,0.22); }
+.btn-outline { background: #FFFFFF; color: #1E3A2C; border-color: #D2E0D9; }
+.btn-danger { background: #DC2626; color: #FFFFFF; box-shadow: 0 2px 8px rgba(220,38,38,0.25); }
+.btn-soft { background: #E9F5EE; color: #0B4F32; border-color: #CBE5D6; }
+.btn-sm { padding: 7px 14px; font-size: 13px; border-radius: 9px; }
+
+/* Toolbar & Filters */
+.toolbar {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 18px;
+}
+.search-input {
+  flex: 1;
+  height: 44px;
+  background: #FFFFFF;
+  border: 1.5px solid #D5E2DB;
+  border-radius: 11px;
+  padding: 0 16px;
+  display: flex; align-items: center; gap: 10px;
+  font-size: 14.5px; color: #183024;
+}
+.filter-select {
+  position: relative;
+  height: 44px;
+  min-width: 170px;
+  background: #FFFFFF;
+  border: 1.5px solid #D5E2DB;
+  border-radius: 11px;
+  padding: 0 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  font-size: 14px; font-weight: 600; color: #243C31;
+}
+
+/* Tables & Cards */
+.card {
+  background: #FFFFFF;
+  border: 1px solid #DFEAE4;
+  border-radius: 16px;
+  box-shadow: 0 2px 10px rgba(12,42,28,0.04);
+}
+.table-wrap { overflow: hidden; }
+.tbl-head, .tbl-row {
+  display: grid;
+  align-items: center;
+  padding: 15px 22px;
+  border-bottom: 1px solid #EDF3EF;
+}
+.tbl-head {
+  background: #F4F9F6;
+  font-size: 12px; font-weight: 800; color: #5C7367;
+  letter-spacing: 0.05em; text-transform: uppercase;
+}
+.tbl-row {
+  background: #FFFFFF;
+  font-size: 14.5px; color: #162E22;
+}
+.tbl-row.highlight { background: #ECFDF5; }
+.tbl-title { font-weight: 700; color: #0F291E; font-size: 15px; }
+.tbl-meta { font-size: 12.5px; color: #647B6F; margin-top: 2px; }
+
+/* Badges */
+.badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 12px; border-radius: 999px;
+  font-size: 12.5px; font-weight: 700;
+  white-space: nowrap;
+}
+.badge-blue { background: #E0F2FE; color: #0369A1; }
+.badge-amber { background: #FEF3C7; color: #B45309; }
+.badge-green { background: #DCFCE7; color: #15803D; }
+.badge-red { background: #FEE2E2; color: #B91C1C; }
+.badge-slate { background: #EEF2F0; color: #475D52; }
+.badge-emerald { background: #D1FAE5; color: #065F46; }
+
+/* Tabs */
+.tabs {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: #EBF3EE;
+  padding: 5px;
+  border-radius: 12px;
+}
+.tab {
+  padding: 9px 18px;
+  border-radius: 9px;
+  font-size: 14px; font-weight: 700; color: #4A6457;
+}
+.tab.active {
+  background: #FFFFFF; color: #0B4F32;
+  box-shadow: 0 2px 6px rgba(10,36,24,0.08);
+}
+
+/* Modal */
+.modal-backdrop {
+  position: absolute; inset: 0;
+  background: rgba(10, 30, 20, 0.56);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none;
+  z-index: 40;
+}
+.modal-card {
+  width: 760px;
+  max-height: 820px;
+  background: #FFFFFF;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 28px 70px rgba(8,28,18,0.32);
+  transform: scale(0.92) translateY(18px);
+  opacity: 0;
+  display: flex; flex-direction: column;
+}
+.modal-header {
+  background: #0B4F32;
+  color: #FFFFFF;
+  padding: 20px 26px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.modal-header-title { font-size: 19px; font-weight: 800; }
+.modal-header-sub { font-size: 12.5px; color: #A7DEC2; margin-top: 2px; }
+.modal-body {
+  padding: 22px 26px;
+  overflow: hidden;
+  position: relative;
+}
+.modal-footer {
+  padding: 16px 26px;
+  border-top: 1px solid #E5EFEA;
+  background: #FAFDFB;
+  display: flex; align-items: center; justify-content: flex-end; gap: 12px;
+}
+
+/* Form Elements */
+.field-label {
+  font-size: 13px; font-weight: 700; color: #243D30;
+  margin-bottom: 6px; display: block;
+}
+.field-req { color: #DC2626; }
+.input-box {
+  height: 44px;
+  background: #FFFFFF;
+  border: 1.5px solid #CFE0D7;
+  border-radius: 10px;
+  padding: 0 14px;
+  display: flex; align-items: center;
+  font-size: 14.5px; color: #12281E;
+  position: relative;
+}
+.textarea-box {
+  min-height: 76px;
+  background: #FFFFFF;
+  border: 1.5px solid #CFE0D7;
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-size: 14px; line-height: 1.45; color: #12281E;
+}
+.input-box.focused, .textarea-box.focused, .search-input.focused, .filter-select.focused {
+  border-color: #0B4F32;
+  box-shadow: 0 0 0 4px rgba(11, 79, 50, 0.16);
+}
+.placeholder { color: #8BA095; }
+.caret {
+  display: inline-block; width: 2px; height: 18px;
+  background: #0B4F32; margin-left: 2px; vertical-align: middle;
+  opacity: 0;
+}
+
+/* Inline Dropdown inside Modal/Form */
+.dd-popup {
+  position: absolute;
+  left: 0; right: 0; top: 48px;
+  background: #FFFFFF;
+  border: 1px solid #CFE0D7;
+  border-radius: 12px;
+  padding: 6px;
+  box-shadow: 0 14px 32px rgba(10,36,24,0.18);
+  opacity: 0; transform: translateY(-6px);
+  z-index: 70;
+}
+.dd-opt {
+  padding: 9px 12px; border-radius: 8px;
+  font-size: 14px; font-weight: 600; color: #223A2E;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.dd-opt.hover { background: #E6F5ED; color: #0B4F32; }
+
+/* Checkbox & Toggle */
+.check-chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 13px; border-radius: 10px;
+  border: 1.5px solid #D3E2DA; background: #FFFFFF;
+  font-size: 13.5px; font-weight: 600; color: #264033;
+}
+.check-chip.checked {
+  border-color: #0B4F32; background: #EAF7F0; color: #0B4F32;
+}
+.check-box {
+  width: 18px; height: 18px; border-radius: 5px;
+  border: 1.5px solid #9CB4A7; display: flex; align-items: center; justify-content: center;
+  font-size: 12px; color: #FFFFFF; background: #FFFFFF;
+}
+.check-chip.checked .check-box { background: #0B4F32; border-color: #0B4F32; }
+
+.toggle {
+  width: 48px; height: 26px; border-radius: 999px;
+  background: #CBD8D1; position: relative; padding: 3px;
+}
+.toggle.on { background: #16A34A; }
+.toggle-knob {
+  width: 20px; height: 20px; border-radius: 50%; background: #FFFFFF;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+.toggle.on .toggle-knob { transform: translateX(22px); }
+
+/* Toast */
+.toast {
+  position: absolute;
+  top: 86px; right: 36px;
+  padding: 14px 22px;
+  border-radius: 14px;
+  background: #0B4F32; color: #FFFFFF;
+  font-size: 14.5px; font-weight: 700;
+  display: flex; align-items: center; gap: 10px;
+  box-shadow: 0 14px 36px rgba(8,36,22,0.28);
+  opacity: 0; transform: translateY(-16px) scale(0.95);
+  z-index: 80;
+}
+
+/* Vector Map Canvas */
+.map-box {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1.5px solid #CFE0D7;
+  background: #E7F2EC;
+}
+
+/* Cursor Layer (never zoomed with camera) */
+#cursor-layer {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  z-index: 100;
+}
+#cursor-el {
+  position: absolute; left: 0; top: 0;
+  width: 38px; height: 38px;
+  transform-origin: 4px 4px;
+  filter: drop-shadow(0 5px 10px rgba(0,0,0,0.32));
+}
+.click-ripple {
+  position: absolute; left: 0; top: 0;
+  width: 56px; height: 56px;
+  margin-left: -28px; margin-top: -28px;
+  border-radius: 50%;
+  border: 4px solid #10B981;
+  background: rgba(207, 255, 66, 0.24);
+  opacity: 0; transform: scale(0.2);
+}
+
+/* Top HUD Step Pill */
+#hud-layer {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  z-index: 120;
+}
+#step-pill {
+  position: absolute;
+  top: 912px; left: 36px;
+  background: #0A291E;
+  border: 1.5px solid rgba(207, 255, 66, 0.65);
+  color: #F2FBF6;
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 13px; font-weight: 700; letter-spacing: 0.01em;
+  display: flex; align-items: center; gap: 8px;
+  box-shadow: 0 6px 18px rgba(6,24,16,0.28);
+}
+#step-pill-dot {
+  width: 8px; height: 8px; border-radius: 50%; background: #CFFF42;
+}
+
+/* Bottom Caption Dock (930px - 1080px, ZERO UI overlap) */
+#caption-dock {
+  position: absolute;
+  left: 0; top: 930px;
+  width: 1920px; height: 150px;
+  background: linear-gradient(180deg, #0C2F23 0%, #082118 100%);
+  border-top: 2px solid #184A38;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0 120px;
+}
+#progress-track {
+  position: absolute; left: 0; top: -2px;
+  width: 1920px; height: 4px;
+  background: rgba(255,255,255,0.12);
+}
+#progress-bar {
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, #34D399 0%, #CFFF42 100%);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+.cap-line {
+  position: absolute;
+  left: 110px; right: 110px;
+  text-align: center;
+  font-size: 32px; font-weight: 700; line-height: 1.32;
+  color: #CFE0D7;
+  letter-spacing: -0.015em;
+  opacity: 0;
+  transform: translateY(8px);
+}
+.cap-w {
+  display: inline-block;
+  padding: 0 3px;
+  color: #C7DBD1;
+  transition: none;
+}
+
+
+  </style>
+</head>
+<body>
+  <div id="root" data-guide-id="members-access" data-duration="60.450">
+    <div id="stage-viewport">
+      <div id="camera-stage">
+
+    <div class="rapi-nav">
+      <div class="rapi-brand">
+        <div class="rapi-logo">RAPI</div>
+        <div>
+          <div class="rapi-brand-title">RAPI KOTA DUMAI</div>
+          <div class="rapi-brand-sub">Wilayah 04.06</div>
+        </div>
+        <div class="rapi-brand-sep"></div>
+        <div class="rapi-brand-sys">Sistem Manajemen Bencana</div>
+      </div>
+      <div class="rapi-nav-links">
+        <div class="nav-item" id="nav-dashboard">Dashboard</div>
+        <div class="nav-item" id="nav-panduan">Panduan</div>
+        <div class="nav-item" id="nav-tentang">Tentang</div>
+        <div class="nav-item" id="nav-menu">Menu ▾</div>
+        <div class="nav-item active" id="nav-kelola">
+          Kelola ▾
+          <div class="nav-dropdown" id="kelola-dropdown">
+            <div class="nav-dd-item" id="dd-kejadian">⚠️ Kejadian</div>
+            <div class="nav-dd-item" id="dd-posko">🏕️ Posko</div>
+            <div class="nav-dd-item" id="dd-evakuasi">📍 Titik Evakuasi</div>
+            <div class="nav-dd-item" id="dd-marker">📌 Marker Kustom</div>
+            <div class="nav-dd-item" id="dd-anggota">👥 Pengguna</div>
+            <div class="nav-dd-item" id="dd-logs">📄 Log Sistem</div>
+          </div>
+        </div>
+      </div>
+      <div class="rapi-nav-right">
+        <div class="live-pill" id="nav-live-pill"><span class="live-dot"></span>LIVE</div>
+        <div class="avatar-chip">
+          <div class="avatar-circle">A</div>
+          <div>
+            <div class="avatar-name">Administrator</div>
+            <div class="avatar-role">Administrator</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="page-body">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Pengguna & Akses</h1>
+          <p class="page-sub">Kelola akun anggota, periksa status aktif, dan berikan role sesuai tanggung jawab.</p>
+        </div>
+        <div class="header-actions">
+          <div class="btn btn-primary" id="btn-add-user">+ Tambah Pengguna</div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-input" id="box-usearch"><span>🔍</span><span id="txt-usearch" class="placeholder" data-placeholder="Cari nama, email, atau ID anggota...">Cari nama, email, atau ID anggota...</span><span class="caret" id="car-usearch"></span></div>
+        <div class="filter-select"><span>Semua Role</span><span>▾</span></div>
+        <div class="filter-select"><span>Semua Status</span><span>▾</span></div>
+      </div>
+
+      <div class="card table-wrap">
+        <div class="tbl-head" style="grid-template-columns: 1.8fr 1.8fr 1fr 0.9fr 110px;">
+          <div>NAMA PENGGUNA</div><div>EMAIL</div><div>ROLE</div><div>STATUS</div><div>AKSI</div>
+        </div>
+        <div class="tbl-row highlight" id="user-new-row" style="grid-template-columns: 1.8fr 1.8fr 1fr 0.9fr 110px; height:0; padding-top:0; padding-bottom:0; opacity:0; overflow:hidden;">
+          <div><div class="tbl-title">Siti Rahma</div><div class="tbl-meta">ID: RAPI-0412</div></div>
+          <div>siti@rapidumai.id</div>
+          <div><span class="badge badge-blue">Anggota</span></div>
+          <div><span class="badge badge-green">Aktif</span></div>
+          <div><div class="btn btn-soft btn-sm" id="btn-edit-user">✎ Edit</div></div>
+        </div>
+        <div class="tbl-row" id="user-budi" style="grid-template-columns: 1.8fr 1.8fr 1fr 0.9fr 110px;">
+          <div><div class="tbl-title">Budi Santoso</div><div class="tbl-meta">ID: RAPI-0406</div></div>
+          <div>budi@rapidumai.id</div>
+          <div><span class="badge badge-blue">Anggota</span></div>
+          <div><span class="badge badge-green">Aktif</span></div>
+          <div><div class="btn btn-outline btn-sm">✎ Edit</div></div>
+        </div>
+        <div class="tbl-row" id="user-admin" style="grid-template-columns: 1.8fr 1.8fr 1fr 0.9fr 110px;">
+          <div><div class="tbl-title">Nanda Kurniawan</div><div class="tbl-meta">ID: RAPI-0001</div></div>
+          <div>admin@rapidumai.id</div>
+          <div><span class="badge badge-emerald">Administrator</span></div>
+          <div><span class="badge badge-green">Aktif</span></div>
+          <div><div class="btn btn-outline btn-sm">✎ Edit</div></div>
+        </div>
+      </div>
+
+      <!-- Modal Tambah Pengguna -->
+      <div class="modal-backdrop" id="user-modal-bg">
+        <div class="modal-card" id="user-modal-card" style="width:580px;">
+          <div class="modal-header"><div class="modal-header-title">👤 Tambah Pengguna Baru</div></div>
+          <div class="modal-body" style="display:flex;flex-direction:column;gap:14px;">
+            <div><label class="field-label">Nama Lengkap</label><div class="input-box" id="box-unm"><span id="txt-unm" class="placeholder" data-placeholder="Nama lengkap...">Nama lengkap...</span><span class="caret" id="car-unm"></span></div></div>
+            <div><label class="field-label">Alamat Email</label><div class="input-box" id="box-uem"><span id="txt-uem" class="placeholder" data-placeholder="nama@rapidumai.id">nama@rapidumai.id</span><span class="caret" id="car-uem"></span></div></div>
+            <div style="position:relative;">
+              <label class="field-label">Role Akses</label>
+              <div class="input-box" id="box-urole" style="justify-content:space-between;"><span id="txt-urole">Pilih role...</span><span>▾</span></div>
+              <div class="dd-popup" id="dd-urole">
+                <div class="dd-opt hover" id="opt-anggota"><span>👤 Anggota (Petugas Lapangan)</span><span>✓</span></div>
+                <div class="dd-opt"><span>🛡 Administrator (Pengelola Sistem)</span></div>
+              </div>
+            </div>
+            <div><label class="field-label">Kata Sandi Sementara</label><div class="input-box" id="box-upw"><span id="txt-upw" class="placeholder" data-placeholder="••••••••">••••••••</span><span class="caret" id="car-upw"></span></div></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;background:#F4F9F6;padding:10px 14px;border-radius:10px;">
+              <span style="font-weight:700;font-size:13.5px;">Status Akun Aktif</span>
+              <div class="toggle" id="user-toggle"><div class="toggle-knob"></div></div>
+            </div>
+          </div>
+          <div class="modal-footer"><div class="btn btn-primary" id="btn-save-user">✓ Simpan Pengguna</div></div>
+        </div>
+      </div>
+
+      <div class="toast" id="toast-user">✓ Akun Siti Rahma (Anggota) berhasil dibuat</div>
+    </div>
+    
+      </div>
+    </div>
+
+    <div id="cursor-layer">
+      <div id="click-ripple" class="click-ripple"></div>
+      <div id="cursor-el">
+        <svg viewBox="0 0 36 36" width="38" height="38" fill="none">
+          <path d="M5 3L5 29L12.5 22L17.8 33L21.8 31.1L16.6 20.3L26.5 20.3L5 3Z" fill="#0B1F16" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <div id="hud-layer">
+      <div id="step-pill"><span id="step-pill-dot"></span><span id="step-pill-text">Pengantar</span></div>
+      <div id="caption-dock">
+        <div id="progress-track"><div id="progress-bar"></div></div>
+<div id="cap-00" class="cap-line"><span id="cap-00-w-00" class="cap-w">Pengaturan</span> <span id="cap-00-w-01" class="cap-w">hak</span> <span id="cap-00-w-02" class="cap-w">akses</span> <span id="cap-00-w-03" class="cap-w">yang</span> <span id="cap-00-w-04" class="cap-w">rapi</span> <span id="cap-00-w-05" class="cap-w">menjaga</span> <span id="cap-00-w-06" class="cap-w">data</span> <span id="cap-00-w-07" class="cap-w">kejadian</span> <span id="cap-00-w-08" class="cap-w">tetap</span> <span id="cap-00-w-09" class="cap-w">aman</span> <span id="cap-00-w-10" class="cap-w">dan</span> <span id="cap-00-w-11" class="cap-w">tanggung</span> <span id="cap-00-w-12" class="cap-w">jawab</span> <span id="cap-00-w-13" class="cap-w">tim</span> <span id="cap-00-w-14" class="cap-w">selalu</span> <span id="cap-00-w-15" class="cap-w">jelas</span></div>
+<div id="cap-01" class="cap-line"><span id="cap-01-w-00" class="cap-w">Di</span> <span id="cap-01-w-01" class="cap-w">halaman</span> <span id="cap-01-w-02" class="cap-w">Pengguna</span> <span id="cap-01-w-03" class="cap-w">ketik</span> <span id="cap-01-w-04" class="cap-w">nama</span> <span id="cap-01-w-05" class="cap-w">atau</span> <span id="cap-01-w-06" class="cap-w">email</span> <span id="cap-01-w-07" class="cap-w">pada</span> <span id="cap-01-w-08" class="cap-w">kotak</span> <span id="cap-01-w-09" class="cap-w">pencarian</span> <span id="cap-01-w-10" class="cap-w">untuk</span> <span id="cap-01-w-11" class="cap-w">memeriksa</span> <span id="cap-01-w-12" class="cap-w">role</span> <span id="cap-01-w-13" class="cap-w">serta</span> <span id="cap-01-w-14" class="cap-w">status</span> <span id="cap-01-w-15" class="cap-w">aktif</span> <span id="cap-01-w-16" class="cap-w">akun</span></div>
+<div id="cap-02" class="cap-line"><span id="cap-02-w-00" class="cap-w">Untuk</span> <span id="cap-02-w-01" class="cap-w">mendaftarkan</span> <span id="cap-02-w-02" class="cap-w">anggota</span> <span id="cap-02-w-03" class="cap-w">baru</span> <span id="cap-02-w-04" class="cap-w">klik</span> <span id="cap-02-w-05" class="cap-w">tombol</span> <span id="cap-02-w-06" class="cap-w">hijau</span> <span id="cap-02-w-07" class="cap-w">Tambah</span> <span id="cap-02-w-08" class="cap-w">Pengguna</span> <span id="cap-02-w-09" class="cap-w">di</span> <span id="cap-02-w-10" class="cap-w">kanan</span> <span id="cap-02-w-11" class="cap-w">atas</span> <span id="cap-02-w-12" class="cap-w">hingga</span> <span id="cap-02-w-13" class="cap-w">modal</span> <span id="cap-02-w-14" class="cap-w">terbuka</span></div>
+<div id="cap-03" class="cap-line"><span id="cap-03-w-00" class="cap-w">Ketik</span> <span id="cap-03-w-01" class="cap-w">nama</span> <span id="cap-03-w-02" class="cap-w">lengkap</span> <span id="cap-03-w-03" class="cap-w">Siti</span> <span id="cap-03-w-04" class="cap-w">Rahma</span> <span id="cap-03-w-05" class="cap-w">dan</span> <span id="cap-03-w-06" class="cap-w">alamat</span> <span id="cap-03-w-07" class="cap-w">emailnya</span> <span id="cap-03-w-08" class="cap-w">lalu</span> <span id="cap-03-w-09" class="cap-w">buka</span> <span id="cap-03-w-10" class="cap-w">dropdown</span> <span id="cap-03-w-11" class="cap-w">Role</span> <span id="cap-03-w-12" class="cap-w">untuk</span> <span id="cap-03-w-13" class="cap-w">memilih</span> <span id="cap-03-w-14" class="cap-w">peran</span> <span id="cap-03-w-15" class="cap-w">yang</span> <span id="cap-03-w-16" class="cap-w">sesuai</span></div>
+<div id="cap-04" class="cap-line"><span id="cap-04-w-00" class="cap-w">Pilih</span> <span id="cap-04-w-01" class="cap-w">role</span> <span id="cap-04-w-02" class="cap-w">Anggota</span> <span id="cap-04-w-03" class="cap-w">untuk</span> <span id="cap-04-w-04" class="cap-w">petugas</span> <span id="cap-04-w-05" class="cap-w">lapangan</span> <span id="cap-04-w-06" class="cap-w">karena</span> <span id="cap-04-w-07" class="cap-w">role</span> <span id="cap-04-w-08" class="cap-w">Administrator</span> <span id="cap-04-w-09" class="cap-w">hanya</span> <span id="cap-04-w-10" class="cap-w">diberikan</span> <span id="cap-04-w-11" class="cap-w">kepada</span> <span id="cap-04-w-12" class="cap-w">pengelola</span> <span id="cap-04-w-13" class="cap-w">sistem</span></div>
+<div id="cap-05" class="cap-line"><span id="cap-05-w-00" class="cap-w">Isi</span> <span id="cap-05-w-01" class="cap-w">kata</span> <span id="cap-05-w-02" class="cap-w">sandi</span> <span id="cap-05-w-03" class="cap-w">nyalakan</span> <span id="cap-05-w-04" class="cap-w">status</span> <span id="cap-05-w-05" class="cap-w">Aktif</span> <span id="cap-05-w-06" class="cap-w">lalu</span> <span id="cap-05-w-07" class="cap-w">klik</span> <span id="cap-05-w-08" class="cap-w">Simpan</span> <span id="cap-05-w-09" class="cap-w">Pengguna</span> <span id="cap-05-w-10" class="cap-w">Gunakan</span> <span id="cap-05-w-11" class="cap-w">ikon</span> <span id="cap-05-w-12" class="cap-w">Edit</span> <span id="cap-05-w-13" class="cap-w">kapan</span> <span id="cap-05-w-14" class="cap-w">saja</span> <span id="cap-05-w-15" class="cap-w">jika</span> <span id="cap-05-w-16" class="cap-w">peran</span> <span id="cap-05-w-17" class="cap-w">berubah</span></div>
+<div id="cap-06" class="cap-line"><span id="cap-06-w-00" class="cap-w">Akun</span> <span id="cap-06-w-01" class="cap-w">baru</span> <span id="cap-06-w-02" class="cap-w">langsung</span> <span id="cap-06-w-03" class="cap-w">aktif</span> <span id="cap-06-w-04" class="cap-w">di</span> <span id="cap-06-w-05" class="cap-w">daftar</span> <span id="cap-06-w-06" class="cap-w">pengguna</span> <span id="cap-06-w-07" class="cap-w">dengan</span> <span id="cap-06-w-08" class="cap-w">hak</span> <span id="cap-06-w-09" class="cap-w">akses</span> <span id="cap-06-w-10" class="cap-w">yang</span> <span id="cap-06-w-11" class="cap-w">aman</span> <span id="cap-06-w-12" class="cap-w">dan</span> <span id="cap-06-w-13" class="cap-w">terkontrol</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+
+function moveCursor(tl, x, y, at, dur = 0.55) {
+  tl.to("#cursor-el", { x, y, duration: dur, ease: "power2.inOut" }, at);
+}
+
+function clickAt(tl, x, y, targetSel, at) {
+  tl.to("#cursor-el", { scale: 0.84, duration: 0.08, ease: "power2.in" }, at);
+  tl.to("#cursor-el", { scale: 1, duration: 0.14, ease: "back.out(2)" }, at + 0.08);
+  tl.set("#click-ripple", { x, y, scale: 0.25, opacity: 0.95 }, at);
+  tl.to("#click-ripple", { scale: 1.65, opacity: 0, duration: 0.42, ease: "power2.out" }, at);
+  if (targetSel) {
+    tl.to(targetSel, { scale: 0.96, duration: 0.08, ease: "power2.in" }, at);
+    tl.to(targetSel, { scale: 1, duration: 0.14, ease: "back.out(1.8)" }, at + 0.08);
+  }
+}
+
+function camTo(tl, scale, x, y, at, dur = 0.75) {
+  tl.to("#camera-stage", { scale, x, y, duration: dur, ease: "power2.inOut" }, at);
+}
+
+function typeText(tl, boxSel, textSel, caretSel, fullText, at, dur = 1.2) {
+  const obj = { n: 0 };
+  const el = document.querySelector(textSel);
+  const box = boxSel ? document.querySelector(boxSel) : null;
+  const caret = caretSel ? document.querySelector(caretSel) : null;
+  const placeholder = el ? el.dataset.placeholder || "" : "";
+  tl.call(() => {
+    if (box) box.classList.add("focused");
+    if (caret) caret.style.opacity = "1";
+  }, null, at);
+  tl.to(obj, {
+    n: fullText.length,
+    duration: dur,
+    ease: "none",
+    onUpdate: () => {
+      const k = Math.round(obj.n);
+      if (el) {
+        if (k === 0 && placeholder) {
+          el.textContent = placeholder;
+          el.classList.add("placeholder");
+        } else {
+          el.textContent = fullText.slice(0, k);
+          el.classList.remove("placeholder");
+        }
+      }
+    }
+  }, at);
+  tl.call(() => {
+    if (box) box.classList.remove("focused");
+    if (caret) caret.style.opacity = "0";
+  }, null, at + dur + 0.18);
+}
+
+function openModal(tl, backdropSel, cardSel, at) {
+  tl.to(backdropSel, { opacity: 1, duration: 0.28, ease: "power2.out" }, at);
+  tl.to(cardSel, { opacity: 1, scale: 1, y: 0, duration: 0.36, ease: "back.out(1.3)" }, at + 0.04);
+}
+
+function closeModal(tl, backdropSel, cardSel, at) {
+  tl.to(cardSel, { opacity: 0, scale: 0.94, y: 14, duration: 0.24, ease: "power2.in" }, at);
+  tl.to(backdropSel, { opacity: 0, duration: 0.24, ease: "power2.in" }, at + 0.04);
+}
+
+function showToast(tl, sel, at, hold = 2.6) {
+  tl.to(sel, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(1.5)" }, at);
+  tl.to(sel, { opacity: 0, y: -12, duration: 0.28, ease: "power2.in" }, at + hold);
+}
+
+function setStepLabel(tl, label, at) {
+  tl.call(() => {
+    const el = document.getElementById("step-pill-text");
+    if (el) el.textContent = label;
+  }, null, at);
+}
+
+    const tl = gsap.timeline({ paused: true });
+    gsap.set("#cursor-el", { x: 960, y: 460 });
+    const SEGS = {"hook": {"start": 0.35, "end": 7.622, "duration": 7.272}, "search-user": {"start": 8.072, "end": 16.304, "duration": 8.232}, "open-create": {"start": 16.704, "end": 24.24, "duration": 7.536}, "fill-user": {"start": 24.64, "end": 32.632, "duration": 7.992}, "least-privilege": {"start": 33.082, "end": 41.026, "duration": 7.944}, "save-edit": {"start": 41.476, "end": 52.036, "duration": 10.56}, "wrap": {"start": 52.486, "end": 58.75, "duration": 6.264}};
+
+tl.fromTo("#progress-bar", { scaleX: 0 }, { scaleX: 1, duration: 60.450, ease: "none" }, 0);
+tl.to("#cap-00-w-00", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 0.448);tl.to("#cap-00-w-00", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 1.133);
+tl.to("#cap-00-w-01", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 1.133);tl.to("#cap-00-w-01", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 1.337);
+tl.to("#cap-00-w-02", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 1.337);tl.to("#cap-00-w-02", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 1.806);
+tl.to("#cap-00-w-03", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 1.806);tl.to("#cap-00-w-03", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 1.927);
+tl.to("#cap-00-w-04", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 1.927);tl.to("#cap-00-w-04", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 2.275);
+tl.to("#cap-00-w-05", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 2.275);tl.to("#cap-00-w-05", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 2.720);
+tl.to("#cap-00-w-06", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 2.720);tl.to("#cap-00-w-06", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 3.080);
+tl.to("#cap-00-w-07", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 3.080);tl.to("#cap-00-w-07", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 3.609);
+tl.to("#cap-00-w-08", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 3.609);tl.to("#cap-00-w-08", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 3.886);
+tl.to("#cap-00-w-09", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 3.886);tl.to("#cap-00-w-09", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 4.426);
+tl.to("#cap-00-w-10", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 4.426);tl.to("#cap-00-w-10", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 4.667);
+tl.to("#cap-00-w-11", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 4.667);tl.to("#cap-00-w-11", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 5.088);
+tl.to("#cap-00-w-12", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 5.088);tl.to("#cap-00-w-12", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 5.412);
+tl.to("#cap-00-w-13", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 5.412);tl.to("#cap-00-w-13", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 5.713);
+tl.to("#cap-00-w-14", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 5.713);tl.to("#cap-00-w-14", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 6.121);
+tl.to("#cap-00-w-15", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 6.121);tl.to("#cap-00-w-15", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 6.818);
+tl.fromTo("#cap-00", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 0.300);tl.to("#cap-00", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 7.842);
+setStepLabel(tl, "Pengantar", 0.300);
+tl.to("#cap-01-w-00", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 8.172);tl.to("#cap-01-w-00", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 8.364);
+tl.to("#cap-01-w-01", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 8.364);tl.to("#cap-01-w-01", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 8.749);
+tl.to("#cap-01-w-02", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 8.749);tl.to("#cap-01-w-02", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 9.362);
+tl.to("#cap-01-w-03", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 9.698);tl.to("#cap-01-w-03", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 10.023);
+tl.to("#cap-01-w-04", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 10.023);tl.to("#cap-01-w-04", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 10.348);
+tl.to("#cap-01-w-05", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 10.348);tl.to("#cap-01-w-05", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 10.636);
+tl.to("#cap-01-w-06", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 10.636);tl.to("#cap-01-w-06", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 11.069);
+tl.to("#cap-01-w-07", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 11.069);tl.to("#cap-01-w-07", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 11.321);
+tl.to("#cap-01-w-08", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 11.321);tl.to("#cap-01-w-08", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 11.658);
+tl.to("#cap-01-w-09", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 11.658);tl.to("#cap-01-w-09", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 12.198);
+tl.to("#cap-01-w-10", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 12.198);tl.to("#cap-01-w-10", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 12.631);
+tl.to("#cap-01-w-11", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 12.631);tl.to("#cap-01-w-11", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 13.088);
+tl.to("#cap-01-w-12", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 13.088);tl.to("#cap-01-w-12", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 13.424);
+tl.to("#cap-01-w-13", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 13.424);tl.to("#cap-01-w-13", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 13.797);
+tl.to("#cap-01-w-14", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 13.797);tl.to("#cap-01-w-14", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 14.302);
+tl.to("#cap-01-w-15", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 14.302);tl.to("#cap-01-w-15", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 14.855);
+tl.to("#cap-01-w-16", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 14.855);tl.to("#cap-01-w-16", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 15.492);
+tl.fromTo("#cap-01", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 8.022);tl.to("#cap-01", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 16.524);
+setStepLabel(tl, "Langkah 1 · Cari Akun", 8.022);
+tl.to("#cap-02-w-00", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 16.804);tl.to("#cap-02-w-00", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 17.225);
+tl.to("#cap-02-w-01", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 17.225);tl.to("#cap-02-w-01", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 17.838);
+tl.to("#cap-02-w-02", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 17.838);tl.to("#cap-02-w-02", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 18.306);
+tl.to("#cap-02-w-03", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 18.306);tl.to("#cap-02-w-03", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 18.787);
+tl.to("#cap-02-w-04", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 19.148);tl.to("#cap-02-w-04", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 19.340);
+tl.to("#cap-02-w-05", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 19.340);tl.to("#cap-02-w-05", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 19.701);
+tl.to("#cap-02-w-06", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 19.701);tl.to("#cap-02-w-06", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 20.109);
+tl.to("#cap-02-w-07", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 20.109);tl.to("#cap-02-w-07", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 20.470);
+tl.to("#cap-02-w-08", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 20.470);tl.to("#cap-02-w-08", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 20.963);
+tl.to("#cap-02-w-09", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 20.963);tl.to("#cap-02-w-09", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 21.107);
+tl.to("#cap-02-w-10", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 21.107);tl.to("#cap-02-w-10", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 21.527);
+tl.to("#cap-02-w-11", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 21.527);tl.to("#cap-02-w-11", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 21.936);
+tl.to("#cap-02-w-12", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 21.936);tl.to("#cap-02-w-12", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 22.297);
+tl.to("#cap-02-w-13", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 22.297);tl.to("#cap-02-w-13", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 22.718);
+tl.to("#cap-02-w-14", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 22.718);tl.to("#cap-02-w-14", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 23.427);
+tl.fromTo("#cap-02", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 16.654);tl.to("#cap-02", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 24.460);
+setStepLabel(tl, "Langkah 2 · Tambah Akun", 16.654);
+tl.to("#cap-03-w-00", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 24.740);tl.to("#cap-03-w-00", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 25.149);
+tl.to("#cap-03-w-01", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 25.149);tl.to("#cap-03-w-01", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 25.389);
+tl.to("#cap-03-w-02", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 25.389);tl.to("#cap-03-w-02", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 25.726);
+tl.to("#cap-03-w-03", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 25.726);tl.to("#cap-03-w-03", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 26.050);
+tl.to("#cap-03-w-04", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 26.050);tl.to("#cap-03-w-04", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 26.399);
+tl.to("#cap-03-w-05", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 26.399);tl.to("#cap-03-w-05", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 26.579);
+tl.to("#cap-03-w-06", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 26.579);tl.to("#cap-03-w-06", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 27.024);
+tl.to("#cap-03-w-07", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 27.024);tl.to("#cap-03-w-07", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 27.961);
+tl.to("#cap-03-w-08", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 28.310);tl.to("#cap-03-w-08", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 28.622);
+tl.to("#cap-03-w-09", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 28.622);tl.to("#cap-03-w-09", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 28.923);
+tl.to("#cap-03-w-10", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 28.923);tl.to("#cap-03-w-10", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 29.500);
+tl.to("#cap-03-w-11", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 29.500);tl.to("#cap-03-w-11", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 29.872);
+tl.to("#cap-03-w-12", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 29.872);tl.to("#cap-03-w-12", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 30.317);
+tl.to("#cap-03-w-13", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 30.317);tl.to("#cap-03-w-13", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 30.617);
+tl.to("#cap-03-w-14", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 30.617);tl.to("#cap-03-w-14", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 30.954);
+tl.to("#cap-03-w-15", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 30.954);tl.to("#cap-03-w-15", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 31.098);
+tl.to("#cap-03-w-16", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 31.098);tl.to("#cap-03-w-16", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 31.807);
+tl.fromTo("#cap-03", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 24.590);tl.to("#cap-03", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 32.852);
+setStepLabel(tl, "Langkah 3 · Isi Data & Role", 24.590);
+tl.to("#cap-04-w-00", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 33.182);tl.to("#cap-04-w-00", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 33.591);
+tl.to("#cap-04-w-01", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 33.591);tl.to("#cap-04-w-01", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 33.831);
+tl.to("#cap-04-w-02", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 33.831);tl.to("#cap-04-w-02", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 34.324);
+tl.to("#cap-04-w-03", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 34.324);tl.to("#cap-04-w-03", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 34.660);
+tl.to("#cap-04-w-04", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 34.660);tl.to("#cap-04-w-04", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 35.069);
+tl.to("#cap-04-w-05", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 35.069);tl.to("#cap-04-w-05", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 35.742);
+tl.to("#cap-04-w-06", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 36.091);tl.to("#cap-04-w-06", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 36.511);
+tl.to("#cap-04-w-07", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 36.511);tl.to("#cap-04-w-07", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 36.812);
+tl.to("#cap-04-w-08", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 36.812);tl.to("#cap-04-w-08", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 37.701);
+tl.to("#cap-04-w-09", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 37.701);tl.to("#cap-04-w-09", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 38.122);
+tl.to("#cap-04-w-10", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 38.122);tl.to("#cap-04-w-10", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 38.675);
+tl.to("#cap-04-w-11", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 38.675);tl.to("#cap-04-w-11", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 39.047);
+tl.to("#cap-04-w-12", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 39.047);tl.to("#cap-04-w-12", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 39.564);
+tl.to("#cap-04-w-13", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 39.564);tl.to("#cap-04-w-13", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 40.225);
+tl.fromTo("#cap-04", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 33.032);tl.to("#cap-04", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 41.246);
+setStepLabel(tl, "Langkah 4 · Akses Minimum", 33.032);
+tl.to("#cap-05-w-00", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 41.576);tl.to("#cap-05-w-00", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 41.889);
+tl.to("#cap-05-w-01", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 41.889);tl.to("#cap-05-w-01", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 42.189);
+tl.to("#cap-05-w-02", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 42.189);tl.to("#cap-05-w-02", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 42.754);
+tl.to("#cap-05-w-03", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 43.102);tl.to("#cap-05-w-03", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 43.619);
+tl.to("#cap-05-w-04", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 43.619);tl.to("#cap-05-w-04", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 44.100);
+tl.to("#cap-05-w-05", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 44.100);tl.to("#cap-05-w-05", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 44.773);
+tl.to("#cap-05-w-06", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 45.050);tl.to("#cap-05-w-06", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 45.362);
+tl.to("#cap-05-w-07", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 45.362);tl.to("#cap-05-w-07", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 45.663);
+tl.to("#cap-05-w-08", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 45.663);tl.to("#cap-05-w-08", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 46.191);
+tl.to("#cap-05-w-09", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 46.191);tl.to("#cap-05-w-09", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 46.877);
+tl.to("#cap-05-w-10", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 47.680);tl.to("#cap-05-w-10", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 48.233);
+tl.to("#cap-05-w-11", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 48.233);tl.to("#cap-05-w-11", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 48.593);
+tl.to("#cap-05-w-12", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 48.593);tl.to("#cap-05-w-12", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 48.954);
+tl.to("#cap-05-w-13", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 48.954);tl.to("#cap-05-w-13", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 49.315);
+tl.to("#cap-05-w-14", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 49.315);tl.to("#cap-05-w-14", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 49.891);
+tl.to("#cap-05-w-15", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 49.891);tl.to("#cap-05-w-15", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 50.276);
+tl.to("#cap-05-w-16", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 50.276);tl.to("#cap-05-w-16", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 50.624);
+tl.to("#cap-05-w-17", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 50.624);tl.to("#cap-05-w-17", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 51.225);
+tl.fromTo("#cap-05", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 41.426);tl.to("#cap-05", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 52.256);
+setStepLabel(tl, "Langkah 5 · Simpan & Kelola", 41.426);
+tl.to("#cap-06-w-00", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 52.586);tl.to("#cap-06-w-00", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 53.031);
+tl.to("#cap-06-w-01", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 53.031);tl.to("#cap-06-w-01", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 53.247);
+tl.to("#cap-06-w-02", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 53.247);tl.to("#cap-06-w-02", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 53.608);
+tl.to("#cap-06-w-03", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 53.608);tl.to("#cap-06-w-03", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 54.100);
+tl.to("#cap-06-w-04", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 54.100);tl.to("#cap-06-w-04", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 54.209);
+tl.to("#cap-06-w-05", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 54.209);tl.to("#cap-06-w-05", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 54.605);
+tl.to("#cap-06-w-06", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 54.605);tl.to("#cap-06-w-06", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 55.170);
+tl.to("#cap-06-w-07", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 55.170);tl.to("#cap-06-w-07", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 55.507);
+tl.to("#cap-06-w-08", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 55.507);tl.to("#cap-06-w-08", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 55.759);
+tl.to("#cap-06-w-09", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 55.759);tl.to("#cap-06-w-09", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 56.312);
+tl.to("#cap-06-w-10", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 56.312);tl.to("#cap-06-w-10", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 56.444);
+tl.to("#cap-06-w-11", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 56.444);tl.to("#cap-06-w-11", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 56.925);
+tl.to("#cap-06-w-12", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 56.925);tl.to("#cap-06-w-12", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 57.165);
+tl.to("#cap-06-w-13", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 57.165);tl.to("#cap-06-w-13", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 57.935);
+tl.fromTo("#cap-06", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 52.436);tl.to("#cap-06", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 58.970);
+setStepLabel(tl, "Selesai · Akses Terkontrol", 52.436);
+
+
+    const s1 = SEGS["search-user"].start;
+    const s2 = SEGS["open-create"].start;
+    const s3 = SEGS["fill-user"].start;
+    const s4 = SEGS["least-privilege"].start;
+    const s5 = SEGS["save-edit"].start;
+    const s6 = SEGS["wrap"].start;
+
+    // Step 1: Search Budi
+    moveCursor(tl, 320, 215, s1 + 0.15, 0.5);
+    clickAt(tl, 320, 215, "#box-usearch", s1 + 0.7);
+    typeText(tl, "#box-usearch", "#txt-usearch", "#car-usearch", "budi", s1 + 0.78, 0.85);
+    tl.to("#user-admin", { opacity: 0.18, duration: 0.35 }, s1 + 1.35);
+    tl.call(() => { document.getElementById("user-budi").classList.add("highlight"); }, null, s1 + 1.4);
+
+    // Step 2: Click Tambah Pengguna
+    tl.to("#user-admin", { opacity: 1, duration: 0.3 }, s2);
+    tl.call(() => { document.getElementById("user-budi").classList.remove("highlight"); }, null, s2);
+    moveCursor(tl, 1770, 128, s2 + 0.15, 0.55);
+    camTo(tl, 1.12, -190, -8, s2 + 0.2, 0.6);
+    clickAt(tl, 1770, 128, "#btn-add-user", s2 + 0.82);
+    camTo(tl, 1.04, -38, -14, s2 + 0.9, 0.55);
+    openModal(tl, "#user-modal-bg", "#user-modal-card", s2 + 0.92);
+
+    // Step 3: Fill Name & Email, open Role dropdown
+    typeText(tl, "#box-unm", "#txt-unm", "#car-unm", "Siti Rahma", s3 + 0.2, 1.0);
+    typeText(tl, "#box-uem", "#txt-uem", "#car-uem", "siti@rapidumai.id", s3 + 1.4, 1.25);
+    moveCursor(tl, 960, 495, s3 + 2.85, 0.45);
+    clickAt(tl, 960, 495, "#box-urole", s3 + 3.35);
+    tl.to("#dd-urole", { opacity: 1, y: 0, duration: 0.2 }, s3 + 3.4);
+
+    // Step 4: Pick Anggota (least privilege)
+    moveCursor(tl, 960, 550, s4 + 0.35, 0.45);
+    clickAt(tl, 960, 550, "#opt-anggota", s4 + 0.9);
+    tl.call(() => { document.getElementById("txt-urole").textContent = "Anggota"; }, null, s4 + 0.95);
+    tl.to("#dd-urole", { opacity: 0, y: -6, duration: 0.18 }, s4 + 0.98);
+
+    // Step 5: Password, Active Toggle, Save
+    typeText(tl, "#box-upw", "#txt-upw", "#car-upw", "••••••••••••", s5 + 0.15, 0.85);
+    moveCursor(tl, 1185, 650, s5 + 1.1, 0.4);
+    clickAt(tl, 1185, 650, "#user-toggle", s5 + 1.55);
+    tl.call(() => { document.getElementById("user-toggle").classList.add("on"); }, null, s5 + 1.6);
+    moveCursor(tl, 1145, 735, s5 + 1.9, 0.4);
+    clickAt(tl, 1145, 735, "#btn-save-user", s5 + 2.38);
+    closeModal(tl, "#user-modal-bg", "#user-modal-card", s5 + 2.55);
+    camTo(tl, 1.0, 0, 0, s5 + 2.6, 0.6);
+    showToast(tl, "#toast-user", s5 + 2.75, 3.0);
+
+    // Step 6: New row appears + point to Edit
+    tl.to("#user-new-row", { height: 74, paddingTop: 15, paddingBottom: 15, opacity: 1, duration: 0.5 }, s6 + 0.1);
+    moveCursor(tl, 1810, 325, s6 + 0.6, 0.55);
+    
+
+    // Pad timeline to exact duration
+    tl.to({}, { duration: 0.01 }, 60.450);
+    window.__tl = tl;
+    window.__duration = 60.450;
+    tl.seek(0);
+  </script>
+</body>
 </html>

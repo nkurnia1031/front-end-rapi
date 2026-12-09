@@ -1,79 +1,677 @@
 {
-  "provider": "Kokoro-82M local",
-  "voice": "af_heart",
-  "language": "id (eSpeak phonemizer)",
-  "sampleRate": 24000,
-  "duration": 36.6027,
+  "provider": "Microsoft Edge Neural TTS (edge-tts)",
+  "voice": "id-ID-GadisNeural",
+  "rate": "+4%",
+  "language": "id-ID",
+  "sampleRate": 48000,
+  "duration": 71.516,
   "segments": [
     {
       "id": "hook",
-      "text": "Jika Live Tracking sudah aktif, koordinasi makin rapi saat roster dan dispatch up to date.",
-      "start": 0.0,
-      "end": 6.7413,
-      "duration": 6.7413,
-      "pauseAfter": 0.38,
-      "quiz": false,
-      "answer": false
+      "stepLabel": "Pengantar",
+      "text": "Sebagai operator posko, kamu bisa mengatur unit, roster, dispatch, dan respons SOS langsung dari panel Live Tracking.",
+      "start": 0.35,
+      "end": 10.07,
+      "duration": 9.72,
+      "pauseAfter": 0.45,
+      "words": [
+        {
+          "text": "Sebagai",
+          "start": 0.45,
+          "end": 0.9909
+        },
+        {
+          "text": "operator",
+          "start": 0.9909,
+          "end": 1.5077
+        },
+        {
+          "text": "posko",
+          "start": 1.5077,
+          "end": 2.1447
+        },
+        {
+          "text": "kamu",
+          "start": 2.5053,
+          "end": 2.8659
+        },
+        {
+          "text": "bisa",
+          "start": 2.8659,
+          "end": 3.1904
+        },
+        {
+          "text": "mengatur",
+          "start": 3.1904,
+          "end": 3.599
+        },
+        {
+          "text": "unit",
+          "start": 3.599,
+          "end": 3.9957
+        },
+        {
+          "text": "roster",
+          "start": 4.3202,
+          "end": 4.9332
+        },
+        {
+          "text": "dispatch",
+          "start": 5.2337,
+          "end": 5.8467
+        },
+        {
+          "text": "dan",
+          "start": 6.2433,
+          "end": 6.4476
+        },
+        {
+          "text": "respons",
+          "start": 6.4476,
+          "end": 6.8803
+        },
+        {
+          "text": "SOS",
+          "start": 6.8803,
+          "end": 7.1207
+        },
+        {
+          "text": "langsung",
+          "start": 7.1207,
+          "end": 7.6495
+        },
+        {
+          "text": "dari",
+          "start": 7.6495,
+          "end": 7.9019
+        },
+        {
+          "text": "panel",
+          "start": 7.9019,
+          "end": 8.2985
+        },
+        {
+          "text": "Live",
+          "start": 8.2985,
+          "end": 8.5389
+        },
+        {
+          "text": "Tracking",
+          "start": 8.539,
+          "end": 9.2481
+        }
+      ]
     },
     {
-      "id": "step-1",
-      "text": "Daftarkan unit dengan kode yang konsisten, nama, dan tipe yang tepat.",
-      "start": 7.1213,
-      "end": 11.5373,
-      "duration": 4.416,
-      "pauseAfter": 0.38,
-      "quiz": false,
-      "answer": false
+      "id": "add-unit",
+      "stepLabel": "Langkah 1 · Tambah Unit",
+      "text": "Buka tab Unit lalu klik Tambah Unit. Ketik kode TRC-04, nama Tim Reaksi Cepat 04, pilih tipe Evakuasi, lalu simpan.",
+      "start": 10.52,
+      "end": 22.568,
+      "duration": 12.048,
+      "pauseAfter": 0.45,
+      "words": [
+        {
+          "text": "Buka",
+          "start": 10.62,
+          "end": 11.0046
+        },
+        {
+          "text": "tab",
+          "start": 11.0046,
+          "end": 11.1969
+        },
+        {
+          "text": "Unit",
+          "start": 11.1969,
+          "end": 11.6897
+        },
+        {
+          "text": "lalu",
+          "start": 11.6897,
+          "end": 12.0262
+        },
+        {
+          "text": "klik",
+          "start": 12.0263,
+          "end": 12.3508
+        },
+        {
+          "text": "Tambah",
+          "start": 12.3508,
+          "end": 12.7835
+        },
+        {
+          "text": "Unit",
+          "start": 12.7835,
+          "end": 13.1801
+        },
+        {
+          "text": "Ketik",
+          "start": 13.9835,
+          "end": 14.332
+        },
+        {
+          "text": "kode",
+          "start": 14.332,
+          "end": 14.7046
+        },
+        {
+          "text": "TRC-04",
+          "start": 14.7046,
+          "end": 16.0387
+        },
+        {
+          "text": "nama",
+          "start": 16.4113,
+          "end": 16.7479
+        },
+        {
+          "text": "Tim",
+          "start": 16.7479,
+          "end": 17.0123
+        },
+        {
+          "text": "Reaksi",
+          "start": 17.0123,
+          "end": 17.3969
+        },
+        {
+          "text": "Cepat",
+          "start": 17.3969,
+          "end": 17.7935
+        },
+        {
+          "text": "04",
+          "start": 17.7935,
+          "end": 18.4666
+        },
+        {
+          "text": "pilih",
+          "start": 18.7791,
+          "end": 19.1637
+        },
+        {
+          "text": "tipe",
+          "start": 19.1638,
+          "end": 19.4643
+        },
+        {
+          "text": "Evakuasi",
+          "start": 19.4643,
+          "end": 20.4258
+        },
+        {
+          "text": "lalu",
+          "start": 20.6782,
+          "end": 21.0507
+        },
+        {
+          "text": "simpan",
+          "start": 21.0507,
+          "end": 21.7479
+        }
+      ]
     },
     {
-      "id": "step-2",
-      "text": "Atur roster dengan personel aktif. Pilih peran serta unit penugasannya.",
-      "start": 11.9173,
-      "end": 16.888,
-      "duration": 4.9707,
-      "pauseAfter": 0.38,
-      "quiz": false,
-      "answer": false
+      "id": "set-roster",
+      "stepLabel": "Langkah 2 · Atur Roster",
+      "text": "Pindah ke tab Roster, pilih personel aktif Budi Santoso, tentukan peran Komandan Regu, lalu simpan penugasan.",
+      "start": 23.018,
+      "end": 32.186,
+      "duration": 9.168,
+      "pauseAfter": 0.45,
+      "words": [
+        {
+          "text": "Pindah",
+          "start": 23.118,
+          "end": 23.5747
+        },
+        {
+          "text": "ke",
+          "start": 23.5747,
+          "end": 23.6949
+        },
+        {
+          "text": "tab",
+          "start": 23.6949,
+          "end": 23.9112
+        },
+        {
+          "text": "Roster",
+          "start": 23.9112,
+          "end": 24.4882
+        },
+        {
+          "text": "pilih",
+          "start": 24.7887,
+          "end": 25.1492
+        },
+        {
+          "text": "personel",
+          "start": 25.1493,
+          "end": 25.63
+        },
+        {
+          "text": "aktif",
+          "start": 25.63,
+          "end": 26.1588
+        },
+        {
+          "text": "Budi",
+          "start": 26.1589,
+          "end": 26.4353
+        },
+        {
+          "text": "Santoso",
+          "start": 26.4353,
+          "end": 27.2165
+        },
+        {
+          "text": "tentukan",
+          "start": 27.529,
+          "end": 28.106
+        },
+        {
+          "text": "peran",
+          "start": 28.106,
+          "end": 28.3704
+        },
+        {
+          "text": "Komandan",
+          "start": 28.3704,
+          "end": 28.8512
+        },
+        {
+          "text": "Regu",
+          "start": 28.8512,
+          "end": 29.344
+        },
+        {
+          "text": "lalu",
+          "start": 29.6445,
+          "end": 29.969
+        },
+        {
+          "text": "simpan",
+          "start": 29.969,
+          "end": 30.5098
+        },
+        {
+          "text": "penugasan",
+          "start": 30.5098,
+          "end": 31.3632
+        }
+      ]
     },
     {
-      "id": "step-3",
-      "text": "Kirim dispatch pada kejadian dan unit tersedia, lalu tambahkan catatan akses.",
-      "start": 17.268,
-      "end": 22.8147,
-      "duration": 5.5467,
-      "pauseAfter": 0.38,
-      "quiz": false,
-      "answer": false
+      "id": "send-dispatch",
+      "stepLabel": "Langkah 3 · Kirim Dispatch",
+      "text": "Di tab Dispatch, klik Kirim Dispatch. Pilih kejadian Banjir Bukit Datuk, pilih unit TRC-04, tambah catatan akses, lalu kirim.",
+      "start": 32.636,
+      "end": 44.228,
+      "duration": 11.592,
+      "pauseAfter": 0.45,
+      "words": [
+        {
+          "text": "Di",
+          "start": 32.736,
+          "end": 32.9523
+        },
+        {
+          "text": "tab",
+          "start": 32.9523,
+          "end": 33.2288
+        },
+        {
+          "text": "Dispatch",
+          "start": 33.2288,
+          "end": 33.8418
+        },
+        {
+          "text": "klik",
+          "start": 34.1303,
+          "end": 34.3345
+        },
+        {
+          "text": "Kirim",
+          "start": 34.3345,
+          "end": 34.7312
+        },
+        {
+          "text": "Dispatch",
+          "start": 34.7312,
+          "end": 35.3202
+        },
+        {
+          "text": "Pilih",
+          "start": 36.1235,
+          "end": 36.4841
+        },
+        {
+          "text": "kejadian",
+          "start": 36.4841,
+          "end": 36.9528
+        },
+        {
+          "text": "Banjir",
+          "start": 36.9528,
+          "end": 37.3254
+        },
+        {
+          "text": "Bukit",
+          "start": 37.3254,
+          "end": 37.698
+        },
+        {
+          "text": "Datuk",
+          "start": 37.698,
+          "end": 38.1668
+        },
+        {
+          "text": "pilih",
+          "start": 38.4913,
+          "end": 38.912
+        },
+        {
+          "text": "unit",
+          "start": 38.912,
+          "end": 39.2485
+        },
+        {
+          "text": "TRC-04",
+          "start": 39.2485,
+          "end": 40.3663
+        },
+        {
+          "text": "tambah",
+          "start": 40.6548,
+          "end": 41.0875
+        },
+        {
+          "text": "catatan",
+          "start": 41.0875,
+          "end": 41.5081
+        },
+        {
+          "text": "akses",
+          "start": 41.5081,
+          "end": 42.2293
+        },
+        {
+          "text": "lalu",
+          "start": 42.4216,
+          "end": 42.7822
+        },
+        {
+          "text": "kirim",
+          "start": 42.7822,
+          "end": 43.4072
+        }
+      ]
     },
     {
-      "id": "question",
-      "text": "Apa arti SOS aktif?",
-      "start": 23.1947,
-      "end": 24.88,
-      "duration": 1.6853,
-      "pauseAfter": 1.7,
-      "quiz": true,
-      "answer": false
+      "id": "route-visible",
+      "stepLabel": "Langkah 4 · Pantau Rute",
+      "text": "Rute menuju titik kejadian langsung tergambar di peta dan unit lapangan menerima tugas secara real-time.",
+      "start": 44.678,
+      "end": 51.902,
+      "duration": 7.224,
+      "pauseAfter": 0.4,
+      "words": [
+        {
+          "text": "Rute",
+          "start": 44.778,
+          "end": 45.1987
+        },
+        {
+          "text": "menuju",
+          "start": 45.1987,
+          "end": 45.6314
+        },
+        {
+          "text": "titik",
+          "start": 45.6314,
+          "end": 46.028
+        },
+        {
+          "text": "kejadian",
+          "start": 46.028,
+          "end": 46.4968
+        },
+        {
+          "text": "langsung",
+          "start": 46.4968,
+          "end": 46.9295
+        },
+        {
+          "text": "tergambar",
+          "start": 46.9295,
+          "end": 47.4342
+        },
+        {
+          "text": "di",
+          "start": 47.4343,
+          "end": 47.5665
+        },
+        {
+          "text": "peta",
+          "start": 47.5665,
+          "end": 47.9631
+        },
+        {
+          "text": "dan",
+          "start": 47.9631,
+          "end": 48.1434
+        },
+        {
+          "text": "unit",
+          "start": 48.1434,
+          "end": 48.528
+        },
+        {
+          "text": "lapangan",
+          "start": 48.528,
+          "end": 48.9967
+        },
+        {
+          "text": "menerima",
+          "start": 48.9967,
+          "end": 49.3814
+        },
+        {
+          "text": "tugas",
+          "start": 49.3814,
+          "end": 49.8742
+        },
+        {
+          "text": "secara",
+          "start": 49.8742,
+          "end": 50.3189
+        },
+        {
+          "text": "real-time",
+          "start": 50.3189,
+          "end": 51.0881
+        }
+      ]
     },
     {
-      "id": "answer",
-      "text": "Tinjau lokasi dan unitnya, akui alert, lalu koordinasikan bantuan.",
-      "start": 26.58,
-      "end": 31.3587,
-      "duration": 4.7787,
-      "pauseAfter": 0.38,
-      "quiz": false,
-      "answer": true
+      "id": "handle-sos",
+      "stepLabel": "Langkah 5 · Tangani SOS",
+      "text": "Jika alert SOS merah muncul, klik notifikasinya untuk memfokuskan peta, lalu klik Akui Alert dan koordinasikan bantuan.",
+      "start": 52.302,
+      "end": 61.734,
+      "duration": 9.432,
+      "pauseAfter": 0.45,
+      "words": [
+        {
+          "text": "Jika",
+          "start": 52.402,
+          "end": 52.9068
+        },
+        {
+          "text": "alert",
+          "start": 52.9068,
+          "end": 53.1952
+        },
+        {
+          "text": "SOS",
+          "start": 53.1952,
+          "end": 53.5198
+        },
+        {
+          "text": "merah",
+          "start": 53.5198,
+          "end": 53.8202
+        },
+        {
+          "text": "muncul",
+          "start": 53.8203,
+          "end": 54.4453
+        },
+        {
+          "text": "klik",
+          "start": 54.7698,
+          "end": 55.0222
+        },
+        {
+          "text": "notifikasinya",
+          "start": 55.0222,
+          "end": 55.8275
+        },
+        {
+          "text": "untuk",
+          "start": 55.8275,
+          "end": 56.2361
+        },
+        {
+          "text": "memfokuskan",
+          "start": 56.2361,
+          "end": 56.8611
+        },
+        {
+          "text": "peta",
+          "start": 56.8611,
+          "end": 57.3539
+        },
+        {
+          "text": "lalu",
+          "start": 57.7145,
+          "end": 58.027
+        },
+        {
+          "text": "klik",
+          "start": 58.027,
+          "end": 58.3155
+        },
+        {
+          "text": "Akui",
+          "start": 58.3155,
+          "end": 58.7241
+        },
+        {
+          "text": "Alert",
+          "start": 58.7241,
+          "end": 59.1448
+        },
+        {
+          "text": "dan",
+          "start": 59.1448,
+          "end": 59.3611
+        },
+        {
+          "text": "koordinasikan",
+          "start": 59.3611,
+          "end": 60.2145
+        },
+        {
+          "text": "bantuan",
+          "start": 60.2145,
+          "end": 60.9236
+        }
+      ]
     },
     {
       "id": "wrap",
-      "text": "Perbarui status dispatch sampai selesai supaya peta tim tetap akurat.",
-      "start": 31.7387,
-      "end": 36.6027,
-      "duration": 4.864,
-      "pauseAfter": 0.0,
-      "quiz": false,
-      "answer": false
+      "stepLabel": "Selesai · Operasi Sinkron",
+      "text": "Setelah bantuan terkoordinasi, klik Selesaikan agar status dispatch dan alert tetap bersih serta akurat.",
+      "start": 62.184,
+      "end": 69.816,
+      "duration": 7.632,
+      "pauseAfter": 0.8,
+      "words": [
+        {
+          "text": "Setelah",
+          "start": 62.284,
+          "end": 62.8369
+        },
+        {
+          "text": "bantuan",
+          "start": 62.8369,
+          "end": 63.2696
+        },
+        {
+          "text": "terkoordinasi",
+          "start": 63.2696,
+          "end": 64.3393
+        },
+        {
+          "text": "klik",
+          "start": 64.7119,
+          "end": 64.8922
+        },
+        {
+          "text": "Selesaikan",
+          "start": 64.8922,
+          "end": 65.5652
+        },
+        {
+          "text": "agar",
+          "start": 65.5653,
+          "end": 65.9018
+        },
+        {
+          "text": "status",
+          "start": 65.9018,
+          "end": 66.4066
+        },
+        {
+          "text": "dispatch",
+          "start": 66.4066,
+          "end": 66.9354
+        },
+        {
+          "text": "dan",
+          "start": 66.9355,
+          "end": 67.1157
+        },
+        {
+          "text": "alert",
+          "start": 67.1158,
+          "end": 67.4523
+        },
+        {
+          "text": "tetap",
+          "start": 67.4523,
+          "end": 67.7407
+        },
+        {
+          "text": "bersih",
+          "start": 67.7408,
+          "end": 68.0893
+        },
+        {
+          "text": "serta",
+          "start": 68.0893,
+          "end": 68.4739
+        },
+        {
+          "text": "akurat",
+          "start": 68.4739,
+          "end": 69.0027
+        }
+      ]
     }
   ]
 }

@@ -1,79 +1,657 @@
 {
-  "provider": "Kokoro-82M local",
-  "voice": "af_heart",
-  "language": "id (eSpeak phonemizer)",
-  "sampleRate": 24000,
-  "duration": 35.3867,
+  "provider": "Microsoft Edge Neural TTS (edge-tts)",
+  "voice": "id-ID-GadisNeural",
+  "rate": "+4%",
+  "language": "id-ID",
+  "sampleRate": 48000,
+  "duration": 65.756,
   "segments": [
     {
       "id": "hook",
-      "text": "Posko dan titik evakuasi sama-sama penting, tapi fungsinya berbeda.",
-      "start": 0.0,
-      "end": 4.6293,
-      "duration": 4.6293,
-      "pauseAfter": 0.38,
-      "quiz": false,
-      "answer": false
+      "stepLabel": "Pengantar",
+      "text": "Posko dan Titik Evakuasi punya peran berbeda, jadi keduanya harus dicatat pada menu masing-masing.",
+      "start": 0.35,
+      "end": 8.03,
+      "duration": 7.68,
+      "pauseAfter": 0.45,
+      "words": [
+        {
+          "text": "Posko",
+          "start": 0.45,
+          "end": 0.9187
+        },
+        {
+          "text": "dan",
+          "start": 0.9187,
+          "end": 1.1231
+        },
+        {
+          "text": "Titik",
+          "start": 1.1231,
+          "end": 1.4596
+        },
+        {
+          "text": "Evakuasi",
+          "start": 1.4596,
+          "end": 2.1447
+        },
+        {
+          "text": "punya",
+          "start": 2.1447,
+          "end": 2.4692
+        },
+        {
+          "text": "peran",
+          "start": 2.4693,
+          "end": 2.7818
+        },
+        {
+          "text": "berbeda",
+          "start": 2.7818,
+          "end": 3.4789
+        },
+        {
+          "text": "jadi",
+          "start": 3.8515,
+          "end": 4.164
+        },
+        {
+          "text": "keduanya",
+          "start": 4.164,
+          "end": 4.7048
+        },
+        {
+          "text": "harus",
+          "start": 4.7048,
+          "end": 5.1135
+        },
+        {
+          "text": "dicatat",
+          "start": 5.1135,
+          "end": 5.6182
+        },
+        {
+          "text": "pada",
+          "start": 5.6183,
+          "end": 5.9067
+        },
+        {
+          "text": "menu",
+          "start": 5.9068,
+          "end": 6.2433
+        },
+        {
+          "text": "masing-masing",
+          "start": 6.2433,
+          "end": 7.2168
+        }
+      ]
     },
     {
-      "id": "step-1",
-      "text": "Di Posko, isi nama, alamat, status, kapasitas, fasilitas, dan kontak koordinator.",
-      "start": 5.0093,
-      "end": 11.196,
-      "duration": 6.1867,
-      "pauseAfter": 0.38,
-      "quiz": false,
-      "answer": false
+      "id": "open-posko",
+      "stepLabel": "Langkah 1 · Buka Menu Posko",
+      "text": "Klik menu Kelola di bilah atas, pilih Posko, lalu klik tombol Tambah Posko untuk membuka formulir.",
+      "start": 8.48,
+      "end": 16.544,
+      "duration": 8.064,
+      "pauseAfter": 0.4,
+      "words": [
+        {
+          "text": "Klik",
+          "start": 8.58,
+          "end": 8.9165
+        },
+        {
+          "text": "menu",
+          "start": 8.9165,
+          "end": 9.1329
+        },
+        {
+          "text": "Kelola",
+          "start": 9.1329,
+          "end": 9.5415
+        },
+        {
+          "text": "di",
+          "start": 9.5415,
+          "end": 9.6737
+        },
+        {
+          "text": "bilah",
+          "start": 9.6738,
+          "end": 10.0343
+        },
+        {
+          "text": "atas",
+          "start": 10.0343,
+          "end": 10.5992
+        },
+        {
+          "text": "pilih",
+          "start": 10.8757,
+          "end": 11.2242
+        },
+        {
+          "text": "Posko",
+          "start": 11.2243,
+          "end": 11.8493
+        },
+        {
+          "text": "lalu",
+          "start": 12.1978,
+          "end": 12.5223
+        },
+        {
+          "text": "klik",
+          "start": 12.5223,
+          "end": 12.7987
+        },
+        {
+          "text": "tombol",
+          "start": 12.7987,
+          "end": 13.1834
+        },
+        {
+          "text": "Tambah",
+          "start": 13.1834,
+          "end": 13.5079
+        },
+        {
+          "text": "Posko",
+          "start": 13.5079,
+          "end": 14.0608
+        },
+        {
+          "text": "untuk",
+          "start": 14.0608,
+          "end": 14.4694
+        },
+        {
+          "text": "membuka",
+          "start": 14.4694,
+          "end": 14.9382
+        },
+        {
+          "text": "formulir",
+          "start": 14.9382,
+          "end": 15.7314
+        }
+      ]
     },
     {
-      "id": "step-2",
-      "text": "Di Titik Evakuasi, catat kapasitas, akses kendaraan, aksesibilitas, serta fasilitas.",
-      "start": 11.576,
-      "end": 17.8907,
-      "duration": 6.3147,
-      "pauseAfter": 0.38,
-      "quiz": false,
-      "answer": false
+      "id": "fill-posko",
+      "stepLabel": "Langkah 2 · Isi Detail Posko",
+      "text": "Ketik nama Posko Bukit Datuk, isi alamat, kapasitas 120 orang, centang fasilitas Dapur Umum dan Medis, lalu klik Simpan.",
+      "start": 16.944,
+      "end": 27.768,
+      "duration": 10.824,
+      "pauseAfter": 0.45,
+      "words": [
+        {
+          "text": "Ketik",
+          "start": 17.044,
+          "end": 17.4647
+        },
+        {
+          "text": "nama",
+          "start": 17.4647,
+          "end": 17.705
+        },
+        {
+          "text": "Posko",
+          "start": 17.705,
+          "end": 18.1497
+        },
+        {
+          "text": "Bukit",
+          "start": 18.1498,
+          "end": 18.5223
+        },
+        {
+          "text": "Datuk",
+          "start": 18.5224,
+          "end": 19.0031
+        },
+        {
+          "text": "isi",
+          "start": 19.3277,
+          "end": 19.6041
+        },
+        {
+          "text": "alamat",
+          "start": 19.6041,
+          "end": 20.157
+        },
+        {
+          "text": "kapasitas",
+          "start": 20.4695,
+          "end": 21.1065
+        },
+        {
+          "text": "120",
+          "start": 21.1065,
+          "end": 22.068
+        },
+        {
+          "text": "orang",
+          "start": 22.068,
+          "end": 22.5849
+        },
+        {
+          "text": "centang",
+          "start": 22.8974,
+          "end": 23.318
+        },
+        {
+          "text": "fasilitas",
+          "start": 23.318,
+          "end": 23.931
+        },
+        {
+          "text": "Dapur",
+          "start": 23.931,
+          "end": 24.2435
+        },
+        {
+          "text": "Umum",
+          "start": 24.2435,
+          "end": 24.6281
+        },
+        {
+          "text": "dan",
+          "start": 24.6281,
+          "end": 24.8084
+        },
+        {
+          "text": "Medis",
+          "start": 24.8084,
+          "end": 25.4214
+        },
+        {
+          "text": "lalu",
+          "start": 25.6618,
+          "end": 25.9863
+        },
+        {
+          "text": "klik",
+          "start": 25.9863,
+          "end": 26.2747
+        },
+        {
+          "text": "Simpan",
+          "start": 26.2748,
+          "end": 26.9598
+        }
+      ]
     },
     {
-      "id": "question",
-      "text": "Bisa pakai satu entri buat dua fungsi?",
-      "start": 18.2707,
-      "end": 20.788,
-      "duration": 2.5173,
-      "pauseAfter": 1.7,
-      "quiz": true,
-      "answer": false
+      "id": "open-evac",
+      "stepLabel": "Langkah 3 · Titik Evakuasi",
+      "text": "Selanjutnya buka menu Titik Evakuasi dan klik Tambah Titik. Isi nama Lapangan Merdeka dan kapasitas 300 orang.",
+      "start": 28.218,
+      "end": 37.77,
+      "duration": 9.552,
+      "pauseAfter": 0.45,
+      "words": [
+        {
+          "text": "Selanjutnya",
+          "start": 28.318,
+          "end": 29.0872
+        },
+        {
+          "text": "buka",
+          "start": 29.0872,
+          "end": 29.4238
+        },
+        {
+          "text": "menu",
+          "start": 29.4238,
+          "end": 29.6762
+        },
+        {
+          "text": "Titik",
+          "start": 29.6762,
+          "end": 30.0848
+        },
+        {
+          "text": "Evakuasi",
+          "start": 30.0848,
+          "end": 30.9502
+        },
+        {
+          "text": "dan",
+          "start": 30.9502,
+          "end": 31.2146
+        },
+        {
+          "text": "klik",
+          "start": 31.2146,
+          "end": 31.4911
+        },
+        {
+          "text": "Tambah",
+          "start": 31.4911,
+          "end": 31.9237
+        },
+        {
+          "text": "Titik",
+          "start": 31.9238,
+          "end": 32.3444
+        },
+        {
+          "text": "Isi",
+          "start": 33.1478,
+          "end": 33.5084
+        },
+        {
+          "text": "nama",
+          "start": 33.5084,
+          "end": 33.7848
+        },
+        {
+          "text": "Lapangan",
+          "start": 33.7848,
+          "end": 34.1935
+        },
+        {
+          "text": "Merdeka",
+          "start": 34.1935,
+          "end": 34.7584
+        },
+        {
+          "text": "dan",
+          "start": 34.7584,
+          "end": 34.9988
+        },
+        {
+          "text": "kapasitas",
+          "start": 34.9988,
+          "end": 35.6718
+        },
+        {
+          "text": "300",
+          "start": 35.6718,
+          "end": 36.369
+        },
+        {
+          "text": "orang",
+          "start": 36.369,
+          "end": 36.9459
+        }
+      ]
     },
     {
-      "id": "answer",
-      "text": "Buat entri terpisah. Posko dan titik evakuasi punya alur sendiri.",
-      "start": 22.488,
-      "end": 27.3093,
-      "duration": 4.8213,
-      "pauseAfter": 0.38,
-      "quiz": false,
-      "answer": true
+      "id": "evac-access",
+      "stepLabel": "Langkah 4 · Akses & Peta",
+      "text": "Pilih akses kendaraan Truk dan Ambulans, centang aksesibilitas, lalu klik lokasi di peta untuk mengunci koordinat.",
+      "start": 38.22,
+      "end": 47.196,
+      "duration": 8.976,
+      "pauseAfter": 0.45,
+      "words": [
+        {
+          "text": "Pilih",
+          "start": 38.3185,
+          "end": 38.7632
+        },
+        {
+          "text": "akses",
+          "start": 38.7633,
+          "end": 39.196
+        },
+        {
+          "text": "kendaraan",
+          "start": 39.196,
+          "end": 39.7007
+        },
+        {
+          "text": "Truk",
+          "start": 39.7008,
+          "end": 40.0133
+        },
+        {
+          "text": "dan",
+          "start": 40.0133,
+          "end": 40.1935
+        },
+        {
+          "text": "Ambulans",
+          "start": 40.1935,
+          "end": 40.9868
+        },
+        {
+          "text": "centang",
+          "start": 41.2873,
+          "end": 41.72
+        },
+        {
+          "text": "aksesibilitas",
+          "start": 41.72,
+          "end": 42.9219
+        },
+        {
+          "text": "lalu",
+          "start": 43.2104,
+          "end": 43.5109
+        },
+        {
+          "text": "klik",
+          "start": 43.5109,
+          "end": 43.8113
+        },
+        {
+          "text": "lokasi",
+          "start": 43.8113,
+          "end": 44.256
+        },
+        {
+          "text": "di",
+          "start": 44.256,
+          "end": 44.3522
+        },
+        {
+          "text": "peta",
+          "start": 44.3522,
+          "end": 44.7488
+        },
+        {
+          "text": "untuk",
+          "start": 44.7488,
+          "end": 45.1815
+        },
+        {
+          "text": "mengunci",
+          "start": 45.1815,
+          "end": 45.6623
+        },
+        {
+          "text": "koordinat",
+          "start": 45.6623,
+          "end": 46.3835
+        }
+      ]
     },
     {
-      "id": "step-3",
-      "text": "Cek lagi alamat peta sebelum simpan.",
-      "start": 27.6893,
-      "end": 30.3133,
-      "duration": 2.624,
-      "pauseAfter": 0.38,
-      "quiz": false,
-      "answer": false
+      "id": "update-occ",
+      "stepLabel": "Langkah 5 · Update Okupansi",
+      "text": "Saat jumlah pengungsi bertambah, klik ikon Edit pada baris data untuk memperbarui okupansi dan statusnya.",
+      "start": 47.646,
+      "end": 55.542,
+      "duration": 7.896,
+      "pauseAfter": 0.45,
+      "words": [
+        {
+          "text": "Saat",
+          "start": 47.746,
+          "end": 48.2147
+        },
+        {
+          "text": "jumlah",
+          "start": 48.2147,
+          "end": 48.5392
+        },
+        {
+          "text": "pengungsi",
+          "start": 48.5392,
+          "end": 48.9479
+        },
+        {
+          "text": "bertambah",
+          "start": 48.9479,
+          "end": 49.597
+        },
+        {
+          "text": "klik",
+          "start": 49.9575,
+          "end": 50.1378
+        },
+        {
+          "text": "ikon",
+          "start": 50.1378,
+          "end": 50.4503
+        },
+        {
+          "text": "Edit",
+          "start": 50.4503,
+          "end": 50.835
+        },
+        {
+          "text": "pada",
+          "start": 50.835,
+          "end": 51.0753
+        },
+        {
+          "text": "baris",
+          "start": 51.0753,
+          "end": 51.4479
+        },
+        {
+          "text": "data",
+          "start": 51.4479,
+          "end": 51.8566
+        },
+        {
+          "text": "untuk",
+          "start": 51.8566,
+          "end": 52.2892
+        },
+        {
+          "text": "memperbarui",
+          "start": 52.2893,
+          "end": 52.8061
+        },
+        {
+          "text": "okupansi",
+          "start": 52.8061,
+          "end": 53.6114
+        },
+        {
+          "text": "dan",
+          "start": 53.6114,
+          "end": 53.8758
+        },
+        {
+          "text": "statusnya",
+          "start": 53.8758,
+          "end": 54.7412
+        }
+      ]
     },
     {
       "id": "wrap",
-      "text": "Perbarui okupansi dan status setiap kali kondisi lapangan berubah.",
-      "start": 30.6933,
-      "end": 35.3867,
-      "duration": 4.6933,
-      "pauseAfter": 0.0,
-      "quiz": false,
-      "answer": false
+      "stepLabel": "Selesai · Peta Akurat",
+      "text": "Dengan data Posko dan Titik Evakuasi yang terpisah dan selalu diperbarui, keputusan di lapangan jadi lebih cepat.",
+      "start": 55.992,
+      "end": 64.056,
+      "duration": 8.064,
+      "pauseAfter": 0.8,
+      "words": [
+        {
+          "text": "Dengan",
+          "start": 56.092,
+          "end": 56.4886
+        },
+        {
+          "text": "data",
+          "start": 56.4886,
+          "end": 56.717
+        },
+        {
+          "text": "Posko",
+          "start": 56.717,
+          "end": 57.1738
+        },
+        {
+          "text": "dan",
+          "start": 57.1738,
+          "end": 57.378
+        },
+        {
+          "text": "Titik",
+          "start": 57.378,
+          "end": 57.7025
+        },
+        {
+          "text": "Evakuasi",
+          "start": 57.7026,
+          "end": 58.4477
+        },
+        {
+          "text": "yang",
+          "start": 58.4478,
+          "end": 58.568
+        },
+        {
+          "text": "terpisah",
+          "start": 58.568,
+          "end": 59.1689
+        },
+        {
+          "text": "dan",
+          "start": 59.1689,
+          "end": 59.3612
+        },
+        {
+          "text": "selalu",
+          "start": 59.3613,
+          "end": 59.7338
+        },
+        {
+          "text": "diperbarui",
+          "start": 59.7338,
+          "end": 60.5391
+        },
+        {
+          "text": "keputusan",
+          "start": 60.8516,
+          "end": 61.5127
+        },
+        {
+          "text": "di",
+          "start": 61.5127,
+          "end": 61.6088
+        },
+        {
+          "text": "lapangan",
+          "start": 61.6088,
+          "end": 62.1617
+        },
+        {
+          "text": "jadi",
+          "start": 62.1617,
+          "end": 62.5102
+        },
+        {
+          "text": "lebih",
+          "start": 62.5103,
+          "end": 62.8588
+        },
+        {
+          "text": "cepat",
+          "start": 62.8588,
+          "end": 63.2435
+        }
+      ]
     }
   ]
 }

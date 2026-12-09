@@ -1,27 +1,950 @@
 <!doctype html>
-<html lang="id" data-resolution="landscape">
-  <head>
-    <meta charset="utf-8"><meta name="viewport" content="width=1920,height=1080">
-    <script src="assets/vendor/gsap.min.js"></script>
-    <style>
-      * { box-sizing:border-box; } html,body { margin:0;width:1920px;height:1080px;overflow:hidden;background:#F7FAF8; }
-      #root { position:relative;width:1920px;height:1080px;overflow:hidden; }
-    </style>
-  </head>
-  <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="40.429" data-width="1920" data-height="1080">
-      <div id="screen-01" class="clip" data-composition-id="screen-01" data-composition-src="compositions/screen-01.html" data-start="0.000" data-duration="25.207" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:1;"></div><div id="screen-02" class="clip" data-composition-id="screen-02" data-composition-src="compositions/screen-02.html" data-start="24.987" data-duration="15.443" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:2;"></div>
-      <div id="guide-overlays" class="clip" data-composition-id="guide-overlays" data-composition-src="compositions/overlays.html" data-start="0" data-duration="40.429" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:100;"></div>
-      <div id="guide-captions" class="clip" data-composition-id="guide-captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="40.429" data-track-index="2" data-track-kind="captions" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:110;"></div>
-      <audio id="guide-narration" class="clip" data-start="0" data-duration="38.629" data-track-index="3" data-volume="1" src="assets/voice/narration.wav"></audio>
-      <audio id="guide-music" class="clip" data-start="0" data-duration="37.000" data-track-index="4" data-volume="0.043" data-fade-in="0.4" data-fade-out="1.5" src="assets/bgm/track.mp3"></audio>
-    </div>
-    <script>
-      const tl = gsap.timeline({ paused:true });
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1920,height=1080" />
+  <title>Panduan RAPI — Mulai Live Tracking di lapangan</title>
+  <script src="../../assets/vendor/gsap.min.js"></script>
+  <style>
 
-      window.__timelines = window.__timelines || {};
-      window.__timelines["main"] = tl;
-      tl.seek(0);
-    </script>
-  </body>
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  width: 1920px; height: 1080px;
+  overflow: hidden;
+  background: #0A291E;
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: #132A20;
+  -webkit-font-smoothing: antialiased;
+}
+#root {
+  position: relative;
+  width: 1920px; height: 1080px;
+  overflow: hidden;
+  background: #F7FAF8;
+}
+
+/* Viewport for UI (top 930px — completely clear of bottom caption dock) */
+#stage-viewport {
+  position: absolute;
+  left: 0; top: 0;
+  width: 1920px; height: 930px;
+  overflow: hidden;
+  background: #F7FAF8;
+}
+#camera-stage {
+  position: absolute;
+  left: 0; top: 0;
+  width: 1920px; height: 930px;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+/* RAPI Top Navbar */
+.rapi-nav {
+  position: relative;
+  height: 68px;
+  background: #FFFFFF;
+  border-bottom: 1px solid #E2EBE6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 36px;
+  z-index: 20;
+}
+.rapi-brand {
+  display: flex; align-items: center; gap: 12px;
+}
+.rapi-logo {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0B4F32 0%, #15803D 100%);
+  display: flex; align-items: center; justify-content: center;
+  color: #FFFFFF; font-weight: 800; font-size: 13px; letter-spacing: 0.02em;
+  box-shadow: 0 2px 6px rgba(11,79,50,0.22);
+}
+.rapi-brand-title { font-weight: 800; font-size: 15px; color: #0B4F32; line-height: 1.15; }
+.rapi-brand-sub { font-size: 11px; color: #5B7065; font-weight: 600; }
+.rapi-brand-sep { width: 1px; height: 24px; background: #DDE6E1; margin: 0 6px; }
+.rapi-brand-sys { font-size: 14px; color: #4A6356; font-weight: 500; }
+
+.rapi-nav-links {
+  display: flex; align-items: center; gap: 8px;
+}
+.nav-item {
+  position: relative;
+  padding: 9px 16px;
+  border-radius: 10px;
+  font-size: 14px; font-weight: 600; color: #365043;
+  display: flex; align-items: center; gap: 7px;
+  transition: background 0.15s;
+}
+.nav-item.active {
+  background: #E6F4EC; color: #0B4F32;
+}
+.nav-dropdown {
+  position: absolute;
+  top: 52px; left: 0;
+  width: 220px;
+  background: #FFFFFF;
+  border: 1px solid #D9E5DF;
+  border-radius: 14px;
+  padding: 6px;
+  box-shadow: 0 16px 36px rgba(10,36,24,0.16);
+  opacity: 0; pointer-events: none;
+  transform: translateY(-6px) scale(0.97);
+  z-index: 60;
+}
+.nav-dd-item {
+  padding: 10px 12px;
+  border-radius: 9px;
+  font-size: 13.5px; font-weight: 600; color: #243C31;
+  display: flex; align-items: center; gap: 9px;
+}
+.nav-dd-item.hover { background: #E9F6EF; color: #0B4F32; }
+
+.rapi-nav-right {
+  display: flex; align-items: center; gap: 14px;
+}
+.live-pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 6px 13px; border-radius: 999px;
+  background: #E6F7EE; color: #0E7A45;
+  font-size: 12px; font-weight: 800; letter-spacing: 0.04em;
+}
+.live-dot {
+  width: 8px; height: 8px; border-radius: 50%; background: #16A34A;
+}
+.avatar-chip {
+  display: flex; align-items: center; gap: 10px;
+}
+.avatar-circle {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: #0B4F32; color: #FFFFFF;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 14px;
+}
+.avatar-name { font-size: 13.5px; font-weight: 700; color: #132A20; line-height: 1.15; }
+.avatar-role { font-size: 11.5px; color: #5C7267; }
+
+/* Main Page Body */
+.page-body {
+  padding: 28px 40px;
+  height: 862px;
+  position: relative;
+}
+.page-header {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  margin-bottom: 20px;
+}
+.page-title { font-size: 26px; font-weight: 800; color: #11261C; margin: 0 0 4px 0; letter-spacing: -0.02em; }
+.page-sub { font-size: 14.5px; color: #556C60; margin: 0; }
+.header-actions { display: flex; align-items: center; gap: 12px; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 11px 20px;
+  border-radius: 11px;
+  font-size: 14.5px; font-weight: 700;
+  border: 1px solid transparent;
+  cursor: default;
+  transform-origin: center;
+}
+.btn-primary { background: #0B4F32; color: #FFFFFF; box-shadow: 0 2px 8px rgba(11,79,50,0.22); }
+.btn-outline { background: #FFFFFF; color: #1E3A2C; border-color: #D2E0D9; }
+.btn-danger { background: #DC2626; color: #FFFFFF; box-shadow: 0 2px 8px rgba(220,38,38,0.25); }
+.btn-soft { background: #E9F5EE; color: #0B4F32; border-color: #CBE5D6; }
+.btn-sm { padding: 7px 14px; font-size: 13px; border-radius: 9px; }
+
+/* Toolbar & Filters */
+.toolbar {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 18px;
+}
+.search-input {
+  flex: 1;
+  height: 44px;
+  background: #FFFFFF;
+  border: 1.5px solid #D5E2DB;
+  border-radius: 11px;
+  padding: 0 16px;
+  display: flex; align-items: center; gap: 10px;
+  font-size: 14.5px; color: #183024;
+}
+.filter-select {
+  position: relative;
+  height: 44px;
+  min-width: 170px;
+  background: #FFFFFF;
+  border: 1.5px solid #D5E2DB;
+  border-radius: 11px;
+  padding: 0 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  font-size: 14px; font-weight: 600; color: #243C31;
+}
+
+/* Tables & Cards */
+.card {
+  background: #FFFFFF;
+  border: 1px solid #DFEAE4;
+  border-radius: 16px;
+  box-shadow: 0 2px 10px rgba(12,42,28,0.04);
+}
+.table-wrap { overflow: hidden; }
+.tbl-head, .tbl-row {
+  display: grid;
+  align-items: center;
+  padding: 15px 22px;
+  border-bottom: 1px solid #EDF3EF;
+}
+.tbl-head {
+  background: #F4F9F6;
+  font-size: 12px; font-weight: 800; color: #5C7367;
+  letter-spacing: 0.05em; text-transform: uppercase;
+}
+.tbl-row {
+  background: #FFFFFF;
+  font-size: 14.5px; color: #162E22;
+}
+.tbl-row.highlight { background: #ECFDF5; }
+.tbl-title { font-weight: 700; color: #0F291E; font-size: 15px; }
+.tbl-meta { font-size: 12.5px; color: #647B6F; margin-top: 2px; }
+
+/* Badges */
+.badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 12px; border-radius: 999px;
+  font-size: 12.5px; font-weight: 700;
+  white-space: nowrap;
+}
+.badge-blue { background: #E0F2FE; color: #0369A1; }
+.badge-amber { background: #FEF3C7; color: #B45309; }
+.badge-green { background: #DCFCE7; color: #15803D; }
+.badge-red { background: #FEE2E2; color: #B91C1C; }
+.badge-slate { background: #EEF2F0; color: #475D52; }
+.badge-emerald { background: #D1FAE5; color: #065F46; }
+
+/* Tabs */
+.tabs {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: #EBF3EE;
+  padding: 5px;
+  border-radius: 12px;
+}
+.tab {
+  padding: 9px 18px;
+  border-radius: 9px;
+  font-size: 14px; font-weight: 700; color: #4A6457;
+}
+.tab.active {
+  background: #FFFFFF; color: #0B4F32;
+  box-shadow: 0 2px 6px rgba(10,36,24,0.08);
+}
+
+/* Modal */
+.modal-backdrop {
+  position: absolute; inset: 0;
+  background: rgba(10, 30, 20, 0.56);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none;
+  z-index: 40;
+}
+.modal-card {
+  width: 760px;
+  max-height: 820px;
+  background: #FFFFFF;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 28px 70px rgba(8,28,18,0.32);
+  transform: scale(0.92) translateY(18px);
+  opacity: 0;
+  display: flex; flex-direction: column;
+}
+.modal-header {
+  background: #0B4F32;
+  color: #FFFFFF;
+  padding: 20px 26px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.modal-header-title { font-size: 19px; font-weight: 800; }
+.modal-header-sub { font-size: 12.5px; color: #A7DEC2; margin-top: 2px; }
+.modal-body {
+  padding: 22px 26px;
+  overflow: hidden;
+  position: relative;
+}
+.modal-footer {
+  padding: 16px 26px;
+  border-top: 1px solid #E5EFEA;
+  background: #FAFDFB;
+  display: flex; align-items: center; justify-content: flex-end; gap: 12px;
+}
+
+/* Form Elements */
+.field-label {
+  font-size: 13px; font-weight: 700; color: #243D30;
+  margin-bottom: 6px; display: block;
+}
+.field-req { color: #DC2626; }
+.input-box {
+  height: 44px;
+  background: #FFFFFF;
+  border: 1.5px solid #CFE0D7;
+  border-radius: 10px;
+  padding: 0 14px;
+  display: flex; align-items: center;
+  font-size: 14.5px; color: #12281E;
+  position: relative;
+}
+.textarea-box {
+  min-height: 76px;
+  background: #FFFFFF;
+  border: 1.5px solid #CFE0D7;
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-size: 14px; line-height: 1.45; color: #12281E;
+}
+.input-box.focused, .textarea-box.focused, .search-input.focused, .filter-select.focused {
+  border-color: #0B4F32;
+  box-shadow: 0 0 0 4px rgba(11, 79, 50, 0.16);
+}
+.placeholder { color: #8BA095; }
+.caret {
+  display: inline-block; width: 2px; height: 18px;
+  background: #0B4F32; margin-left: 2px; vertical-align: middle;
+  opacity: 0;
+}
+
+/* Inline Dropdown inside Modal/Form */
+.dd-popup {
+  position: absolute;
+  left: 0; right: 0; top: 48px;
+  background: #FFFFFF;
+  border: 1px solid #CFE0D7;
+  border-radius: 12px;
+  padding: 6px;
+  box-shadow: 0 14px 32px rgba(10,36,24,0.18);
+  opacity: 0; transform: translateY(-6px);
+  z-index: 70;
+}
+.dd-opt {
+  padding: 9px 12px; border-radius: 8px;
+  font-size: 14px; font-weight: 600; color: #223A2E;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.dd-opt.hover { background: #E6F5ED; color: #0B4F32; }
+
+/* Checkbox & Toggle */
+.check-chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 13px; border-radius: 10px;
+  border: 1.5px solid #D3E2DA; background: #FFFFFF;
+  font-size: 13.5px; font-weight: 600; color: #264033;
+}
+.check-chip.checked {
+  border-color: #0B4F32; background: #EAF7F0; color: #0B4F32;
+}
+.check-box {
+  width: 18px; height: 18px; border-radius: 5px;
+  border: 1.5px solid #9CB4A7; display: flex; align-items: center; justify-content: center;
+  font-size: 12px; color: #FFFFFF; background: #FFFFFF;
+}
+.check-chip.checked .check-box { background: #0B4F32; border-color: #0B4F32; }
+
+.toggle {
+  width: 48px; height: 26px; border-radius: 999px;
+  background: #CBD8D1; position: relative; padding: 3px;
+}
+.toggle.on { background: #16A34A; }
+.toggle-knob {
+  width: 20px; height: 20px; border-radius: 50%; background: #FFFFFF;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+.toggle.on .toggle-knob { transform: translateX(22px); }
+
+/* Toast */
+.toast {
+  position: absolute;
+  top: 86px; right: 36px;
+  padding: 14px 22px;
+  border-radius: 14px;
+  background: #0B4F32; color: #FFFFFF;
+  font-size: 14.5px; font-weight: 700;
+  display: flex; align-items: center; gap: 10px;
+  box-shadow: 0 14px 36px rgba(8,36,22,0.28);
+  opacity: 0; transform: translateY(-16px) scale(0.95);
+  z-index: 80;
+}
+
+/* Vector Map Canvas */
+.map-box {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1.5px solid #CFE0D7;
+  background: #E7F2EC;
+}
+
+/* Cursor Layer (never zoomed with camera) */
+#cursor-layer {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  z-index: 100;
+}
+#cursor-el {
+  position: absolute; left: 0; top: 0;
+  width: 38px; height: 38px;
+  transform-origin: 4px 4px;
+  filter: drop-shadow(0 5px 10px rgba(0,0,0,0.32));
+}
+.click-ripple {
+  position: absolute; left: 0; top: 0;
+  width: 56px; height: 56px;
+  margin-left: -28px; margin-top: -28px;
+  border-radius: 50%;
+  border: 4px solid #10B981;
+  background: rgba(207, 255, 66, 0.24);
+  opacity: 0; transform: scale(0.2);
+}
+
+/* Top HUD Step Pill */
+#hud-layer {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  z-index: 120;
+}
+#step-pill {
+  position: absolute;
+  top: 912px; left: 36px;
+  background: #0A291E;
+  border: 1.5px solid rgba(207, 255, 66, 0.65);
+  color: #F2FBF6;
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 13px; font-weight: 700; letter-spacing: 0.01em;
+  display: flex; align-items: center; gap: 8px;
+  box-shadow: 0 6px 18px rgba(6,24,16,0.28);
+}
+#step-pill-dot {
+  width: 8px; height: 8px; border-radius: 50%; background: #CFFF42;
+}
+
+/* Bottom Caption Dock (930px - 1080px, ZERO UI overlap) */
+#caption-dock {
+  position: absolute;
+  left: 0; top: 930px;
+  width: 1920px; height: 150px;
+  background: linear-gradient(180deg, #0C2F23 0%, #082118 100%);
+  border-top: 2px solid #184A38;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0 120px;
+}
+#progress-track {
+  position: absolute; left: 0; top: -2px;
+  width: 1920px; height: 4px;
+  background: rgba(255,255,255,0.12);
+}
+#progress-bar {
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, #34D399 0%, #CFFF42 100%);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+.cap-line {
+  position: absolute;
+  left: 110px; right: 110px;
+  text-align: center;
+  font-size: 32px; font-weight: 700; line-height: 1.32;
+  color: #CFE0D7;
+  letter-spacing: -0.015em;
+  opacity: 0;
+  transform: translateY(8px);
+}
+.cap-w {
+  display: inline-block;
+  padding: 0 3px;
+  color: #C7DBD1;
+  transition: none;
+}
+
+
+  </style>
+</head>
+<body>
+  <div id="root" data-guide-id="member-tracking" data-duration="65.442">
+    <div id="stage-viewport">
+      <div id="camera-stage">
+
+    <div class="rapi-nav">
+      <div class="rapi-brand">
+        <div class="rapi-logo">RAPI</div>
+        <div>
+          <div class="rapi-brand-title">RAPI KOTA DUMAI</div>
+          <div class="rapi-brand-sub">Wilayah 04.06</div>
+        </div>
+        <div class="rapi-brand-sep"></div>
+        <div class="rapi-brand-sys">Sistem Manajemen Bencana</div>
+      </div>
+      <div class="rapi-nav-links">
+        <div class="nav-item" id="nav-dashboard">Dashboard</div>
+        <div class="nav-item" id="nav-panduan">Panduan</div>
+        <div class="nav-item" id="nav-tentang">Tentang</div>
+        <div class="nav-item active" id="nav-menu">Menu ▾</div>
+        <div class="nav-item" id="nav-kelola">
+          Kelola ▾
+          <div class="nav-dropdown" id="kelola-dropdown">
+            <div class="nav-dd-item" id="dd-kejadian">⚠️ Kejadian</div>
+            <div class="nav-dd-item" id="dd-posko">🏕️ Posko</div>
+            <div class="nav-dd-item" id="dd-evakuasi">📍 Titik Evakuasi</div>
+            <div class="nav-dd-item" id="dd-marker">📌 Marker Kustom</div>
+            <div class="nav-dd-item" id="dd-anggota">👥 Pengguna</div>
+            <div class="nav-dd-item" id="dd-logs">📄 Log Sistem</div>
+          </div>
+        </div>
+      </div>
+      <div class="rapi-nav-right">
+        
+        <div class="avatar-chip">
+          <div class="avatar-circle">A</div>
+          <div>
+            <div class="avatar-name">Anggota Lapangan</div>
+            <div class="avatar-role">Anggota Lapangan</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="page-body" style="padding:22px 36px;">
+      <div style="display:grid;grid-template-columns:460px 1fr;gap:24px;height:810px;">
+        <!-- Left Control Panel -->
+        <div class="card" style="padding:24px;display:flex;flex-direction:column;gap:18px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <h1 style="margin:0;font-size:22px;font-weight:800;">Live Tracking</h1>
+              <div class="tbl-meta">Mode Anggota Lapangan</div>
+            </div>
+            <span class="badge badge-slate" id="trk-status-pill">● Nonaktif</span>
+          </div>
+
+          <div style="position:relative;">
+            <label class="field-label">Unit Penugasan Aktif</label>
+            <div class="input-box" id="box-unit" style="justify-content:space-between;"><span id="txt-unit" class="placeholder">Pilih unit penugasan...</span><span>▾</span></div>
+            <div class="dd-popup" id="dd-unit">
+              <div class="dd-opt hover" id="opt-trc01"><span>🚐 TRC-01 · Regu A (Evakuasi)</span><span>✓</span></div>
+              <div class="dd-opt"><span>🚑 MED-02 · Tim Medis</span></div>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#F5FAF7;border:1px solid #E0ECE5;border-radius:12px;padding:14px;">
+            <div><div class="tbl-meta">GPS Akurasi</div><div id="gps-acc" style="font-weight:800;font-size:15px;">Belum aktif</div></div>
+            <div><div class="tbl-meta">Terakhir Kirim</div><div id="gps-last" style="font-weight:800;font-size:15px;">-</div></div>
+          </div>
+
+          <div class="btn btn-primary" id="btn-start-trk" style="height:50px;font-size:15.5px;">▶ Mulai Tracking</div>
+          <div class="btn btn-outline" id="btn-stop-trk" style="height:46px;opacity:0.45;border-color:#F59E0B;color:#B45309;">■ Hentikan Tracking</div>
+
+          <div style="border-top:1px solid #E7F0EB;padding-top:14px;">
+            <label class="field-label">Status Pergerakan Unit</label>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <div class="btn btn-outline btn-sm" id="st-menuju">🚐 Menuju Lokasi</div>
+              <div class="btn btn-outline btn-sm" id="st-dilokasi">📍 Di Lokasi</div>
+            </div>
+          </div>
+
+          <div style="margin-top:auto;border:1.5px solid #FECACA;background:#FEF2F2;border-radius:14px;padding:14px;">
+            <div style="font-size:12.5px;font-weight:800;color:#991B1B;margin-bottom:8px;">DARURAT LAPANGAN</div>
+            <div class="btn btn-danger" id="btn-sos" style="width:100%;">🚨 Kirim Sinyal SOS</div>
+          </div>
+        </div>
+
+        <!-- Right Map Panel -->
+        <div class="map-box" style="height:100%;">
+          
+    <svg viewBox="0 0 1360 810" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" style="display:block;">
+      <rect width="1360" height="810" fill="#E6F1EA"/>
+      <!-- Water / Selat Rupat at top-right -->
+      <path d="M 761 0 L 1360 0 L 1360 291 Q 1060 210 870 145 Z" fill="#C7E4F6"/>
+      <!-- City land blocks -->
+      <rect x="40" y="55" width="170" height="110" rx="14" fill="#DCEAE1"/>
+      <rect x="245" y="70" width="210" height="130" rx="14" fill="#DCEAE1"/>
+      <rect x="60" y="210" width="185" height="145" rx="14" fill="#D8E8DE"/>
+      <rect x="285" y="235" width="230" height="140" rx="14" fill="#D8E8DE"/>
+      <rect x="560" y="245" width="210" height="145" rx="14" fill="#DCEAE1"/>
+      <rect x="110" y="395" width="260" height="125" rx="14" fill="#D8E8DE"/>
+      <rect x="420" y="410" width="290" height="115" rx="14" fill="#DCEAE1"/>
+      <!-- Secondary roads -->
+      <g stroke="#FFFFFF" stroke-width="6" fill="none" stroke-linecap="round">
+        <path d="M 0 190 L 1360 215"/>
+        <path d="M 0 380 L 1360 395"/>
+        <path d="M 230 0 L 265 810"/>
+        <path d="M 535 120 L 545 810"/>
+      </g>
+      <!-- Arterial roads -->
+      <g stroke="#F8FAFC" stroke-width="11" fill="none" stroke-linecap="round">
+        <path d="M -20 305 Q 280 280 540 315 T 1380 260"/>
+        <path d="M 380 -10 Q 395 260 410 820"/>
+      </g>
+      <g stroke="#CBDAD2" stroke-width="1.5" stroke-dasharray="8 8" fill="none">
+        <path d="M -20 305 Q 280 280 540 315 T 1380 260"/>
+      </g>
+      <!-- District labels -->
+      <g fill="#5B7869" font-family="Inter,sans-serif" font-size="13" font-weight="700" letter-spacing="0.06em">
+        <text x="85" y="118">DUMAI BARAT</text>
+        <text x="305" y="140">DUMAI KOTA</text>
+        <text x="320" y="340">BUKIT DATUK</text>
+        <text x="605" y="315">DUMAI TIMUR</text>
+        <text x="160" y="465">DUMAI SELATAN</text>
+      </g>
+    </svg>
+    
+          <!-- Live Unit Pin -->
+          <div id="unit-pin-wrap" style="position:absolute;left:52%;top:54%;opacity:0;transform:scale(0.3);">
+            <div id="unit-pulse" style="position:absolute;left:-32px;top:-32px;width:64px;height:64px;border-radius:50%;background:rgba(22,163,74,0.28);"></div>
+            <div style="position:absolute;left:-16px;top:-16px;width:32px;height:32px;border-radius:50%;background:#16A34A;border:4px solid #FFF;box-shadow:0 4px 14px rgba(22,163,74,0.45);"></div>
+            <div style="position:absolute;left:22px;top:-22px;background:#0B4F32;color:#FFF;padding:7px 14px;border-radius:10px;white-space:nowrap;font-size:13px;font-weight:700;box-shadow:0 8px 20px rgba(8,28,18,0.25);">
+              TRC-01 · Regu A <span id="pin-status-tag" style="color:#CFFF42;">(Aktif)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GPS Permission Dialog -->
+      <div class="modal-backdrop" id="gps-modal-bg">
+        <div class="modal-card" id="gps-modal-card" style="width:460px;">
+          <div class="modal-header"><div class="modal-header-title">📍 Izin Akses Lokasi GPS</div></div>
+          <div class="modal-body">
+            <p style="margin:0;font-size:15px;line-height:1.55;color:#2A4336;">RAPI Kota Dumai meminta izin mengakses lokasi perangkat untuk mengirim koordinat unit <strong>TRC-01</strong> ke posko.</p>
+          </div>
+          <div class="modal-footer">
+            <div class="btn btn-outline">Tolak</div>
+            <div class="btn btn-primary" id="btn-allow-gps">Izinkan</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="toast" id="toast-trk">✓ Live Tracking aktif · Posisi terkirim ke posko</div>
+      <div class="toast" id="toast-stop" style="background:#334155;">■ Sesi Live Tracking dihentikan</div>
+    </div>
+    
+      </div>
+    </div>
+
+    <div id="cursor-layer">
+      <div id="click-ripple" class="click-ripple"></div>
+      <div id="cursor-el">
+        <svg viewBox="0 0 36 36" width="38" height="38" fill="none">
+          <path d="M5 3L5 29L12.5 22L17.8 33L21.8 31.1L16.6 20.3L26.5 20.3L5 3Z" fill="#0B1F16" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <div id="hud-layer">
+      <div id="step-pill"><span id="step-pill-dot"></span><span id="step-pill-text">Pengantar</span></div>
+      <div id="caption-dock">
+        <div id="progress-track"><div id="progress-bar"></div></div>
+<div id="cap-00" class="cap-line"><span id="cap-00-w-00" class="cap-w">Sedang</span> <span id="cap-00-w-01" class="cap-w">bertugas</span> <span id="cap-00-w-02" class="cap-w">di</span> <span id="cap-00-w-03" class="cap-w">lapangan</span> <span id="cap-00-w-04" class="cap-w">Aktifkan</span> <span id="cap-00-w-05" class="cap-w">Live</span> <span id="cap-00-w-06" class="cap-w">Tracking</span> <span id="cap-00-w-07" class="cap-w">agar</span> <span id="cap-00-w-08" class="cap-w">posko</span> <span id="cap-00-w-09" class="cap-w">bisa</span> <span id="cap-00-w-10" class="cap-w">memantau</span> <span id="cap-00-w-11" class="cap-w">posisi</span> <span id="cap-00-w-12" class="cap-w">dan</span> <span id="cap-00-w-13" class="cap-w">status</span> <span id="cap-00-w-14" class="cap-w">unitmu</span> <span id="cap-00-w-15" class="cap-w">secara</span> <span id="cap-00-w-16" class="cap-w">langsung</span></div>
+<div id="cap-01" class="cap-line"><span id="cap-01-w-00" class="cap-w">Buka</span> <span id="cap-01-w-01" class="cap-w">menu</span> <span id="cap-01-w-02" class="cap-w">Live</span> <span id="cap-01-w-03" class="cap-w">Tracking</span> <span id="cap-01-w-04" class="cap-w">lalu</span> <span id="cap-01-w-05" class="cap-w">klik</span> <span id="cap-01-w-06" class="cap-w">dropdown</span> <span id="cap-01-w-07" class="cap-w">Unit</span> <span id="cap-01-w-08" class="cap-w">Penugasan</span> <span id="cap-01-w-09" class="cap-w">dan</span> <span id="cap-01-w-10" class="cap-w">pilih</span> <span id="cap-01-w-11" class="cap-w">unit</span> <span id="cap-01-w-12" class="cap-w">tugasmu</span> <span id="cap-01-w-13" class="cap-w">misalnya</span> <span id="cap-01-w-14" class="cap-w">TRC-01</span> <span id="cap-01-w-15" class="cap-w">Regu</span> <span id="cap-01-w-16" class="cap-w">A</span></div>
+<div id="cap-02" class="cap-line"><span id="cap-02-w-00" class="cap-w">Klik</span> <span id="cap-02-w-01" class="cap-w">tombol</span> <span id="cap-02-w-02" class="cap-w">hijau</span> <span id="cap-02-w-03" class="cap-w">Mulai</span> <span id="cap-02-w-04" class="cap-w">Tracking</span> <span id="cap-02-w-05" class="cap-w">lalu</span> <span id="cap-02-w-06" class="cap-w">tekan</span> <span id="cap-02-w-07" class="cap-w">Izinkan</span> <span id="cap-02-w-08" class="cap-w">pada</span> <span id="cap-02-w-09" class="cap-w">dialog</span> <span id="cap-02-w-10" class="cap-w">akses</span> <span id="cap-02-w-11" class="cap-w">GPS</span> <span id="cap-02-w-12" class="cap-w">agar</span> <span id="cap-02-w-13" class="cap-w">titik</span> <span id="cap-02-w-14" class="cap-w">lokasi</span> <span id="cap-02-w-15" class="cap-w">muncul</span> <span id="cap-02-w-16" class="cap-w">di</span> <span id="cap-02-w-17" class="cap-w">peta</span></div>
+<div id="cap-03" class="cap-line"><span id="cap-03-w-00" class="cap-w">Saat</span> <span id="cap-03-w-01" class="cap-w">indikator</span> <span id="cap-03-w-02" class="cap-w">LIVE</span> <span id="cap-03-w-03" class="cap-w">menyala</span> <span id="cap-03-w-04" class="cap-w">hijau</span> <span id="cap-03-w-05" class="cap-w">posisi</span> <span id="cap-03-w-06" class="cap-w">unitmu</span> <span id="cap-03-w-07" class="cap-w">terus</span> <span id="cap-03-w-08" class="cap-w">diperbarui</span> <span id="cap-03-w-09" class="cap-w">otomatis</span> <span id="cap-03-w-10" class="cap-w">di</span> <span id="cap-03-w-11" class="cap-w">peta</span> <span id="cap-03-w-12" class="cap-w">operasional</span> <span id="cap-03-w-13" class="cap-w">posko</span></div>
+<div id="cap-04" class="cap-line"><span id="cap-04-w-00" class="cap-w">Perbarui</span> <span id="cap-04-w-01" class="cap-w">status</span> <span id="cap-04-w-02" class="cap-w">unit</span> <span id="cap-04-w-03" class="cap-w">dari</span> <span id="cap-04-w-04" class="cap-w">Menuju</span> <span id="cap-04-w-05" class="cap-w">Lokasi</span> <span id="cap-04-w-06" class="cap-w">menjadi</span> <span id="cap-04-w-07" class="cap-w">Di</span> <span id="cap-04-w-08" class="cap-w">Lokasi</span> <span id="cap-04-w-09" class="cap-w">Gunakan</span> <span id="cap-04-w-10" class="cap-w">tombol</span> <span id="cap-04-w-11" class="cap-w">merah</span> <span id="cap-04-w-12" class="cap-w">SOS</span> <span id="cap-04-w-13" class="cap-w">hanya</span> <span id="cap-04-w-14" class="cap-w">saat</span> <span id="cap-04-w-15" class="cap-w">butuh</span> <span id="cap-04-w-16" class="cap-w">bantuan</span> <span id="cap-04-w-17" class="cap-w">darurat</span></div>
+<div id="cap-05" class="cap-line"><span id="cap-05-w-00" class="cap-w">Setelah</span> <span id="cap-05-w-01" class="cap-w">tugas</span> <span id="cap-05-w-02" class="cap-w">selesai</span> <span id="cap-05-w-03" class="cap-w">atau</span> <span id="cap-05-w-04" class="cap-w">sebelum</span> <span id="cap-05-w-05" class="cap-w">berganti</span> <span id="cap-05-w-06" class="cap-w">unit</span> <span id="cap-05-w-07" class="cap-w">klik</span> <span id="cap-05-w-08" class="cap-w">Hentikan</span> <span id="cap-05-w-09" class="cap-w">Tracking</span> <span id="cap-05-w-10" class="cap-w">lalu</span> <span id="cap-05-w-11" class="cap-w">konfirmasi</span> <span id="cap-05-w-12" class="cap-w">penghentian</span> <span id="cap-05-w-13" class="cap-w">sesi</span></div>
+<div id="cap-06" class="cap-line"><span id="cap-06-w-00" class="cap-w">Status</span> <span id="cap-06-w-01" class="cap-w">kembali</span> <span id="cap-06-w-02" class="cap-w">Nonaktif</span> <span id="cap-06-w-03" class="cap-w">dan</span> <span id="cap-06-w-04" class="cap-w">pengiriman</span> <span id="cap-06-w-05" class="cap-w">lokasi</span> <span id="cap-06-w-06" class="cap-w">berhenti</span> <span id="cap-06-w-07" class="cap-w">otomatis</span> <span id="cap-06-w-08" class="cap-w">sehingga</span> <span id="cap-06-w-09" class="cap-w">privasi</span> <span id="cap-06-w-10" class="cap-w">perangkat</span> <span id="cap-06-w-11" class="cap-w">tetap</span> <span id="cap-06-w-12" class="cap-w">terjaga</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+
+function moveCursor(tl, x, y, at, dur = 0.55) {
+  tl.to("#cursor-el", { x, y, duration: dur, ease: "power2.inOut" }, at);
+}
+
+function clickAt(tl, x, y, targetSel, at) {
+  tl.to("#cursor-el", { scale: 0.84, duration: 0.08, ease: "power2.in" }, at);
+  tl.to("#cursor-el", { scale: 1, duration: 0.14, ease: "back.out(2)" }, at + 0.08);
+  tl.set("#click-ripple", { x, y, scale: 0.25, opacity: 0.95 }, at);
+  tl.to("#click-ripple", { scale: 1.65, opacity: 0, duration: 0.42, ease: "power2.out" }, at);
+  if (targetSel) {
+    tl.to(targetSel, { scale: 0.96, duration: 0.08, ease: "power2.in" }, at);
+    tl.to(targetSel, { scale: 1, duration: 0.14, ease: "back.out(1.8)" }, at + 0.08);
+  }
+}
+
+function camTo(tl, scale, x, y, at, dur = 0.75) {
+  tl.to("#camera-stage", { scale, x, y, duration: dur, ease: "power2.inOut" }, at);
+}
+
+function typeText(tl, boxSel, textSel, caretSel, fullText, at, dur = 1.2) {
+  const obj = { n: 0 };
+  const el = document.querySelector(textSel);
+  const box = boxSel ? document.querySelector(boxSel) : null;
+  const caret = caretSel ? document.querySelector(caretSel) : null;
+  const placeholder = el ? el.dataset.placeholder || "" : "";
+  tl.call(() => {
+    if (box) box.classList.add("focused");
+    if (caret) caret.style.opacity = "1";
+  }, null, at);
+  tl.to(obj, {
+    n: fullText.length,
+    duration: dur,
+    ease: "none",
+    onUpdate: () => {
+      const k = Math.round(obj.n);
+      if (el) {
+        if (k === 0 && placeholder) {
+          el.textContent = placeholder;
+          el.classList.add("placeholder");
+        } else {
+          el.textContent = fullText.slice(0, k);
+          el.classList.remove("placeholder");
+        }
+      }
+    }
+  }, at);
+  tl.call(() => {
+    if (box) box.classList.remove("focused");
+    if (caret) caret.style.opacity = "0";
+  }, null, at + dur + 0.18);
+}
+
+function openModal(tl, backdropSel, cardSel, at) {
+  tl.to(backdropSel, { opacity: 1, duration: 0.28, ease: "power2.out" }, at);
+  tl.to(cardSel, { opacity: 1, scale: 1, y: 0, duration: 0.36, ease: "back.out(1.3)" }, at + 0.04);
+}
+
+function closeModal(tl, backdropSel, cardSel, at) {
+  tl.to(cardSel, { opacity: 0, scale: 0.94, y: 14, duration: 0.24, ease: "power2.in" }, at);
+  tl.to(backdropSel, { opacity: 0, duration: 0.24, ease: "power2.in" }, at + 0.04);
+}
+
+function showToast(tl, sel, at, hold = 2.6) {
+  tl.to(sel, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(1.5)" }, at);
+  tl.to(sel, { opacity: 0, y: -12, duration: 0.28, ease: "power2.in" }, at + hold);
+}
+
+function setStepLabel(tl, label, at) {
+  tl.call(() => {
+    const el = document.getElementById("step-pill-text");
+    if (el) el.textContent = label;
+  }, null, at);
+}
+
+    const tl = gsap.timeline({ paused: true });
+    gsap.set("#cursor-el", { x: 960, y: 460 });
+    const SEGS = {"hook": {"start": 0.35, "end": 9.854, "duration": 9.504}, "select-unit": {"start": 10.304, "end": 19.664, "duration": 9.36}, "start-gps": {"start": 20.064, "end": 28.704, "duration": 8.64}, "live-active": {"start": 29.154, "end": 37.362, "duration": 8.208}, "update-status": {"start": 37.762, "end": 47.65, "duration": 9.888}, "stop-tracking": {"start": 48.1, "end": 55.636, "duration": 7.536}, "wrap": {"start": 56.086, "end": 63.742, "duration": 7.656}};
+
+tl.fromTo("#progress-bar", { scaleX: 0 }, { scaleX: 1, duration: 65.442, ease: "none" }, 0);
+tl.to("#cap-00-w-00", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 0.450);tl.to("#cap-00-w-00", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 0.919);
+tl.to("#cap-00-w-01", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 0.919);tl.to("#cap-00-w-01", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 1.580);
+tl.to("#cap-00-w-02", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 1.580);tl.to("#cap-00-w-02", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 1.724);
+tl.to("#cap-00-w-03", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 1.724);tl.to("#cap-00-w-03", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 2.397);
+tl.to("#cap-00-w-04", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 3.200);tl.to("#cap-00-w-04", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 3.801);
+tl.to("#cap-00-w-05", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 3.801);tl.to("#cap-00-w-05", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 4.006);
+tl.to("#cap-00-w-06", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 4.006);tl.to("#cap-00-w-06", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 4.498);
+tl.to("#cap-00-w-07", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 4.498);tl.to("#cap-00-w-07", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 4.799);
+tl.to("#cap-00-w-08", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 4.799);tl.to("#cap-00-w-08", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 5.328);
+tl.to("#cap-00-w-09", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 5.328);tl.to("#cap-00-w-09", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 5.676);
+tl.to("#cap-00-w-10", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 5.676);tl.to("#cap-00-w-10", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 6.121);
+tl.to("#cap-00-w-11", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 6.121);tl.to("#cap-00-w-11", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 6.698);
+tl.to("#cap-00-w-12", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 6.698);tl.to("#cap-00-w-12", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 6.914);
+tl.to("#cap-00-w-13", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 6.914);tl.to("#cap-00-w-13", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 7.359);
+tl.to("#cap-00-w-14", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 7.359);tl.to("#cap-00-w-14", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 7.912);
+tl.to("#cap-00-w-15", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 7.912);tl.to("#cap-00-w-15", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 8.369);
+tl.to("#cap-00-w-16", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 8.369);tl.to("#cap-00-w-16", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 9.030);
+tl.fromTo("#cap-00", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 0.300);tl.to("#cap-00", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 10.074);
+setStepLabel(tl, "Pengantar", 0.300);
+tl.to("#cap-01-w-00", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 10.404);tl.to("#cap-01-w-00", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 10.825);
+tl.to("#cap-01-w-01", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 10.825);tl.to("#cap-01-w-01", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 11.089);
+tl.to("#cap-01-w-02", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 11.089);tl.to("#cap-01-w-02", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 11.341);
+tl.to("#cap-01-w-03", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 11.341);tl.to("#cap-01-w-03", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 11.991);
+tl.to("#cap-01-w-04", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 12.303);tl.to("#cap-01-w-04", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 12.616);
+tl.to("#cap-01-w-05", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 12.616);tl.to("#cap-01-w-05", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 12.892);
+tl.to("#cap-01-w-06", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 12.892);tl.to("#cap-01-w-06", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 13.373);
+tl.to("#cap-01-w-07", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 13.373);tl.to("#cap-01-w-07", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 13.709);
+tl.to("#cap-01-w-08", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 13.709);tl.to("#cap-01-w-08", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 14.310);
+tl.to("#cap-01-w-09", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 14.310);tl.to("#cap-01-w-09", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 14.479);
+tl.to("#cap-01-w-10", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 14.479);tl.to("#cap-01-w-10", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 14.827);
+tl.to("#cap-01-w-11", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 14.827);tl.to("#cap-01-w-11", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 15.116);
+tl.to("#cap-01-w-12", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 15.116);tl.to("#cap-01-w-12", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 15.813);
+tl.to("#cap-01-w-13", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 16.125);tl.to("#cap-01-w-13", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 16.666);
+tl.to("#cap-01-w-14", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 16.666);tl.to("#cap-01-w-14", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 17.952);
+tl.to("#cap-01-w-15", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 17.952);tl.to("#cap-01-w-15", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 18.325);
+tl.to("#cap-01-w-16", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 18.325);tl.to("#cap-01-w-16", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 18.854);
+tl.fromTo("#cap-01", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 10.254);tl.to("#cap-01", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 19.884);
+setStepLabel(tl, "Langkah 1 · Pilih Unit", 10.254);
+tl.to("#cap-02-w-00", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 20.164);tl.to("#cap-02-w-00", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 20.477);
+tl.to("#cap-02-w-01", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 20.477);tl.to("#cap-02-w-01", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 20.849);
+tl.to("#cap-02-w-02", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 20.849);tl.to("#cap-02-w-02", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 21.246);
+tl.to("#cap-02-w-03", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 21.246);tl.to("#cap-02-w-03", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 21.570);
+tl.to("#cap-02-w-04", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 21.570);tl.to("#cap-02-w-04", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 22.195);
+tl.to("#cap-02-w-05", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 22.568);tl.to("#cap-02-w-05", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 22.880);
+tl.to("#cap-02-w-06", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 22.880);tl.to("#cap-02-w-06", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 23.181);
+tl.to("#cap-02-w-07", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 23.181);tl.to("#cap-02-w-07", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 23.794);
+tl.to("#cap-02-w-08", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 23.794);tl.to("#cap-02-w-08", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 23.998);
+tl.to("#cap-02-w-09", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 23.998);tl.to("#cap-02-w-09", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 24.335);
+tl.to("#cap-02-w-10", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 24.335);tl.to("#cap-02-w-10", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 24.900);
+tl.to("#cap-02-w-11", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 24.900);tl.to("#cap-02-w-11", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 25.561);
+tl.to("#cap-02-w-12", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 25.561);tl.to("#cap-02-w-12", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 25.969);
+tl.to("#cap-02-w-13", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 25.969);tl.to("#cap-02-w-13", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 26.366);
+tl.to("#cap-02-w-14", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 26.366);tl.to("#cap-02-w-14", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 26.787);
+tl.to("#cap-02-w-15", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 26.787);tl.to("#cap-02-w-15", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 27.291);
+tl.to("#cap-02-w-16", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 27.291);tl.to("#cap-02-w-16", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 27.400);
+tl.to("#cap-02-w-17", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 27.400);tl.to("#cap-02-w-17", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 27.892);
+tl.fromTo("#cap-02", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 20.014);tl.to("#cap-02", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 28.924);
+setStepLabel(tl, "Langkah 2 · Mulai & Izin GPS", 20.014);
+tl.to("#cap-03-w-00", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 29.254);tl.to("#cap-03-w-00", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 29.735);
+tl.to("#cap-03-w-01", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 29.735);tl.to("#cap-03-w-01", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 30.264);
+tl.to("#cap-03-w-02", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 30.264);tl.to("#cap-03-w-02", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 30.600);
+tl.to("#cap-03-w-03", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 30.600);tl.to("#cap-03-w-03", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 30.949);
+tl.to("#cap-03-w-04", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 30.949);tl.to("#cap-03-w-04", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 31.598);
+tl.to("#cap-03-w-05", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 31.898);tl.to("#cap-03-w-05", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 32.403);
+tl.to("#cap-03-w-06", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 32.403);tl.to("#cap-03-w-06", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 32.932);
+tl.to("#cap-03-w-07", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 32.932);tl.to("#cap-03-w-07", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 33.328);
+tl.to("#cap-03-w-08", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 33.328);tl.to("#cap-03-w-08", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 33.857);
+tl.to("#cap-03-w-09", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 33.857);tl.to("#cap-03-w-09", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 34.735);
+tl.to("#cap-03-w-10", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 34.735);tl.to("#cap-03-w-10", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 34.843);
+tl.to("#cap-03-w-11", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 34.843);tl.to("#cap-03-w-11", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 35.131);
+tl.to("#cap-03-w-12", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 35.131);tl.to("#cap-03-w-12", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 35.937);
+tl.to("#cap-03-w-13", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 35.937);tl.to("#cap-03-w-13", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 36.550);
+tl.fromTo("#cap-03", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 29.104);tl.to("#cap-03", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 37.582);
+setStepLabel(tl, "Langkah 3 · Posisi Aktif", 29.104);
+tl.to("#cap-04-w-00", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 37.860);tl.to("#cap-04-w-00", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 38.533);
+tl.to("#cap-04-w-01", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 38.533);tl.to("#cap-04-w-01", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 38.954);
+tl.to("#cap-04-w-02", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 38.954);tl.to("#cap-04-w-02", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 39.350);
+tl.to("#cap-04-w-03", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 39.350);tl.to("#cap-04-w-03", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 39.567);
+tl.to("#cap-04-w-04", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 39.567);tl.to("#cap-04-w-04", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 39.939);
+tl.to("#cap-04-w-05", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 39.939);tl.to("#cap-04-w-05", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 40.516);
+tl.to("#cap-04-w-06", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 40.516);tl.to("#cap-04-w-06", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 41.189);
+tl.to("#cap-04-w-07", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 41.189);tl.to("#cap-04-w-07", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 41.370);
+tl.to("#cap-04-w-08", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 41.370);tl.to("#cap-04-w-08", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 42.151);
+tl.to("#cap-04-w-09", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 42.956);tl.to("#cap-04-w-09", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 43.557);
+tl.to("#cap-04-w-10", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 43.557);tl.to("#cap-04-w-10", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 43.918);
+tl.to("#cap-04-w-11", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 43.918);tl.to("#cap-04-w-11", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 44.206);
+tl.to("#cap-04-w-12", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 44.206);tl.to("#cap-04-w-12", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 44.615);
+tl.to("#cap-04-w-13", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 44.615);tl.to("#cap-04-w-13", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 45.132);
+tl.to("#cap-04-w-14", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 45.132);tl.to("#cap-04-w-14", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 45.468);
+tl.to("#cap-04-w-15", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 45.468);tl.to("#cap-04-w-15", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 45.817);
+tl.to("#cap-04-w-16", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 45.817);tl.to("#cap-04-w-16", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 46.358);
+tl.to("#cap-04-w-17", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 46.358);tl.to("#cap-04-w-17", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 46.838);
+tl.fromTo("#cap-04", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 37.712);tl.to("#cap-04", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 47.870);
+setStepLabel(tl, "Langkah 4 · Status & SOS", 37.712);
+tl.to("#cap-05-w-00", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 48.200);tl.to("#cap-05-w-00", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 48.681);
+tl.to("#cap-05-w-01", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 48.681);tl.to("#cap-05-w-01", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 49.017);
+tl.to("#cap-05-w-02", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 49.017);tl.to("#cap-05-w-02", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 49.462);
+tl.to("#cap-05-w-03", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 49.462);tl.to("#cap-05-w-03", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 49.823);
+tl.to("#cap-05-w-04", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 49.823);tl.to("#cap-05-w-04", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 50.255);
+tl.to("#cap-05-w-05", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 50.255);tl.to("#cap-05-w-05", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 50.724);
+tl.to("#cap-05-w-06", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 50.724);tl.to("#cap-05-w-06", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 51.181);
+tl.to("#cap-05-w-07", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 51.529);tl.to("#cap-05-w-07", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 51.758);
+tl.to("#cap-05-w-08", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 51.758);tl.to("#cap-05-w-08", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 52.202);
+tl.to("#cap-05-w-09", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 52.202);tl.to("#cap-05-w-09", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 52.599);
+tl.to("#cap-05-w-10", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 52.599);tl.to("#cap-05-w-10", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 52.911);
+tl.to("#cap-05-w-11", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 52.911);tl.to("#cap-05-w-11", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 53.597);
+tl.to("#cap-05-w-12", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 53.597);tl.to("#cap-05-w-12", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 54.258);
+tl.to("#cap-05-w-13", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 54.258);tl.to("#cap-05-w-13", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 54.823);
+tl.fromTo("#cap-05", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 48.050);tl.to("#cap-05", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 55.856);
+setStepLabel(tl, "Langkah 5 · Hentikan Sesi", 48.050);
+tl.to("#cap-06-w-00", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 56.186);tl.to("#cap-06-w-00", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 56.775);
+tl.to("#cap-06-w-01", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 56.775);tl.to("#cap-06-w-01", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 57.160);
+tl.to("#cap-06-w-02", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 57.160);tl.to("#cap-06-w-02", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 57.881);
+tl.to("#cap-06-w-03", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 57.881);tl.to("#cap-06-w-03", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 58.073);
+tl.to("#cap-06-w-04", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 58.073);tl.to("#cap-06-w-04", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 58.554);
+tl.to("#cap-06-w-05", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 58.554);tl.to("#cap-06-w-05", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 59.011);
+tl.to("#cap-06-w-06", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 59.011);tl.to("#cap-06-w-06", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 59.479);
+tl.to("#cap-06-w-07", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 59.479);tl.to("#cap-06-w-07", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 60.285);
+tl.to("#cap-06-w-08", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 60.285);tl.to("#cap-06-w-08", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 60.801);
+tl.to("#cap-06-w-09", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 60.801);tl.to("#cap-06-w-09", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 61.282);
+tl.to("#cap-06-w-10", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 61.282);tl.to("#cap-06-w-10", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 61.823);
+tl.to("#cap-06-w-11", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 61.823);tl.to("#cap-06-w-11", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 62.184);
+tl.to("#cap-06-w-12", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 62.184);tl.to("#cap-06-w-12", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 62.941);
+tl.fromTo("#cap-06", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 56.036);tl.to("#cap-06", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 63.962);
+setStepLabel(tl, "Selesai · Sesi Berakhir", 56.036);
+
+
+    const s1 = SEGS["select-unit"].start;
+    const s2 = SEGS["start-gps"].start;
+    const s3 = SEGS["live-active"].start;
+    const s4 = SEGS["update-status"].start;
+    const s5 = SEGS["stop-tracking"].start;
+    const s6 = SEGS["wrap"].start;
+
+    // Step 1: Select Unit
+    camTo(tl, 1.14, 0, -10, s1 + 0.1, 0.6);
+    moveCursor(tl, 260, 228, s1 + 0.2, 0.55);
+    clickAt(tl, 260, 228, "#box-unit", s1 + 0.8);
+    tl.to("#dd-unit", { opacity: 1, y: 0, duration: 0.2 }, s1 + 0.85);
+    moveCursor(tl, 260, 290, s1 + 1.25, 0.35);
+    clickAt(tl, 260, 290, "#opt-trc01", s1 + 1.65);
+    tl.call(() => {
+      const t = document.getElementById("txt-unit");
+      t.textContent = "TRC-01 · Regu A (Evakuasi)"; t.classList.remove("placeholder");
+    }, null, s1 + 1.7);
+    tl.to("#dd-unit", { opacity: 0, y: -6, duration: 0.16 }, s1 + 1.72);
+
+    // Step 2: Click Mulai Tracking & Allow GPS
+    moveCursor(tl, 260, 405, s2 + 0.15, 0.5);
+    clickAt(tl, 260, 405, "#btn-start-trk", s2 + 0.72);
+    camTo(tl, 1.0, 0, 0, s2 + 0.75, 0.5);
+    openModal(tl, "#gps-modal-bg", "#gps-modal-card", s2 + 0.82);
+
+    moveCursor(tl, 1110, 560, s2 + 1.5, 0.5);
+    clickAt(tl, 1110, 560, "#btn-allow-gps", s2 + 2.08);
+    closeModal(tl, "#gps-modal-bg", "#gps-modal-card", s2 + 2.2);
+
+    // Step 3: Live Active Pin + Pulse
+    tl.call(() => {
+      const p = document.getElementById("trk-status-pill");
+      p.textContent = "● LIVE"; p.className = "badge badge-green";
+      document.getElementById("gps-acc").textContent = "± 6 meter";
+      document.getElementById("gps-last").textContent = "Baru saja";
+      document.getElementById("btn-stop-trk").style.opacity = "1";
+    }, null, s3 - 0.1);
+    tl.to("#unit-pin-wrap", { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.7)" }, s3);
+    tl.to("#unit-pulse", { scale: 1.9, opacity: 0, duration: 1.4, repeat: 8, ease: "power1.out" }, s3 + 0.2);
+    showToast(tl, "#toast-trk", s3 + 0.1, 2.8);
+    camTo(tl, 1.12, -160, -40, s3 + 0.6, 0.8);
+
+    // Step 4: Update Status & highlight SOS
+    camTo(tl, 1.12, 0, -90, s4 + 0.05, 0.65);
+    moveCursor(tl, 155, 635, s4 + 0.3, 0.45);
+    clickAt(tl, 155, 635, "#st-menuju", s4 + 0.8);
+    tl.call(() => {
+      document.getElementById("st-menuju").className = "btn btn-soft btn-sm";
+      document.getElementById("pin-status-tag").textContent = "(Menuju Lokasi)";
+    }, null, s4 + 0.86);
+
+    moveCursor(tl, 355, 635, s4 + 1.5, 0.45);
+    clickAt(tl, 355, 635, "#st-dilokasi", s4 + 2.0);
+    tl.call(() => {
+      document.getElementById("st-menuju").className = "btn btn-outline btn-sm";
+      document.getElementById("st-dilokasi").className = "btn btn-primary btn-sm";
+      document.getElementById("pin-status-tag").textContent = "(Di Lokasi)";
+    }, null, s4 + 2.06);
+
+    // Point briefly to SOS without clicking
+    moveCursor(tl, 260, 795, s4 + 3.0, 0.65);
+    tl.to("#btn-sos", { boxShadow: "0 0 0 6px rgba(220,38,38,0.3)", duration: 0.35, yoyo: true, repeat: 3 }, s4 + 3.5);
+
+    // Step 5: Hentikan Tracking
+    camTo(tl, 1.0, 0, 0, s5 + 0.05, 0.55);
+    moveCursor(tl, 260, 485, s5 + 0.35, 0.55);
+    clickAt(tl, 260, 485, "#btn-stop-trk", s5 + 0.98);
+    tl.call(() => {
+      const p = document.getElementById("trk-status-pill");
+      p.textContent = "● Nonaktif"; p.className = "badge badge-slate";
+      document.getElementById("gps-acc").textContent = "Dihentikan";
+      document.getElementById("btn-stop-trk").style.opacity = "0.45";
+    }, null, s5 + 1.15);
+    tl.to("#unit-pin-wrap", { opacity: 0.25, duration: 0.45 }, s6);
+    showToast(tl, "#toast-stop", s5 + 1.2, 3.0);
+    
+
+    // Pad timeline to exact duration
+    tl.to({}, { duration: 0.01 }, 65.442);
+    window.__tl = tl;
+    window.__duration = 65.442;
+    tl.seek(0);
+  </script>
+</body>
 </html>

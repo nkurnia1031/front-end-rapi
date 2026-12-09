@@ -1,27 +1,921 @@
 <!doctype html>
-<html lang="id" data-resolution="landscape">
-  <head>
-    <meta charset="utf-8"><meta name="viewport" content="width=1920,height=1080">
-    <script src="assets/vendor/gsap.min.js"></script>
-    <style>
-      * { box-sizing:border-box; } html,body { margin:0;width:1920px;height:1080px;overflow:hidden;background:#F7FAF8; }
-      #root { position:relative;width:1920px;height:1080px;overflow:hidden; }
-    </style>
-  </head>
-  <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="36.419" data-width="1920" data-height="1080">
-      <div id="screen-01" class="clip" data-composition-id="screen-01" data-composition-src="compositions/screen-01.html" data-start="0.000" data-duration="22.433" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:1;"></div><div id="screen-02" class="clip" data-composition-id="screen-02" data-composition-src="compositions/screen-02.html" data-start="22.213" data-duration="14.205" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:2;"></div>
-      <div id="guide-overlays" class="clip" data-composition-id="guide-overlays" data-composition-src="compositions/overlays.html" data-start="0" data-duration="36.419" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:100;"></div>
-      <div id="guide-captions" class="clip" data-composition-id="guide-captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="36.419" data-track-index="2" data-track-kind="captions" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:110;"></div>
-      <audio id="guide-narration" class="clip" data-start="0" data-duration="34.619" data-track-index="3" data-volume="1" src="assets/voice/narration.wav"></audio>
-      <audio id="guide-music" class="clip" data-start="0" data-duration="36.419" data-track-index="4" data-volume="0.043" data-fade-in="0.4" data-fade-out="1.5" src="assets/bgm/track.mp3"></audio>
-    </div>
-    <script>
-      const tl = gsap.timeline({ paused:true });
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1920,height=1080" />
+  <title>Panduan RAPI — Baca Log Sistem dan ekspor laporan kejadian</title>
+  <script src="../../assets/vendor/gsap.min.js"></script>
+  <style>
 
-      window.__timelines = window.__timelines || {};
-      window.__timelines["main"] = tl;
-      tl.seek(0);
-    </script>
-  </body>
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  width: 1920px; height: 1080px;
+  overflow: hidden;
+  background: #0A291E;
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: #132A20;
+  -webkit-font-smoothing: antialiased;
+}
+#root {
+  position: relative;
+  width: 1920px; height: 1080px;
+  overflow: hidden;
+  background: #F7FAF8;
+}
+
+/* Viewport for UI (top 930px — completely clear of bottom caption dock) */
+#stage-viewport {
+  position: absolute;
+  left: 0; top: 0;
+  width: 1920px; height: 930px;
+  overflow: hidden;
+  background: #F7FAF8;
+}
+#camera-stage {
+  position: absolute;
+  left: 0; top: 0;
+  width: 1920px; height: 930px;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+/* RAPI Top Navbar */
+.rapi-nav {
+  position: relative;
+  height: 68px;
+  background: #FFFFFF;
+  border-bottom: 1px solid #E2EBE6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 36px;
+  z-index: 20;
+}
+.rapi-brand {
+  display: flex; align-items: center; gap: 12px;
+}
+.rapi-logo {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0B4F32 0%, #15803D 100%);
+  display: flex; align-items: center; justify-content: center;
+  color: #FFFFFF; font-weight: 800; font-size: 13px; letter-spacing: 0.02em;
+  box-shadow: 0 2px 6px rgba(11,79,50,0.22);
+}
+.rapi-brand-title { font-weight: 800; font-size: 15px; color: #0B4F32; line-height: 1.15; }
+.rapi-brand-sub { font-size: 11px; color: #5B7065; font-weight: 600; }
+.rapi-brand-sep { width: 1px; height: 24px; background: #DDE6E1; margin: 0 6px; }
+.rapi-brand-sys { font-size: 14px; color: #4A6356; font-weight: 500; }
+
+.rapi-nav-links {
+  display: flex; align-items: center; gap: 8px;
+}
+.nav-item {
+  position: relative;
+  padding: 9px 16px;
+  border-radius: 10px;
+  font-size: 14px; font-weight: 600; color: #365043;
+  display: flex; align-items: center; gap: 7px;
+  transition: background 0.15s;
+}
+.nav-item.active {
+  background: #E6F4EC; color: #0B4F32;
+}
+.nav-dropdown {
+  position: absolute;
+  top: 52px; left: 0;
+  width: 220px;
+  background: #FFFFFF;
+  border: 1px solid #D9E5DF;
+  border-radius: 14px;
+  padding: 6px;
+  box-shadow: 0 16px 36px rgba(10,36,24,0.16);
+  opacity: 0; pointer-events: none;
+  transform: translateY(-6px) scale(0.97);
+  z-index: 60;
+}
+.nav-dd-item {
+  padding: 10px 12px;
+  border-radius: 9px;
+  font-size: 13.5px; font-weight: 600; color: #243C31;
+  display: flex; align-items: center; gap: 9px;
+}
+.nav-dd-item.hover { background: #E9F6EF; color: #0B4F32; }
+
+.rapi-nav-right {
+  display: flex; align-items: center; gap: 14px;
+}
+.live-pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 6px 13px; border-radius: 999px;
+  background: #E6F7EE; color: #0E7A45;
+  font-size: 12px; font-weight: 800; letter-spacing: 0.04em;
+}
+.live-dot {
+  width: 8px; height: 8px; border-radius: 50%; background: #16A34A;
+}
+.avatar-chip {
+  display: flex; align-items: center; gap: 10px;
+}
+.avatar-circle {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: #0B4F32; color: #FFFFFF;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 14px;
+}
+.avatar-name { font-size: 13.5px; font-weight: 700; color: #132A20; line-height: 1.15; }
+.avatar-role { font-size: 11.5px; color: #5C7267; }
+
+/* Main Page Body */
+.page-body {
+  padding: 28px 40px;
+  height: 862px;
+  position: relative;
+}
+.page-header {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  margin-bottom: 20px;
+}
+.page-title { font-size: 26px; font-weight: 800; color: #11261C; margin: 0 0 4px 0; letter-spacing: -0.02em; }
+.page-sub { font-size: 14.5px; color: #556C60; margin: 0; }
+.header-actions { display: flex; align-items: center; gap: 12px; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 11px 20px;
+  border-radius: 11px;
+  font-size: 14.5px; font-weight: 700;
+  border: 1px solid transparent;
+  cursor: default;
+  transform-origin: center;
+}
+.btn-primary { background: #0B4F32; color: #FFFFFF; box-shadow: 0 2px 8px rgba(11,79,50,0.22); }
+.btn-outline { background: #FFFFFF; color: #1E3A2C; border-color: #D2E0D9; }
+.btn-danger { background: #DC2626; color: #FFFFFF; box-shadow: 0 2px 8px rgba(220,38,38,0.25); }
+.btn-soft { background: #E9F5EE; color: #0B4F32; border-color: #CBE5D6; }
+.btn-sm { padding: 7px 14px; font-size: 13px; border-radius: 9px; }
+
+/* Toolbar & Filters */
+.toolbar {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 18px;
+}
+.search-input {
+  flex: 1;
+  height: 44px;
+  background: #FFFFFF;
+  border: 1.5px solid #D5E2DB;
+  border-radius: 11px;
+  padding: 0 16px;
+  display: flex; align-items: center; gap: 10px;
+  font-size: 14.5px; color: #183024;
+}
+.filter-select {
+  position: relative;
+  height: 44px;
+  min-width: 170px;
+  background: #FFFFFF;
+  border: 1.5px solid #D5E2DB;
+  border-radius: 11px;
+  padding: 0 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  font-size: 14px; font-weight: 600; color: #243C31;
+}
+
+/* Tables & Cards */
+.card {
+  background: #FFFFFF;
+  border: 1px solid #DFEAE4;
+  border-radius: 16px;
+  box-shadow: 0 2px 10px rgba(12,42,28,0.04);
+}
+.table-wrap { overflow: hidden; }
+.tbl-head, .tbl-row {
+  display: grid;
+  align-items: center;
+  padding: 15px 22px;
+  border-bottom: 1px solid #EDF3EF;
+}
+.tbl-head {
+  background: #F4F9F6;
+  font-size: 12px; font-weight: 800; color: #5C7367;
+  letter-spacing: 0.05em; text-transform: uppercase;
+}
+.tbl-row {
+  background: #FFFFFF;
+  font-size: 14.5px; color: #162E22;
+}
+.tbl-row.highlight { background: #ECFDF5; }
+.tbl-title { font-weight: 700; color: #0F291E; font-size: 15px; }
+.tbl-meta { font-size: 12.5px; color: #647B6F; margin-top: 2px; }
+
+/* Badges */
+.badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 12px; border-radius: 999px;
+  font-size: 12.5px; font-weight: 700;
+  white-space: nowrap;
+}
+.badge-blue { background: #E0F2FE; color: #0369A1; }
+.badge-amber { background: #FEF3C7; color: #B45309; }
+.badge-green { background: #DCFCE7; color: #15803D; }
+.badge-red { background: #FEE2E2; color: #B91C1C; }
+.badge-slate { background: #EEF2F0; color: #475D52; }
+.badge-emerald { background: #D1FAE5; color: #065F46; }
+
+/* Tabs */
+.tabs {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: #EBF3EE;
+  padding: 5px;
+  border-radius: 12px;
+}
+.tab {
+  padding: 9px 18px;
+  border-radius: 9px;
+  font-size: 14px; font-weight: 700; color: #4A6457;
+}
+.tab.active {
+  background: #FFFFFF; color: #0B4F32;
+  box-shadow: 0 2px 6px rgba(10,36,24,0.08);
+}
+
+/* Modal */
+.modal-backdrop {
+  position: absolute; inset: 0;
+  background: rgba(10, 30, 20, 0.56);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none;
+  z-index: 40;
+}
+.modal-card {
+  width: 760px;
+  max-height: 820px;
+  background: #FFFFFF;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 28px 70px rgba(8,28,18,0.32);
+  transform: scale(0.92) translateY(18px);
+  opacity: 0;
+  display: flex; flex-direction: column;
+}
+.modal-header {
+  background: #0B4F32;
+  color: #FFFFFF;
+  padding: 20px 26px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.modal-header-title { font-size: 19px; font-weight: 800; }
+.modal-header-sub { font-size: 12.5px; color: #A7DEC2; margin-top: 2px; }
+.modal-body {
+  padding: 22px 26px;
+  overflow: hidden;
+  position: relative;
+}
+.modal-footer {
+  padding: 16px 26px;
+  border-top: 1px solid #E5EFEA;
+  background: #FAFDFB;
+  display: flex; align-items: center; justify-content: flex-end; gap: 12px;
+}
+
+/* Form Elements */
+.field-label {
+  font-size: 13px; font-weight: 700; color: #243D30;
+  margin-bottom: 6px; display: block;
+}
+.field-req { color: #DC2626; }
+.input-box {
+  height: 44px;
+  background: #FFFFFF;
+  border: 1.5px solid #CFE0D7;
+  border-radius: 10px;
+  padding: 0 14px;
+  display: flex; align-items: center;
+  font-size: 14.5px; color: #12281E;
+  position: relative;
+}
+.textarea-box {
+  min-height: 76px;
+  background: #FFFFFF;
+  border: 1.5px solid #CFE0D7;
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-size: 14px; line-height: 1.45; color: #12281E;
+}
+.input-box.focused, .textarea-box.focused, .search-input.focused, .filter-select.focused {
+  border-color: #0B4F32;
+  box-shadow: 0 0 0 4px rgba(11, 79, 50, 0.16);
+}
+.placeholder { color: #8BA095; }
+.caret {
+  display: inline-block; width: 2px; height: 18px;
+  background: #0B4F32; margin-left: 2px; vertical-align: middle;
+  opacity: 0;
+}
+
+/* Inline Dropdown inside Modal/Form */
+.dd-popup {
+  position: absolute;
+  left: 0; right: 0; top: 48px;
+  background: #FFFFFF;
+  border: 1px solid #CFE0D7;
+  border-radius: 12px;
+  padding: 6px;
+  box-shadow: 0 14px 32px rgba(10,36,24,0.18);
+  opacity: 0; transform: translateY(-6px);
+  z-index: 70;
+}
+.dd-opt {
+  padding: 9px 12px; border-radius: 8px;
+  font-size: 14px; font-weight: 600; color: #223A2E;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.dd-opt.hover { background: #E6F5ED; color: #0B4F32; }
+
+/* Checkbox & Toggle */
+.check-chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 13px; border-radius: 10px;
+  border: 1.5px solid #D3E2DA; background: #FFFFFF;
+  font-size: 13.5px; font-weight: 600; color: #264033;
+}
+.check-chip.checked {
+  border-color: #0B4F32; background: #EAF7F0; color: #0B4F32;
+}
+.check-box {
+  width: 18px; height: 18px; border-radius: 5px;
+  border: 1.5px solid #9CB4A7; display: flex; align-items: center; justify-content: center;
+  font-size: 12px; color: #FFFFFF; background: #FFFFFF;
+}
+.check-chip.checked .check-box { background: #0B4F32; border-color: #0B4F32; }
+
+.toggle {
+  width: 48px; height: 26px; border-radius: 999px;
+  background: #CBD8D1; position: relative; padding: 3px;
+}
+.toggle.on { background: #16A34A; }
+.toggle-knob {
+  width: 20px; height: 20px; border-radius: 50%; background: #FFFFFF;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+.toggle.on .toggle-knob { transform: translateX(22px); }
+
+/* Toast */
+.toast {
+  position: absolute;
+  top: 86px; right: 36px;
+  padding: 14px 22px;
+  border-radius: 14px;
+  background: #0B4F32; color: #FFFFFF;
+  font-size: 14.5px; font-weight: 700;
+  display: flex; align-items: center; gap: 10px;
+  box-shadow: 0 14px 36px rgba(8,36,22,0.28);
+  opacity: 0; transform: translateY(-16px) scale(0.95);
+  z-index: 80;
+}
+
+/* Vector Map Canvas */
+.map-box {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1.5px solid #CFE0D7;
+  background: #E7F2EC;
+}
+
+/* Cursor Layer (never zoomed with camera) */
+#cursor-layer {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  z-index: 100;
+}
+#cursor-el {
+  position: absolute; left: 0; top: 0;
+  width: 38px; height: 38px;
+  transform-origin: 4px 4px;
+  filter: drop-shadow(0 5px 10px rgba(0,0,0,0.32));
+}
+.click-ripple {
+  position: absolute; left: 0; top: 0;
+  width: 56px; height: 56px;
+  margin-left: -28px; margin-top: -28px;
+  border-radius: 50%;
+  border: 4px solid #10B981;
+  background: rgba(207, 255, 66, 0.24);
+  opacity: 0; transform: scale(0.2);
+}
+
+/* Top HUD Step Pill */
+#hud-layer {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  z-index: 120;
+}
+#step-pill {
+  position: absolute;
+  top: 912px; left: 36px;
+  background: #0A291E;
+  border: 1.5px solid rgba(207, 255, 66, 0.65);
+  color: #F2FBF6;
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 13px; font-weight: 700; letter-spacing: 0.01em;
+  display: flex; align-items: center; gap: 8px;
+  box-shadow: 0 6px 18px rgba(6,24,16,0.28);
+}
+#step-pill-dot {
+  width: 8px; height: 8px; border-radius: 50%; background: #CFFF42;
+}
+
+/* Bottom Caption Dock (930px - 1080px, ZERO UI overlap) */
+#caption-dock {
+  position: absolute;
+  left: 0; top: 930px;
+  width: 1920px; height: 150px;
+  background: linear-gradient(180deg, #0C2F23 0%, #082118 100%);
+  border-top: 2px solid #184A38;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0 120px;
+}
+#progress-track {
+  position: absolute; left: 0; top: -2px;
+  width: 1920px; height: 4px;
+  background: rgba(255,255,255,0.12);
+}
+#progress-bar {
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, #34D399 0%, #CFFF42 100%);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+.cap-line {
+  position: absolute;
+  left: 110px; right: 110px;
+  text-align: center;
+  font-size: 32px; font-weight: 700; line-height: 1.32;
+  color: #CFE0D7;
+  letter-spacing: -0.015em;
+  opacity: 0;
+  transform: translateY(8px);
+}
+.cap-w {
+  display: inline-block;
+  padding: 0 3px;
+  color: #C7DBD1;
+  transition: none;
+}
+
+
+    .kpi-mini { padding: 12px 14px; border-radius: 10px; background: #F4F9F6; border: 1px solid #DFEAE4; }
+    .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; color: #355143; }
+    .bar-fill { width: 110px; border-radius: 12px 12px 4px 4px; transform-origin: bottom; }
+    
+  </style>
+</head>
+<body>
+  <div id="root" data-guide-id="logs-reports" data-duration="67.918">
+    <div id="stage-viewport">
+      <div id="camera-stage">
+
+    <div class="rapi-nav">
+      <div class="rapi-brand">
+        <div class="rapi-logo">RAPI</div>
+        <div>
+          <div class="rapi-brand-title">RAPI KOTA DUMAI</div>
+          <div class="rapi-brand-sub">Wilayah 04.06</div>
+        </div>
+        <div class="rapi-brand-sep"></div>
+        <div class="rapi-brand-sys">Sistem Manajemen Bencana</div>
+      </div>
+      <div class="rapi-nav-links">
+        <div class="nav-item" id="nav-dashboard">Dashboard</div>
+        <div class="nav-item" id="nav-panduan">Panduan</div>
+        <div class="nav-item" id="nav-tentang">Tentang</div>
+        <div class="nav-item" id="nav-menu">Menu ▾</div>
+        <div class="nav-item active" id="nav-kelola">
+          Kelola ▾
+          <div class="nav-dropdown" id="kelola-dropdown">
+            <div class="nav-dd-item" id="dd-kejadian">⚠️ Kejadian</div>
+            <div class="nav-dd-item" id="dd-posko">🏕️ Posko</div>
+            <div class="nav-dd-item" id="dd-evakuasi">📍 Titik Evakuasi</div>
+            <div class="nav-dd-item" id="dd-marker">📌 Marker Kustom</div>
+            <div class="nav-dd-item" id="dd-anggota">👥 Pengguna</div>
+            <div class="nav-dd-item" id="dd-logs">📄 Log Sistem</div>
+          </div>
+        </div>
+      </div>
+      <div class="rapi-nav-right">
+        <div class="live-pill" id="nav-live-pill"><span class="live-dot"></span>LIVE</div>
+        <div class="avatar-chip">
+          <div class="avatar-circle">A</div>
+          <div>
+            <div class="avatar-name">Administrator</div>
+            <div class="avatar-role">Administrator</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="page-body">
+      <!-- View 1: Log Sistem (Read-Only) -->
+      <div id="view-logs">
+        <div class="page-header">
+          <div>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <h1 class="page-title" style="margin:0;">Log Sistem</h1>
+              <span class="badge badge-slate">🔒 Baca Saja</span>
+            </div>
+            <p class="page-sub" style="margin-top:4px;">Jejak audit permanen setiap perubahan data di RAPI Kota Dumai.</p>
+          </div>
+        </div>
+        <div class="toolbar">
+          <div class="filter-select" id="flt-entitas"><span id="txt-ent">Entitas: Semua</span><span>▾</span></div>
+          <div class="filter-select" id="flt-aksi"><span id="txt-aksi">Aksi: Semua</span><span>▾</span></div>
+          <div class="search-input"><span class="placeholder">🔍 Cari aktor atau ID objek...</span></div>
+        </div>
+        <div class="card table-wrap">
+          <div class="tbl-head" style="grid-template-columns: 1.2fr 1.2fr 1.1fr 1.1fr 2fr;">
+            <div>WAKTU</div><div>AKTOR</div><div>ENTITAS</div><div>AKSI</div><div>RINGKASAN</div>
+          </div>
+          <div class="tbl-row highlight" id="log-row-1" style="grid-template-columns: 1.2fr 1.2fr 1.1fr 1.1fr 2fr;">
+            <div>9 Des 2026, 10.22</div>
+            <div><strong>Administrator</strong></div>
+            <div><span class="badge badge-blue">Kejadian</span></div>
+            <div><span class="badge badge-amber">Ubah Status</span></div>
+            <div>Banjir Jl. Bukit Datuk: Dilaporkan → Ditangani</div>
+          </div>
+          <div class="tbl-row" id="log-row-2" style="grid-template-columns: 1.2fr 1.2fr 1.1fr 1.1fr 2fr;">
+            <div>9 Des 2026, 09.40</div>
+            <div><strong>Administrator</strong></div>
+            <div><span class="badge badge-emerald">Posko</span></div>
+            <div><span class="badge badge-green">Tambah</span></div>
+            <div>Posko Bukit Datuk (kapasitas 120)</div>
+          </div>
+        </div>
+
+        <!-- Detail Payload Drawer -->
+        <div id="log-drawer" style="position:absolute;top:0;right:-520px;bottom:0;width:490px;background:#FFFFFF;border-left:1px solid #D5E3DC;box-shadow:-16px 0 40px rgba(8,30,20,0.16);padding:26px;z-index:45;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+            <h2 style="margin:0;font-size:19px;font-weight:800;color:#0B4F32;">Detail Audit Log</h2>
+            <span class="badge badge-slate">Read-Only</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;">
+            <div class="kpi-mini"><div class="tbl-meta">Aktor</div><strong>Administrator</strong></div>
+            <div class="kpi-mini"><div class="tbl-meta">Waktu</div><strong>09 Des, 10.22</strong></div>
+          </div>
+          <label class="field-label">Payload Perubahan (JSON)</label>
+          <pre style="background:#0B261C;color:#C8F5DC;padding:16px;border-radius:12px;font-size:13px;line-height:1.55;overflow:hidden;margin:0;">{
+  "entity": "incident",
+  "action": "status_update",
+  "before": { "status": "Dilaporkan" },
+  "after":  { "status": "Ditangani" },
+  "note": "Tim TRC-01 menuju lokasi"
+}</pre>
+        </div>
+      </div>
+
+      <!-- View 2: Laporan Kejadian & Export -->
+      <div id="view-reports" style="position:absolute;inset:28px 40px;opacity:0;transform:translateX(40px);">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Laporan Kejadian</h1>
+            <p class="page-sub">Analisis grafik kejadian berdasarkan filter dan ekspor ringkasan ke Excel.</p>
+          </div>
+          <div class="header-actions">
+            <div class="btn btn-primary" id="btn-export-xls">⬇ Ekspor Excel</div>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="filter-select" id="r-tgl"><span>📅 1–9 Des 2026</span><span>▾</span></div>
+          <div class="filter-select" id="r-kec"><span id="txt-rkec">Semua Kecamatan</span><span>▾</span></div>
+          <div class="filter-select" id="r-kat"><span id="txt-rkat">Semua Kategori</span><span>▾</span></div>
+          <div class="filter-select"><span>Semua Status</span><span>▾</span></div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:18px;">
+          <div class="card" style="padding:18px 22px;"><div class="tbl-meta">Total Kejadian Terfilter</div><div id="kpi-total" style="font-size:32px;font-weight:800;color:#0B4F32;">18</div></div>
+          <div class="card" style="padding:18px 22px;"><div class="tbl-meta">Warga Terdampak</div><div id="kpi-warga" style="font-size:32px;font-weight:800;color:#D97706;">142</div></div>
+          <div class="card" style="padding:18px 22px;"><div class="tbl-meta">Sudah Ditangani</div><div id="kpi-done" style="font-size:32px;font-weight:800;color:#15803D;">14</div></div>
+        </div>
+
+        <div class="card" style="padding:24px;height:390px;display:flex;flex-direction:column;">
+          <div style="font-weight:800;font-size:15.5px;margin-bottom:20px;color:#132D20;">Grafik Kejadian per Kategori</div>
+          <div style="flex:1;display:flex;align-items:flex-end;gap:48px;padding:0 40px 10px;border-bottom:2px solid #E2ECE7;">
+            <div class="bar-col"><div class="bar-fill" id="bar-1" style="height:220px;background:#0B4F32;"></div><span>Banjir</span></div>
+            <div class="bar-col"><div class="bar-fill" id="bar-2" style="height:145px;background:#2E7D5B;"></div><span>Angin</span></div>
+            <div class="bar-col"><div class="bar-fill" id="bar-3" style="height:95px;background:#65A386;"></div><span>Kebakaran</span></div>
+            <div class="bar-col"><div class="bar-fill" id="bar-4" style="height:60px;background:#9EC5B2;"></div><span>Lainnya</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="toast" id="toast-xls">✓ File laporan-kejadian-2026.xlsx berhasil diunduh!</div>
+    </div>
+    
+      </div>
+    </div>
+
+    <div id="cursor-layer">
+      <div id="click-ripple" class="click-ripple"></div>
+      <div id="cursor-el">
+        <svg viewBox="0 0 36 36" width="38" height="38" fill="none">
+          <path d="M5 3L5 29L12.5 22L17.8 33L21.8 31.1L16.6 20.3L26.5 20.3L5 3Z" fill="#0B1F16" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <div id="hud-layer">
+      <div id="step-pill"><span id="step-pill-dot"></span><span id="step-pill-text">Pengantar</span></div>
+      <div id="caption-dock">
+        <div id="progress-track"><div id="progress-bar"></div></div>
+<div id="cap-00" class="cap-line"><span id="cap-00-w-00" class="cap-w">Butuh</span> <span id="cap-00-w-01" class="cap-w">melacak</span> <span id="cap-00-w-02" class="cap-w">riwayat</span> <span id="cap-00-w-03" class="cap-w">perubahan</span> <span id="cap-00-w-04" class="cap-w">sekaligus</span> <span id="cap-00-w-05" class="cap-w">membuat</span> <span id="cap-00-w-06" class="cap-w">rekap</span> <span id="cap-00-w-07" class="cap-w">laporan</span> <span id="cap-00-w-08" class="cap-w">Gunakan</span> <span id="cap-00-w-09" class="cap-w">Log</span> <span id="cap-00-w-10" class="cap-w">Sistem</span> <span id="cap-00-w-11" class="cap-w">dan</span> <span id="cap-00-w-12" class="cap-w">Laporan</span> <span id="cap-00-w-13" class="cap-w">Kejadian</span> <span id="cap-00-w-14" class="cap-w">sesuai</span> <span id="cap-00-w-15" class="cap-w">fungsinya</span></div>
+<div id="cap-01" class="cap-line"><span id="cap-01-w-00" class="cap-w">Buka</span> <span id="cap-01-w-01" class="cap-w">menu</span> <span id="cap-01-w-02" class="cap-w">Log</span> <span id="cap-01-w-03" class="cap-w">Sistem</span> <span id="cap-01-w-04" class="cap-w">yang</span> <span id="cap-01-w-05" class="cap-w">bersifat</span> <span id="cap-01-w-06" class="cap-w">baca-saja</span> <span id="cap-01-w-07" class="cap-w">Pilih</span> <span id="cap-01-w-08" class="cap-w">filter</span> <span id="cap-01-w-09" class="cap-w">Entitas</span> <span id="cap-01-w-10" class="cap-w">Kejadian</span> <span id="cap-01-w-11" class="cap-w">dan</span> <span id="cap-01-w-12" class="cap-w">aksi</span> <span id="cap-01-w-13" class="cap-w">Ubah</span> <span id="cap-01-w-14" class="cap-w">Status</span> <span id="cap-01-w-15" class="cap-w">untuk</span> <span id="cap-01-w-16" class="cap-w">menyaring</span> <span id="cap-01-w-17" class="cap-w">data</span></div>
+<div id="cap-02" class="cap-line"><span id="cap-02-w-00" class="cap-w">Klik</span> <span id="cap-02-w-01" class="cap-w">salah</span> <span id="cap-02-w-02" class="cap-w">satu</span> <span id="cap-02-w-03" class="cap-w">baris</span> <span id="cap-02-w-04" class="cap-w">log</span> <span id="cap-02-w-05" class="cap-w">untuk</span> <span id="cap-02-w-06" class="cap-w">membuka</span> <span id="cap-02-w-07" class="cap-w">panel</span> <span id="cap-02-w-08" class="cap-w">detail</span> <span id="cap-02-w-09" class="cap-w">sehingga</span> <span id="cap-02-w-10" class="cap-w">kamu</span> <span id="cap-02-w-11" class="cap-w">bisa</span> <span id="cap-02-w-12" class="cap-w">melihat</span> <span id="cap-02-w-13" class="cap-w">aktor</span> <span id="cap-02-w-14" class="cap-w">waktu</span> <span id="cap-02-w-15" class="cap-w">dan</span> <span id="cap-02-w-16" class="cap-w">payload</span> <span id="cap-02-w-17" class="cap-w">perubahannya</span></div>
+<div id="cap-03" class="cap-line"><span id="cap-03-w-00" class="cap-w">Sekarang</span> <span id="cap-03-w-01" class="cap-w">buka</span> <span id="cap-03-w-02" class="cap-w">halaman</span> <span id="cap-03-w-03" class="cap-w">Laporan</span> <span id="cap-03-w-04" class="cap-w">Kejadian</span> <span id="cap-03-w-05" class="cap-w">untuk</span> <span id="cap-03-w-06" class="cap-w">melihat</span> <span id="cap-03-w-07" class="cap-w">ringkasan</span> <span id="cap-03-w-08" class="cap-w">angka</span> <span id="cap-03-w-09" class="cap-w">tren</span> <span id="cap-03-w-10" class="cap-w">grafik</span> <span id="cap-03-w-11" class="cap-w">dan</span> <span id="cap-03-w-12" class="cap-w">daftar</span> <span id="cap-03-w-13" class="cap-w">kejadian</span> <span id="cap-03-w-14" class="cap-w">terfilter</span></div>
+<div id="cap-04" class="cap-line"><span id="cap-04-w-00" class="cap-w">Atur</span> <span id="cap-04-w-01" class="cap-w">rentang</span> <span id="cap-04-w-02" class="cap-w">tanggal</span> <span id="cap-04-w-03" class="cap-w">pilih</span> <span id="cap-04-w-04" class="cap-w">kecamatan</span> <span id="cap-04-w-05" class="cap-w">Dumai</span> <span id="cap-04-w-06" class="cap-w">Selatan</span> <span id="cap-04-w-07" class="cap-w">dan</span> <span id="cap-04-w-08" class="cap-w">kategori</span> <span id="cap-04-w-09" class="cap-w">Banjir</span> <span id="cap-04-w-10" class="cap-w">lalu</span> <span id="cap-04-w-11" class="cap-w">amati</span> <span id="cap-04-w-12" class="cap-w">grafik</span> <span id="cap-04-w-13" class="cap-w">serta</span> <span id="cap-04-w-14" class="cap-w">ringkasan</span> <span id="cap-04-w-15" class="cap-w">ikut</span> <span id="cap-04-w-16" class="cap-w">diperbarui</span></div>
+<div id="cap-05" class="cap-line"><span id="cap-05-w-00" class="cap-w">Setelah</span> <span id="cap-05-w-01" class="cap-w">data</span> <span id="cap-05-w-02" class="cap-w">sesuai</span> <span id="cap-05-w-03" class="cap-w">klik</span> <span id="cap-05-w-04" class="cap-w">tombol</span> <span id="cap-05-w-05" class="cap-w">hijau</span> <span id="cap-05-w-06" class="cap-w">Ekspor</span> <span id="cap-05-w-07" class="cap-w">Excel</span> <span id="cap-05-w-08" class="cap-w">di</span> <span id="cap-05-w-09" class="cap-w">kanan</span> <span id="cap-05-w-10" class="cap-w">atas</span> <span id="cap-05-w-11" class="cap-w">untuk</span> <span id="cap-05-w-12" class="cap-w">mengunduh</span> <span id="cap-05-w-13" class="cap-w">ringkasan</span> <span id="cap-05-w-14" class="cap-w">dalam</span> <span id="cap-05-w-15" class="cap-w">format</span> <span id="cap-05-w-16" class="cap-w">spreadsheet</span></div>
+<div id="cap-06" class="cap-line"><span id="cap-06-w-00" class="cap-w">Ingat</span> <span id="cap-06-w-01" class="cap-w">ekspor</span> <span id="cap-06-w-02" class="cap-w">Excel</span> <span id="cap-06-w-03" class="cap-w">merangkum</span> <span id="cap-06-w-04" class="cap-w">kejadian</span> <span id="cap-06-w-05" class="cap-w">sedangkan</span> <span id="cap-06-w-06" class="cap-w">Log</span> <span id="cap-06-w-07" class="cap-w">Sistem</span> <span id="cap-06-w-08" class="cap-w">tetap</span> <span id="cap-06-w-09" class="cap-w">menjadi</span> <span id="cap-06-w-10" class="cap-w">jejak</span> <span id="cap-06-w-11" class="cap-w">audit</span> <span id="cap-06-w-12" class="cap-w">perubahan</span> <span id="cap-06-w-13" class="cap-w">yang</span> <span id="cap-06-w-14" class="cap-w">tidak</span> <span id="cap-06-w-15" class="cap-w">bisa</span> <span id="cap-06-w-16" class="cap-w">diubah</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+
+function moveCursor(tl, x, y, at, dur = 0.55) {
+  tl.to("#cursor-el", { x, y, duration: dur, ease: "power2.inOut" }, at);
+}
+
+function clickAt(tl, x, y, targetSel, at) {
+  tl.to("#cursor-el", { scale: 0.84, duration: 0.08, ease: "power2.in" }, at);
+  tl.to("#cursor-el", { scale: 1, duration: 0.14, ease: "back.out(2)" }, at + 0.08);
+  tl.set("#click-ripple", { x, y, scale: 0.25, opacity: 0.95 }, at);
+  tl.to("#click-ripple", { scale: 1.65, opacity: 0, duration: 0.42, ease: "power2.out" }, at);
+  if (targetSel) {
+    tl.to(targetSel, { scale: 0.96, duration: 0.08, ease: "power2.in" }, at);
+    tl.to(targetSel, { scale: 1, duration: 0.14, ease: "back.out(1.8)" }, at + 0.08);
+  }
+}
+
+function camTo(tl, scale, x, y, at, dur = 0.75) {
+  tl.to("#camera-stage", { scale, x, y, duration: dur, ease: "power2.inOut" }, at);
+}
+
+function typeText(tl, boxSel, textSel, caretSel, fullText, at, dur = 1.2) {
+  const obj = { n: 0 };
+  const el = document.querySelector(textSel);
+  const box = boxSel ? document.querySelector(boxSel) : null;
+  const caret = caretSel ? document.querySelector(caretSel) : null;
+  const placeholder = el ? el.dataset.placeholder || "" : "";
+  tl.call(() => {
+    if (box) box.classList.add("focused");
+    if (caret) caret.style.opacity = "1";
+  }, null, at);
+  tl.to(obj, {
+    n: fullText.length,
+    duration: dur,
+    ease: "none",
+    onUpdate: () => {
+      const k = Math.round(obj.n);
+      if (el) {
+        if (k === 0 && placeholder) {
+          el.textContent = placeholder;
+          el.classList.add("placeholder");
+        } else {
+          el.textContent = fullText.slice(0, k);
+          el.classList.remove("placeholder");
+        }
+      }
+    }
+  }, at);
+  tl.call(() => {
+    if (box) box.classList.remove("focused");
+    if (caret) caret.style.opacity = "0";
+  }, null, at + dur + 0.18);
+}
+
+function openModal(tl, backdropSel, cardSel, at) {
+  tl.to(backdropSel, { opacity: 1, duration: 0.28, ease: "power2.out" }, at);
+  tl.to(cardSel, { opacity: 1, scale: 1, y: 0, duration: 0.36, ease: "back.out(1.3)" }, at + 0.04);
+}
+
+function closeModal(tl, backdropSel, cardSel, at) {
+  tl.to(cardSel, { opacity: 0, scale: 0.94, y: 14, duration: 0.24, ease: "power2.in" }, at);
+  tl.to(backdropSel, { opacity: 0, duration: 0.24, ease: "power2.in" }, at + 0.04);
+}
+
+function showToast(tl, sel, at, hold = 2.6) {
+  tl.to(sel, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(1.5)" }, at);
+  tl.to(sel, { opacity: 0, y: -12, duration: 0.28, ease: "power2.in" }, at + hold);
+}
+
+function setStepLabel(tl, label, at) {
+  tl.call(() => {
+    const el = document.getElementById("step-pill-text");
+    if (el) el.textContent = label;
+  }, null, at);
+}
+
+    const tl = gsap.timeline({ paused: true });
+    gsap.set("#cursor-el", { x: 960, y: 460 });
+    const SEGS = {"hook": {"start": 0.35, "end": 9.662, "duration": 9.312}, "filter-logs": {"start": 10.112, "end": 19.736, "duration": 9.624}, "inspect-log": {"start": 20.186, "end": 29.474, "duration": 9.288}, "open-reports": {"start": 29.924, "end": 38.324, "duration": 8.4}, "apply-filters": {"start": 38.774, "end": 48.182, "duration": 9.408}, "export-excel": {"start": 48.632, "end": 57.056, "duration": 8.424}, "wrap": {"start": 57.506, "end": 66.218, "duration": 8.712}};
+
+tl.fromTo("#progress-bar", { scaleX: 0 }, { scaleX: 1, duration: 67.918, ease: "none" }, 0);
+tl.to("#cap-00-w-00", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 0.450);tl.to("#cap-00-w-00", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 0.943);
+tl.to("#cap-00-w-01", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 0.943);tl.to("#cap-00-w-01", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 1.399);
+tl.to("#cap-00-w-02", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 1.399);tl.to("#cap-00-w-02", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 1.796);
+tl.to("#cap-00-w-03", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 1.796);tl.to("#cap-00-w-03", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 2.301);
+tl.to("#cap-00-w-04", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 2.301);tl.to("#cap-00-w-04", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 2.986);
+tl.to("#cap-00-w-05", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 2.986);tl.to("#cap-00-w-05", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 3.359);
+tl.to("#cap-00-w-06", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 3.359);tl.to("#cap-00-w-06", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 3.707);
+tl.to("#cap-00-w-07", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 3.707);tl.to("#cap-00-w-07", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 4.332);
+tl.to("#cap-00-w-08", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 5.136);tl.to("#cap-00-w-08", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 5.724);
+tl.to("#cap-00-w-09", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 5.724);tl.to("#cap-00-w-09", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 5.905);
+tl.to("#cap-00-w-10", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 5.905);tl.to("#cap-00-w-10", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 6.386);
+tl.to("#cap-00-w-11", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 6.386);tl.to("#cap-00-w-11", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 6.542);
+tl.to("#cap-00-w-12", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 6.542);tl.to("#cap-00-w-12", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 6.963);
+tl.to("#cap-00-w-13", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 6.963);tl.to("#cap-00-w-13", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 7.575);
+tl.to("#cap-00-w-14", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 7.575);tl.to("#cap-00-w-14", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 8.068);
+tl.to("#cap-00-w-15", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 8.068);tl.to("#cap-00-w-15", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 8.850);
+tl.fromTo("#cap-00", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 0.300);tl.to("#cap-00", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 9.882);
+setStepLabel(tl, "Pengantar", 0.300);
+tl.to("#cap-01-w-00", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 10.212);tl.to("#cap-01-w-00", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 10.633);
+tl.to("#cap-01-w-01", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 10.633);tl.to("#cap-01-w-01", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 10.897);
+tl.to("#cap-01-w-02", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 10.897);tl.to("#cap-01-w-02", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 11.126);
+tl.to("#cap-01-w-03", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 11.126);tl.to("#cap-01-w-03", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 11.594);
+tl.to("#cap-01-w-04", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 11.594);tl.to("#cap-01-w-04", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 11.726);
+tl.to("#cap-01-w-05", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 11.726);tl.to("#cap-01-w-05", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 12.303);
+tl.to("#cap-01-w-06", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 12.303);tl.to("#cap-01-w-06", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 13.277);
+tl.to("#cap-01-w-07", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 14.080);tl.to("#cap-01-w-07", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 14.441);
+tl.to("#cap-01-w-08", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 14.441);tl.to("#cap-01-w-08", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 14.850);
+tl.to("#cap-01-w-09", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 14.850);tl.to("#cap-01-w-09", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 15.354);
+tl.to("#cap-01-w-10", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 15.354);tl.to("#cap-01-w-10", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 15.943);
+tl.to("#cap-01-w-11", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 15.943);tl.to("#cap-01-w-11", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 16.111);
+tl.to("#cap-01-w-12", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 16.111);tl.to("#cap-01-w-12", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 16.508);
+tl.to("#cap-01-w-13", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 16.508);tl.to("#cap-01-w-13", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 16.833);
+tl.to("#cap-01-w-14", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 16.833);tl.to("#cap-01-w-14", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 17.386);
+tl.to("#cap-01-w-15", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 17.386);tl.to("#cap-01-w-15", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 17.926);
+tl.to("#cap-01-w-16", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 17.926);tl.to("#cap-01-w-16", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 18.407);
+tl.to("#cap-01-w-17", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 18.407);tl.to("#cap-01-w-17", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 18.924);
+tl.fromTo("#cap-01", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 10.062);tl.to("#cap-01", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 19.956);
+setStepLabel(tl, "Langkah 1 · Filter Log", 10.062);
+tl.to("#cap-02-w-00", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 20.286);tl.to("#cap-02-w-00", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 20.562);
+tl.to("#cap-02-w-01", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 20.562);tl.to("#cap-02-w-01", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 20.851);
+tl.to("#cap-02-w-02", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 20.851);tl.to("#cap-02-w-02", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 21.091);
+tl.to("#cap-02-w-03", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 21.091);tl.to("#cap-02-w-03", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 21.452);
+tl.to("#cap-02-w-04", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 21.452);tl.to("#cap-02-w-04", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 21.644);
+tl.to("#cap-02-w-05", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 21.644);tl.to("#cap-02-w-05", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 22.041);
+tl.to("#cap-02-w-06", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 22.041);tl.to("#cap-02-w-06", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 22.401);
+tl.to("#cap-02-w-07", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 22.401);tl.to("#cap-02-w-07", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 22.786);
+tl.to("#cap-02-w-08", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 22.786);tl.to("#cap-02-w-08", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 23.399);
+tl.to("#cap-02-w-09", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 23.700);tl.to("#cap-02-w-09", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 24.180);
+tl.to("#cap-02-w-10", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 24.180);tl.to("#cap-02-w-10", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 24.505);
+tl.to("#cap-02-w-11", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 24.505);tl.to("#cap-02-w-11", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 24.865);
+tl.to("#cap-02-w-12", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 24.865);tl.to("#cap-02-w-12", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 25.214);
+tl.to("#cap-02-w-13", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 25.214);tl.to("#cap-02-w-13", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 25.815);
+tl.to("#cap-02-w-14", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 26.115);tl.to("#cap-02-w-14", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 26.752);
+tl.to("#cap-02-w-15", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 27.029);tl.to("#cap-02-w-15", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 27.269);
+tl.to("#cap-02-w-16", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 27.269);tl.to("#cap-02-w-16", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 27.774);
+tl.to("#cap-02-w-17", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 27.774);tl.to("#cap-02-w-17", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 28.663);
+tl.fromTo("#cap-02", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 20.136);tl.to("#cap-02", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 29.694);
+setStepLabel(tl, "Langkah 2 · Cek Detail Log", 20.136);
+tl.to("#cap-03-w-00", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 30.024);tl.to("#cap-03-w-00", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 30.577);
+tl.to("#cap-03-w-01", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 30.577);tl.to("#cap-03-w-01", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 30.877);
+tl.to("#cap-03-w-02", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 30.877);tl.to("#cap-03-w-02", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 31.286);
+tl.to("#cap-03-w-03", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 31.286);tl.to("#cap-03-w-03", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 31.683);
+tl.to("#cap-03-w-04", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 31.683);tl.to("#cap-03-w-04", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 32.224);
+tl.to("#cap-03-w-05", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 32.224);tl.to("#cap-03-w-05", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 32.644);
+tl.to("#cap-03-w-06", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 32.644);tl.to("#cap-03-w-06", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 33.005);
+tl.to("#cap-03-w-07", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 33.005);tl.to("#cap-03-w-07", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 33.510);
+tl.to("#cap-03-w-08", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 33.510);tl.to("#cap-03-w-08", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 34.075);
+tl.to("#cap-03-w-09", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 34.411);tl.to("#cap-03-w-09", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 34.688);
+tl.to("#cap-03-w-10", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 34.688);tl.to("#cap-03-w-10", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 35.216);
+tl.to("#cap-03-w-11", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 35.517);tl.to("#cap-03-w-11", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 35.721);
+tl.to("#cap-03-w-12", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 35.721);tl.to("#cap-03-w-12", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 36.118);
+tl.to("#cap-03-w-13", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 36.118);tl.to("#cap-03-w-13", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 36.695);
+tl.to("#cap-03-w-14", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 36.695);tl.to("#cap-03-w-14", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 37.512);
+tl.fromTo("#cap-03", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 29.874);tl.to("#cap-03", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 38.544);
+setStepLabel(tl, "Langkah 3 · Halaman Laporan", 29.874);
+tl.to("#cap-04-w-00", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 38.874);tl.to("#cap-04-w-00", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 39.307);
+tl.to("#cap-04-w-01", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 39.307);tl.to("#cap-04-w-01", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 39.667);
+tl.to("#cap-04-w-02", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 39.667);tl.to("#cap-04-w-02", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 40.244);
+tl.to("#cap-04-w-03", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 40.557);tl.to("#cap-04-w-03", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 40.929);
+tl.to("#cap-04-w-04", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 40.929);tl.to("#cap-04-w-04", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 41.494);
+tl.to("#cap-04-w-05", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 41.494);tl.to("#cap-04-w-05", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 41.843);
+tl.to("#cap-04-w-06", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 41.843);tl.to("#cap-04-w-06", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 42.324);
+tl.to("#cap-04-w-07", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 42.324);tl.to("#cap-04-w-07", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 42.504);
+tl.to("#cap-04-w-08", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 42.504);tl.to("#cap-04-w-08", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 43.045);
+tl.to("#cap-04-w-09", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 43.045);tl.to("#cap-04-w-09", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 43.658);
+tl.to("#cap-04-w-10", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 43.970);tl.to("#cap-04-w-10", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 44.283);
+tl.to("#cap-04-w-11", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 44.283);tl.to("#cap-04-w-11", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 44.691);
+tl.to("#cap-04-w-12", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 44.691);tl.to("#cap-04-w-12", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 45.184);
+tl.to("#cap-04-w-13", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 45.184);tl.to("#cap-04-w-13", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 45.533);
+tl.to("#cap-04-w-14", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 45.533);tl.to("#cap-04-w-14", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 46.026);
+tl.to("#cap-04-w-15", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 46.026);tl.to("#cap-04-w-15", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 46.470);
+tl.to("#cap-04-w-16", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 46.470);tl.to("#cap-04-w-16", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 47.372);
+tl.fromTo("#cap-04", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 38.724);tl.to("#cap-04", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 48.402);
+setStepLabel(tl, "Langkah 4 · Terapkan Filter", 38.724);
+tl.to("#cap-05-w-00", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 48.732);tl.to("#cap-05-w-00", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 49.213);
+tl.to("#cap-05-w-01", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 49.213);tl.to("#cap-05-w-01", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 49.489);
+tl.to("#cap-05-w-02", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 49.489);tl.to("#cap-05-w-02", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 50.150);
+tl.to("#cap-05-w-03", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 50.523);tl.to("#cap-05-w-03", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 50.727);
+tl.to("#cap-05-w-04", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 50.727);tl.to("#cap-05-w-04", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 51.112);
+tl.to("#cap-05-w-05", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 51.112);tl.to("#cap-05-w-05", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 51.508);
+tl.to("#cap-05-w-06", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 51.508);tl.to("#cap-05-w-06", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 51.977);
+tl.to("#cap-05-w-07", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 51.977);tl.to("#cap-05-w-07", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 52.422);
+tl.to("#cap-05-w-08", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 52.422);tl.to("#cap-05-w-08", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 52.530);
+tl.to("#cap-05-w-09", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 52.530);tl.to("#cap-05-w-09", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 52.879);
+tl.to("#cap-05-w-10", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 52.879);tl.to("#cap-05-w-10", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 53.299);
+tl.to("#cap-05-w-11", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 53.299);tl.to("#cap-05-w-11", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 53.732);
+tl.to("#cap-05-w-12", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 53.732);tl.to("#cap-05-w-12", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 54.056);
+tl.to("#cap-05-w-13", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 54.056);tl.to("#cap-05-w-13", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 54.681);
+tl.to("#cap-05-w-14", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 54.681);tl.to("#cap-05-w-14", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 55.030);
+tl.to("#cap-05-w-15", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 55.030);tl.to("#cap-05-w-15", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 55.427);
+tl.to("#cap-05-w-16", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 55.427);tl.to("#cap-05-w-16", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 56.244);
+tl.fromTo("#cap-05", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 48.582);tl.to("#cap-05", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 57.276);
+setStepLabel(tl, "Langkah 5 · Ekspor Excel", 48.582);
+tl.to("#cap-06-w-00", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 57.606);tl.to("#cap-06-w-00", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 58.087);
+tl.to("#cap-06-w-01", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 58.471);tl.to("#cap-06-w-01", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 58.892);
+tl.to("#cap-06-w-02", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 58.892);tl.to("#cap-06-w-02", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 59.277);
+tl.to("#cap-06-w-03", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 59.277);tl.to("#cap-06-w-03", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 59.745);
+tl.to("#cap-06-w-04", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 59.745);tl.to("#cap-06-w-04", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 60.479);
+tl.to("#cap-06-w-05", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 60.815);tl.to("#cap-06-w-05", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 61.332);
+tl.to("#cap-06-w-06", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 61.332);tl.to("#cap-06-w-06", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 61.512);
+tl.to("#cap-06-w-07", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 61.512);tl.to("#cap-06-w-07", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 61.921);
+tl.to("#cap-06-w-08", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 61.921);tl.to("#cap-06-w-08", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 62.282);
+tl.to("#cap-06-w-09", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 62.282);tl.to("#cap-06-w-09", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 62.594);
+tl.to("#cap-06-w-10", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 62.594);tl.to("#cap-06-w-10", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 62.967);
+tl.to("#cap-06-w-11", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 62.967);tl.to("#cap-06-w-11", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 63.339);
+tl.to("#cap-06-w-12", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 63.339);tl.to("#cap-06-w-12", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 63.880);
+tl.to("#cap-06-w-13", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 63.880);tl.to("#cap-06-w-13", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 64.072);
+tl.to("#cap-06-w-14", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 64.072);tl.to("#cap-06-w-14", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 64.397);
+tl.to("#cap-06-w-15", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 64.397);tl.to("#cap-06-w-15", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 64.745);
+tl.to("#cap-06-w-16", { color: "#D8FF4F", scale: 1.05, duration: 0.06 }, 64.745);tl.to("#cap-06-w-16", { color: "#FFFFFF", scale: 1, duration: 0.1 }, 65.394);
+tl.fromTo("#cap-06", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 57.456);tl.to("#cap-06", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 66.438);
+setStepLabel(tl, "Selesai · Audit & Rekap Siap", 57.456);
+
+
+    const s1 = SEGS["filter-logs"].start;
+    const s2 = SEGS["inspect-log"].start;
+    const s3 = SEGS["open-reports"].start;
+    const s4 = SEGS["apply-filters"].start;
+    const s5 = SEGS["export-excel"].start;
+    const s6 = SEGS["wrap"].start;
+
+    // Step 1: Filter Logs
+    moveCursor(tl, 125, 215, s1 + 0.2, 0.5);
+    clickAt(tl, 125, 215, "#flt-entitas", s1 + 0.75);
+    tl.call(() => { document.getElementById("txt-ent").textContent = "Entitas: Kejadian"; }, null, s1 + 0.82);
+
+    moveCursor(tl, 310, 215, s1 + 1.25, 0.4);
+    clickAt(tl, 310, 215, "#flt-aksi", s1 + 1.7);
+    tl.call(() => { document.getElementById("txt-aksi").textContent = "Aksi: Ubah Status"; }, null, s1 + 1.78);
+    tl.to("#log-row-2", { opacity: 0.16, duration: 0.35 }, s1 + 1.85);
+
+    // Step 2: Click row -> slide open Audit Detail Drawer
+    moveCursor(tl, 540, 325, s2 + 0.2, 0.5);
+    clickAt(tl, 540, 325, "#log-row-1", s2 + 0.78);
+    tl.to("#log-drawer", { right: 0, duration: 0.45, ease: "power3.out" }, s2 + 0.85);
+
+    // Step 3: Switch to Laporan Kejadian
+    tl.to("#log-drawer", { right: -520, duration: 0.3 }, s3 + 0.05);
+    tl.to("#view-logs", { opacity: 0, x: -30, duration: 0.35 }, s3 + 0.2);
+    tl.to("#view-reports", { opacity: 1, x: 0, duration: 0.45, ease: "power2.out" }, s3 + 0.35);
+
+    // Step 4: Apply Kecamatan & Kategori filters -> bars & KPIs animate smoothly
+    moveCursor(tl, 315, 215, s4 + 0.25, 0.45);
+    clickAt(tl, 315, 215, "#r-kec", s4 + 0.78);
+    tl.call(() => { document.getElementById("txt-rkec").textContent = "Dumai Selatan"; }, null, s4 + 0.84);
+
+    moveCursor(tl, 505, 215, s4 + 1.25, 0.4);
+    clickAt(tl, 505, 215, "#r-kat", s4 + 1.72);
+    tl.call(() => {
+      document.getElementById("txt-rkat").textContent = "Banjir";
+      document.getElementById("kpi-total").textContent = "7";
+      document.getElementById("kpi-warga").textContent = "64";
+      document.getElementById("kpi-done").textContent = "5";
+    }, null, s4 + 1.8);
+    tl.to("#bar-1", { height: 250, duration: 0.55, ease: "power2.out" }, s4 + 1.82);
+    tl.to("#bar-2", { height: 24, opacity: 0.25, duration: 0.55 }, s4 + 1.82);
+    tl.to("#bar-3", { height: 18, opacity: 0.25, duration: 0.55 }, s4 + 1.82);
+    tl.to("#bar-4", { height: 14, opacity: 0.25, duration: 0.55 }, s4 + 1.82);
+
+    // Step 5: Click Ekspor Excel
+    moveCursor(tl, 1790, 128, s5 + 0.25, 0.55);
+    camTo(tl, 1.14, -220, -10, s5 + 0.3, 0.6);
+    clickAt(tl, 1790, 128, "#btn-export-xls", s5 + 0.92);
+    camTo(tl, 1.0, 0, 0, s5 + 1.25, 0.6);
+    showToast(tl, "#toast-xls", s5 + 1.3, 3.4);
+    
+
+    // Pad timeline to exact duration
+    tl.to({}, { duration: 0.01 }, 67.918);
+    window.__tl = tl;
+    window.__duration = 67.918;
+    tl.seek(0);
+  </script>
+</body>
 </html>

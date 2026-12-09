@@ -1,79 +1,662 @@
 {
-  "provider": "Kokoro-82M local",
-  "voice": "af_heart",
-  "language": "id (eSpeak phonemizer)",
-  "sampleRate": 24000,
-  "duration": 30.8213,
+  "provider": "Microsoft Edge Neural TTS (edge-tts)",
+  "voice": "id-ID-GadisNeural",
+  "rate": "+4%",
+  "language": "id-ID",
+  "sampleRate": 48000,
+  "duration": 64.146,
   "segments": [
     {
       "id": "hook",
-      "text": "Ada lokasi khusus yang belum punya tipe? Buat jenis marker dulu.",
-      "start": 0.0,
-      "end": 4.5013,
-      "duration": 4.5013,
-      "pauseAfter": 0.38,
-      "quiz": false,
-      "answer": false
+      "stepLabel": "Pengantar",
+      "text": "Perlu menandai lokasi khusus seperti pompa air atau gudang logistik? Buat Jenis Marker terlebih dahulu.",
+      "start": 0.35,
+      "end": 8.702,
+      "duration": 8.352,
+      "pauseAfter": 0.45,
+      "words": [
+        {
+          "text": "Perlu",
+          "start": 0.4485,
+          "end": 0.8572
+        },
+        {
+          "text": "menandai",
+          "start": 0.8572,
+          "end": 1.314
+        },
+        {
+          "text": "lokasi",
+          "start": 1.314,
+          "end": 1.7466
+        },
+        {
+          "text": "khusus",
+          "start": 1.7466,
+          "end": 2.2875
+        },
+        {
+          "text": "seperti",
+          "start": 2.2875,
+          "end": 2.624
+        },
+        {
+          "text": "pompa",
+          "start": 2.624,
+          "end": 3.0207
+        },
+        {
+          "text": "air",
+          "start": 3.0207,
+          "end": 3.4413
+        },
+        {
+          "text": "atau",
+          "start": 3.4413,
+          "end": 3.8019
+        },
+        {
+          "text": "gudang",
+          "start": 3.8019,
+          "end": 4.1745
+        },
+        {
+          "text": "logistik",
+          "start": 4.1745,
+          "end": 4.7755
+        },
+        {
+          "text": "Buat",
+          "start": 5.5803,
+          "end": 5.9168
+        },
+        {
+          "text": "Jenis",
+          "start": 5.9168,
+          "end": 6.2774
+        },
+        {
+          "text": "Marker",
+          "start": 6.2774,
+          "end": 6.686
+        },
+        {
+          "text": "terlebih",
+          "start": 6.686,
+          "end": 7.2389
+        },
+        {
+          "text": "dahulu",
+          "start": 7.239,
+          "end": 7.9
+        }
+      ]
     },
     {
-      "id": "step-1",
-      "text": "Atur nama, warna, ikon, bentuk, dan atribut yang dibutuhkan petugas.",
-      "start": 4.8813,
-      "end": 9.8947,
-      "duration": 5.0133,
-      "pauseAfter": 0.38,
-      "quiz": false,
-      "answer": false
+      "id": "open-type",
+      "stepLabel": "Langkah 1 · Buat Jenis",
+      "text": "Di halaman Marker Kustom, pastikan berada di tab Jenis Marker, lalu klik tombol Buat Jenis.",
+      "start": 9.152,
+      "end": 16.52,
+      "duration": 7.368,
+      "pauseAfter": 0.4,
+      "words": [
+        {
+          "text": "Di",
+          "start": 9.252,
+          "end": 9.4443
+        },
+        {
+          "text": "halaman",
+          "start": 9.4443,
+          "end": 9.865
+        },
+        {
+          "text": "Marker",
+          "start": 9.865,
+          "end": 10.2496
+        },
+        {
+          "text": "Kustom",
+          "start": 10.2496,
+          "end": 10.8746
+        },
+        {
+          "text": "pastikan",
+          "start": 11.1871,
+          "end": 11.8602
+        },
+        {
+          "text": "berada",
+          "start": 11.8602,
+          "end": 12.2207
+        },
+        {
+          "text": "di",
+          "start": 12.2208,
+          "end": 12.341
+        },
+        {
+          "text": "tab",
+          "start": 12.341,
+          "end": 12.6414
+        },
+        {
+          "text": "Jenis",
+          "start": 12.6414,
+          "end": 12.978
+        },
+        {
+          "text": "Marker",
+          "start": 12.978,
+          "end": 13.5068
+        },
+        {
+          "text": "lalu",
+          "start": 13.7713,
+          "end": 14.0597
+        },
+        {
+          "text": "klik",
+          "start": 14.0597,
+          "end": 14.3361
+        },
+        {
+          "text": "tombol",
+          "start": 14.3361,
+          "end": 14.7568
+        },
+        {
+          "text": "Buat",
+          "start": 14.7568,
+          "end": 15.0332
+        },
+        {
+          "text": "Jenis",
+          "start": 15.0332,
+          "end": 15.7063
+        }
+      ]
     },
     {
-      "id": "step-2",
-      "text": "Simpan jenis, lalu buka tab Marker untuk menambah titik baru.",
-      "start": 10.2747,
-      "end": 14.6053,
-      "duration": 4.3307,
-      "pauseAfter": 0.38,
-      "quiz": false,
-      "answer": false
+      "id": "fill-type",
+      "stepLabel": "Langkah 2 · Warna & Atribut",
+      "text": "Ketik nama Pompa Air, pilih warna biru cerah, pilih ikon dan bentuk pin, lalu tambahkan atribut Kapasitas liter per detik.",
+      "start": 16.92,
+      "end": 26.544,
+      "duration": 9.624,
+      "pauseAfter": 0.45,
+      "words": [
+        {
+          "text": "Ketik",
+          "start": 17.02,
+          "end": 17.4407
+        },
+        {
+          "text": "nama",
+          "start": 17.4407,
+          "end": 17.7051
+        },
+        {
+          "text": "Pompa",
+          "start": 17.7051,
+          "end": 18.1137
+        },
+        {
+          "text": "Air",
+          "start": 18.1138,
+          "end": 18.6546
+        },
+        {
+          "text": "pilih",
+          "start": 18.9791,
+          "end": 19.3758
+        },
+        {
+          "text": "warna",
+          "start": 19.3758,
+          "end": 19.7003
+        },
+        {
+          "text": "biru",
+          "start": 19.7003,
+          "end": 20.0007
+        },
+        {
+          "text": "cerah",
+          "start": 20.0008,
+          "end": 20.4935
+        },
+        {
+          "text": "pilih",
+          "start": 20.806,
+          "end": 21.1426
+        },
+        {
+          "text": "ikon",
+          "start": 21.1426,
+          "end": 21.5512
+        },
+        {
+          "text": "dan",
+          "start": 21.5512,
+          "end": 21.7195
+        },
+        {
+          "text": "bentuk",
+          "start": 21.7195,
+          "end": 22.1041
+        },
+        {
+          "text": "pin",
+          "start": 22.1041,
+          "end": 22.4887
+        },
+        {
+          "text": "lalu",
+          "start": 22.8012,
+          "end": 23.1137
+        },
+        {
+          "text": "tambahkan",
+          "start": 23.1137,
+          "end": 23.6065
+        },
+        {
+          "text": "atribut",
+          "start": 23.6065,
+          "end": 24.0993
+        },
+        {
+          "text": "Kapasitas",
+          "start": 24.0993,
+          "end": 24.7243
+        },
+        {
+          "text": "liter",
+          "start": 24.7243,
+          "end": 25.109
+        },
+        {
+          "text": "per",
+          "start": 25.109,
+          "end": 25.3012
+        },
+        {
+          "text": "detik",
+          "start": 25.3012,
+          "end": 25.7219
+        }
+      ]
     },
     {
-      "id": "step-3",
-      "text": "Pilih jenisnya, isi judul, alamat, koordinat, dan atribut tambahan.",
-      "start": 14.9853,
-      "end": 19.5507,
-      "duration": 4.5653,
-      "pauseAfter": 0.38,
-      "quiz": false,
-      "answer": false
+      "id": "switch-marker",
+      "stepLabel": "Langkah 3 · Tambah Marker",
+      "text": "Klik Simpan Jenis. Setelah tersimpan, pindah ke tab Marker lalu klik tombol Tambah Marker.",
+      "start": 26.994,
+      "end": 35.13,
+      "duration": 8.136,
+      "pauseAfter": 0.4,
+      "words": [
+        {
+          "text": "Klik",
+          "start": 27.0925,
+          "end": 27.4411
+        },
+        {
+          "text": "Simpan",
+          "start": 27.4411,
+          "end": 27.97
+        },
+        {
+          "text": "Jenis",
+          "start": 27.97,
+          "end": 28.6791
+        },
+        {
+          "text": "Setelah",
+          "start": 29.4839,
+          "end": 29.9406
+        },
+        {
+          "text": "tersimpan",
+          "start": 29.9406,
+          "end": 30.6498
+        },
+        {
+          "text": "pindah",
+          "start": 30.9743,
+          "end": 31.431
+        },
+        {
+          "text": "ke",
+          "start": 31.431,
+          "end": 31.5512
+        },
+        {
+          "text": "tab",
+          "start": 31.5512,
+          "end": 31.8036
+        },
+        {
+          "text": "Marker",
+          "start": 31.8036,
+          "end": 32.1762
+        },
+        {
+          "text": "lalu",
+          "start": 32.1762,
+          "end": 32.5488
+        },
+        {
+          "text": "klik",
+          "start": 32.5488,
+          "end": 32.8132
+        },
+        {
+          "text": "tombol",
+          "start": 32.8133,
+          "end": 33.27
+        },
+        {
+          "text": "Tambah",
+          "start": 33.27,
+          "end": 33.7267
+        },
+        {
+          "text": "Marker",
+          "start": 33.7267,
+          "end": 34.3157
+        }
+      ]
     },
     {
-      "id": "question",
-      "text": "Kenapa bikin jenis dulu?",
-      "start": 19.9307,
-      "end": 21.6373,
-      "duration": 1.7067,
-      "pauseAfter": 1.7,
-      "quiz": true,
-      "answer": false
+      "id": "fill-marker",
+      "stepLabel": "Langkah 4 · Isi Lokasi",
+      "text": "Pilih jenis Pompa Air, ketik judul dan alamat, klik titik pada peta untuk mengisi koordinat, lalu isi nilai kapasitasnya.",
+      "start": 35.53,
+      "end": 45.298,
+      "duration": 9.768,
+      "pauseAfter": 0.45,
+      "words": [
+        {
+          "text": "Pilih",
+          "start": 35.63,
+          "end": 36.0146
+        },
+        {
+          "text": "jenis",
+          "start": 36.0146,
+          "end": 36.3632
+        },
+        {
+          "text": "Pompa",
+          "start": 36.3632,
+          "end": 36.7357
+        },
+        {
+          "text": "Air",
+          "start": 36.7358,
+          "end": 37.2646
+        },
+        {
+          "text": "ketik",
+          "start": 37.5771,
+          "end": 37.8776
+        },
+        {
+          "text": "judul",
+          "start": 37.8776,
+          "end": 38.2982
+        },
+        {
+          "text": "dan",
+          "start": 38.2983,
+          "end": 38.4905
+        },
+        {
+          "text": "alamat",
+          "start": 38.4906,
+          "end": 39.0675
+        },
+        {
+          "text": "klik",
+          "start": 39.392,
+          "end": 39.5843
+        },
+        {
+          "text": "titik",
+          "start": 39.5843,
+          "end": 39.9329
+        },
+        {
+          "text": "pada",
+          "start": 39.9329,
+          "end": 40.1612
+        },
+        {
+          "text": "peta",
+          "start": 40.1612,
+          "end": 40.4617
+        },
+        {
+          "text": "untuk",
+          "start": 40.4618,
+          "end": 40.8944
+        },
+        {
+          "text": "mengisi",
+          "start": 40.8944,
+          "end": 41.255
+        },
+        {
+          "text": "koordinat",
+          "start": 41.255,
+          "end": 41.9521
+        },
+        {
+          "text": "lalu",
+          "start": 42.2646,
+          "end": 42.5891
+        },
+        {
+          "text": "isi",
+          "start": 42.5891,
+          "end": 42.9497
+        },
+        {
+          "text": "nilai",
+          "start": 42.9497,
+          "end": 43.3584
+        },
+        {
+          "text": "kapasitasnya",
+          "start": 43.3584,
+          "end": 44.4762
+        }
+      ]
     },
     {
-      "id": "answer",
-      "text": "Supaya titik seragam dan gampang dikenali di peta.",
-      "start": 23.3373,
-      "end": 26.9,
-      "duration": 3.5627,
-      "pauseAfter": 0.38,
-      "quiz": false,
-      "answer": true
+      "id": "activate-save",
+      "stepLabel": "Langkah 5 · Aktifkan & Simpan",
+      "text": "Pastikan sakelar Status Aktif dalam posisi menyala, lalu klik Simpan Marker untuk menampilkan titik di peta.",
+      "start": 45.748,
+      "end": 54.004,
+      "duration": 8.256,
+      "pauseAfter": 0.45,
+      "words": [
+        {
+          "text": "Pastikan",
+          "start": 45.848,
+          "end": 46.5812
+        },
+        {
+          "text": "sakelar",
+          "start": 46.5812,
+          "end": 47.0018
+        },
+        {
+          "text": "Status",
+          "start": 47.0018,
+          "end": 47.4826
+        },
+        {
+          "text": "Aktif",
+          "start": 47.4826,
+          "end": 48.0355
+        },
+        {
+          "text": "dalam",
+          "start": 48.0355,
+          "end": 48.324
+        },
+        {
+          "text": "posisi",
+          "start": 48.324,
+          "end": 48.7567
+        },
+        {
+          "text": "menyala",
+          "start": 48.7567,
+          "end": 49.3937
+        },
+        {
+          "text": "lalu",
+          "start": 49.7423,
+          "end": 50.0427
+        },
+        {
+          "text": "klik",
+          "start": 50.0427,
+          "end": 50.2951
+        },
+        {
+          "text": "Simpan",
+          "start": 50.2951,
+          "end": 50.6677
+        },
+        {
+          "text": "Marker",
+          "start": 50.6677,
+          "end": 51.0884
+        },
+        {
+          "text": "untuk",
+          "start": 51.0884,
+          "end": 51.5331
+        },
+        {
+          "text": "menampilkan",
+          "start": 51.5331,
+          "end": 52.122
+        },
+        {
+          "text": "titik",
+          "start": 52.122,
+          "end": 52.5667
+        },
+        {
+          "text": "di",
+          "start": 52.5667,
+          "end": 52.687
+        },
+        {
+          "text": "peta",
+          "start": 52.687,
+          "end": 53.1917
+        }
+      ]
     },
     {
       "id": "wrap",
-      "text": "Cek status aktif dan posisi marker sebelum selesai.",
-      "start": 27.28,
-      "end": 30.8213,
-      "duration": 3.5413,
-      "pauseAfter": 0.0,
-      "quiz": false,
-      "answer": false
+      "stepLabel": "Selesai · Tampil di Peta",
+      "text": "Marker kustom langsung tampil seragam di peta lengkap dengan warna, ikon, dan info atribut saat diklik.",
+      "start": 54.454,
+      "end": 62.446,
+      "duration": 7.992,
+      "pauseAfter": 0.8,
+      "words": [
+        {
+          "text": "Marker",
+          "start": 54.554,
+          "end": 55.0107
+        },
+        {
+          "text": "kustom",
+          "start": 55.0107,
+          "end": 55.4314
+        },
+        {
+          "text": "langsung",
+          "start": 55.4314,
+          "end": 55.8521
+        },
+        {
+          "text": "tampil",
+          "start": 55.8521,
+          "end": 56.2247
+        },
+        {
+          "text": "seragam",
+          "start": 56.2247,
+          "end": 56.7415
+        },
+        {
+          "text": "di",
+          "start": 56.7415,
+          "end": 56.8377
+        },
+        {
+          "text": "peta",
+          "start": 56.8377,
+          "end": 57.09
+        },
+        {
+          "text": "lengkap",
+          "start": 57.09,
+          "end": 57.5588
+        },
+        {
+          "text": "dengan",
+          "start": 57.5588,
+          "end": 57.8593
+        },
+        {
+          "text": "warna",
+          "start": 57.8593,
+          "end": 58.4242
+        },
+        {
+          "text": "ikon",
+          "start": 58.7608,
+          "end": 59.3136
+        },
+        {
+          "text": "dan",
+          "start": 59.6261,
+          "end": 59.8425
+        },
+        {
+          "text": "info",
+          "start": 59.8425,
+          "end": 60.2872
+        },
+        {
+          "text": "atribut",
+          "start": 60.2872,
+          "end": 60.816
+        },
+        {
+          "text": "saat",
+          "start": 60.816,
+          "end": 61.2367
+        },
+        {
+          "text": "diklik",
+          "start": 61.2367,
+          "end": 61.6454
+        }
+      ]
     }
   ]
 }

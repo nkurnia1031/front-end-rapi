@@ -1,29 +1,29 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:04.681
-Ada lokasi khusus yang belum punya tipe? Buat jenis marker dulu.
+00:00:00.350 --> 00:00:08.952
+Perlu menandai lokasi khusus seperti pompa air atau gudang logistik? Buat Jenis Marker terlebih dahulu.
 
 2
-00:00:04.881 --> 00:00:10.075
-Atur nama, warna, ikon, bentuk, dan atribut yang dibutuhkan petugas.
+00:00:09.152 --> 00:00:16.770
+Di halaman Marker Kustom, pastikan berada di tab Jenis Marker, lalu klik tombol Buat Jenis.
 
 3
-00:00:10.275 --> 00:00:14.785
-Simpan jenis, lalu buka tab Marker untuk menambah titik baru.
+00:00:16.920 --> 00:00:26.794
+Ketik nama Pompa Air, pilih warna biru cerah, pilih ikon dan bentuk pin, lalu tambahkan atribut Kapasitas liter per detik.
 
 4
-00:00:14.985 --> 00:00:19.731
-Pilih jenisnya, isi judul, alamat, koordinat, dan atribut tambahan.
+00:00:26.994 --> 00:00:35.380
+Klik Simpan Jenis. Setelah tersimpan, pindah ke tab Marker lalu klik tombol Tambah Marker.
 
 5
-00:00:19.931 --> 00:00:23.337
-Kenapa bikin jenis dulu?
+00:00:35.530 --> 00:00:45.548
+Pilih jenis Pompa Air, ketik judul dan alamat, klik titik pada peta untuk mengisi koordinat, lalu isi nilai kapasitasnya.
 
 6
-00:00:23.337 --> 00:00:27.080
-Supaya titik seragam dan gampang dikenali di peta.
+00:00:45.748 --> 00:00:54.254
+Pastikan sakelar Status Aktif dalam posisi menyala, lalu klik Simpan Marker untuk menampilkan titik di peta.
 
 7
-00:00:27.280 --> 00:00:30.821
-Cek status aktif dan posisi marker sebelum selesai.
+00:00:54.454 --> 00:01:02.696
+Marker kustom langsung tampil seragam di peta lengkap dengan warna, ikon, dan info atribut saat diklik.

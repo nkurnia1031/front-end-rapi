@@ -1,29 +1,29 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:05.300
-Laporan masuk? Buka Kejadian untuk cek konteks sebelum ubah status.
+00:00:00.350 --> 00:00:09.504
+Ada laporan baru masuk? Sebelum mengubah status, pastikan kamu meninjau detail kejadiannya terlebih dahulu.
 
 2
-00:00:05.500 --> 00:00:11.205
-Pilih judulnya, cek waktu, lokasi, pelapor, dampak, serta aktivitas terbaru.
+00:00:09.704 --> 00:00:17.802
+Ketik kata kunci di kotak pencarian atau pilih filter status, lalu klik ikon Detail pada baris kejadian.
 
 3
-00:00:11.405 --> 00:00:16.748
-Gunakan tab Ringkasan, Aktivitas, Kebutuhan, Korban, Distribusi, dan Media.
+00:00:17.952 --> 00:00:27.754
+Di panel detail, cek tab Ringkasan, lalu buka tab Korban, Kebutuhan, dan Media untuk memastikan bukti lapangan.
 
 4
-00:00:16.948 --> 00:00:22.205
-Kalau ada info baru, pilih status yang sesuai bukti dan catat alasannya.
+00:00:27.954 --> 00:00:36.244
+Setelah data terverifikasi, klik tombol Ubah Status di pojok kanan atas untuk membuka dialog pembaruan.
 
 5
-00:00:22.405 --> 00:00:26.409
-Status selesai berarti semua beres?
+00:00:36.394 --> 00:00:44.324
+Pilih status Ditangani dari dropdown, lalu tuliskan catatan singkat tentang tim yang sedang menuju lokasi.
 
 6
-00:00:26.409 --> 00:00:33.096
-Tandai selesai setelah tindak lanjut dikonfirmasi. Kalau belum, pilih status yang tepat.
+00:00:44.524 --> 00:00:53.918
+Klik Simpan Status. Ingat, pilih Selesai hanya setelah seluruh penanganan benar-benar terkonfirmasi tuntas.
 
 7
-00:00:33.296 --> 00:00:36.645
-Perubahan status tersimpan di riwayat kejadian.
+00:00:54.118 --> 00:01:01.952
+Badge status langsung berubah menjadi Ditangani dan catatan perubahan tersimpan rapi di tab Aktivitas.

@@ -75,7 +75,7 @@ def main() -> None:
                     for index, step in enumerate(guide["steps"])
                 ],
                 "intro": guide["intro"],
-                "ariaLabel": f"Video panduan {guide['title']} dengan narasi Kokoro bahasa Indonesia dan caption",
+                "ariaLabel": f"Video panduan {guide['title']} dengan narasi bahasa Indonesia dan caption",
                 "roleCta": guide["cta"],
                 "roleMessage": guide["roleMessage"],
                 "adminNote": guide.get("adminNote", "Data contoh dalam video bersifat ilustrasi; hak akses mengikuti peran akun Anda."),
