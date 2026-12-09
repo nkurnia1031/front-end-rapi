@@ -59,6 +59,7 @@ import { getNeedDistributionHistoryService, getNeedService } from "@/api/NeedApi
 import { getPhotoService } from "@/api/PhotoApi"
 import { getShelterService } from "@/api/ShelterApi"
 import { getVictimService } from "@/api/VictimApi"
+import { moveMapMarkersToTrash } from "@/api/MapMarkersTrashApi"
 import { createSubmissionId } from "@/api/IncidentReportApi"
 import { EntityManagementPage, type EntityFilterConfig, type EntityFormField, type EntityFormState, type EntityMobileRowActions } from "@/components/entity-management-page"
 import { IncidentDetailView } from "@/components/incident-detail-view"
@@ -666,7 +667,7 @@ export function IncidentsManagement() {
           <div className="mt-4 flex flex-wrap gap-2 border-t border-border pt-3">
             <button type="button" onClick={actions.openDetail} className="h-8 rounded-lg border border-border px-3 text-xs font-semibold text-foreground hover:bg-muted">Detail</button>
             {actions.canMutate && <button type="button" onClick={actions.openEdit} className="h-8 rounded-lg border border-border px-3 text-xs font-semibold text-foreground hover:bg-muted">Perbarui</button>}
-            {actions.canMutate && <button type="button" onClick={() => void actions.deleteRow()} className="h-8 rounded-lg border border-red-200 px-3 text-xs font-semibold text-red-700 hover:bg-red-50">Hapus</button>}
+            {actions.canDelete && <button type="button" onClick={() => void actions.deleteRow()} className="h-8 rounded-lg border border-red-200 px-3 text-xs font-semibold text-red-700 hover:bg-red-50">Hapus</button>}
           </div>
         </>
       )}
@@ -730,6 +731,9 @@ export function IncidentsManagement() {
       createLabel="Buat Kejadian"
       updateLabel="Perbarui Kejadian"
       canDelete
+      adminOnlyDelete
+      enableBulkDelete
+      bulkDeleteRecords={(ids) => moveMapMarkersToTrash("incidents", ids).then((result) => result.affected)}
       renderDetail={(row, _onClose, onUpdated) => <IncidentDetailView incident={row} onUpdated={onUpdated} />}
     />
   )
@@ -948,7 +952,7 @@ function ShelterMobileRow({ row, actions }: { row: Shelter; actions: EntityMobil
       <div className="flex flex-wrap justify-end gap-2 border-t border-border pt-3">
         <button type="button" onClick={actions.openDetail} className="h-8 rounded-lg border border-border px-3 text-xs font-medium text-foreground hover:bg-muted">Detail</button>
         {actions.canMutate && <button type="button" onClick={actions.openEdit} className="h-8 rounded-lg border border-border px-3 text-xs font-medium text-foreground hover:bg-muted">Perbarui</button>}
-        {actions.canMutate && <button type="button" onClick={() => void actions.deleteRow()} className="h-8 rounded-lg border border-red-200 px-3 text-xs font-medium text-red-700 hover:bg-red-50">Hapus</button>}
+        {actions.canDelete && <button type="button" onClick={() => void actions.deleteRow()} className="h-8 rounded-lg border border-red-200 px-3 text-xs font-medium text-red-700 hover:bg-red-50">Hapus</button>}
       </div>
     </div>
   )
@@ -993,6 +997,9 @@ export function SheltersManagement() {
       createLabel="Tambah Posko"
       updateLabel="Perbarui Posko"
       canDelete
+      adminOnlyDelete
+      enableBulkDelete
+      bulkDeleteRecords={(ids) => moveMapMarkersToTrash("shelters", ids).then((result) => result.affected)}
       renderMobileRow={(row, actions) => <ShelterMobileRow row={row} actions={actions} />}
       renderDetail={(row) => <ShelterDetail row={row} />}
     />
@@ -1192,7 +1199,7 @@ function EvacuationMobileRow({ row, actions }: { row: EvacuationPoint; actions: 
       <div className="flex flex-wrap justify-end gap-2 border-t border-border pt-3">
         <button type="button" onClick={actions.openDetail} className="h-8 rounded-lg border border-border px-3 text-xs font-medium text-foreground hover:bg-muted">Detail</button>
         {actions.canMutate && <button type="button" onClick={actions.openEdit} className="h-8 rounded-lg border border-border px-3 text-xs font-medium text-foreground hover:bg-muted">Perbarui</button>}
-        {actions.canMutate && <button type="button" onClick={() => void actions.deleteRow()} className="h-8 rounded-lg border border-red-200 px-3 text-xs font-medium text-red-700 hover:bg-red-50">Hapus</button>}
+        {actions.canDelete && <button type="button" onClick={() => void actions.deleteRow()} className="h-8 rounded-lg border border-red-200 px-3 text-xs font-medium text-red-700 hover:bg-red-50">Hapus</button>}
       </div>
     </div>
   )
@@ -1237,6 +1244,9 @@ export function EvacuationPointsManagement() {
       createLabel="Tambah Titik Evakuasi"
       updateLabel="Perbarui Titik Evakuasi"
       canDelete
+      adminOnlyDelete
+      enableBulkDelete
+      bulkDeleteRecords={(ids) => moveMapMarkersToTrash("evacuation_points", ids).then((result) => result.affected)}
       renderMobileRow={(row, actions) => <EvacuationMobileRow row={row} actions={actions} />}
       renderDetail={(row) => <EvacuationDetail row={row} />}
     />

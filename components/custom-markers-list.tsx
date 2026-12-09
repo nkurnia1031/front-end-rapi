@@ -22,6 +22,11 @@ function formatCoordinate(value: unknown): string {
 
 interface CustomMarkersListProps {
   markers: CustomMarker[]
+  selectedIds: Set<string>
+  onSelectionChange: (marker: CustomMarker, checked: boolean) => void
+  onSelectAll: (checked: boolean) => void
+  onBulkDelete: () => void
+  isBulkDeleting?: boolean
   markerTypes: Map<string, CustomMarkerType>
   meta: ListResponseMeta
   limit: ListLimit
@@ -40,6 +45,11 @@ interface CustomMarkersListProps {
 
 export function CustomMarkersList({
   markers,
+  selectedIds,
+  onSelectionChange,
+  onSelectAll,
+  onBulkDelete,
+  isBulkDeleting = false,
   markerTypes,
   meta,
   limit,
@@ -64,7 +74,7 @@ export function CustomMarkersList({
         <TableBody>
           {[1, 2, 3].map((item) => (
             <TableRow key={item}>
-              <TableCell colSpan={6}>
+              <TableCell colSpan={7}>
                 <div className="h-10 animate-pulse rounded bg-muted" />
               </TableCell>
             </TableRow>
@@ -77,7 +87,7 @@ export function CustomMarkersList({
       return (
         <TableBody>
           <TableRow>
-            <TableCell colSpan={6} className="h-32 text-center">
+            <TableCell colSpan={7} className="h-32 text-center">
               <p className="text-sm font-medium text-red-600">{error}</p>
               <Button onClick={onRefresh} variant="outline" size="sm" className="mt-3 gap-2">
                 <RefreshCw className="h-4 w-4" />
@@ -93,7 +103,7 @@ export function CustomMarkersList({
       return (
         <TableBody>
           <TableRow>
-            <TableCell colSpan={6} className="h-32 text-center">
+            <TableCell colSpan={7} className="h-32 text-center">
               <p className="mb-1 text-sm font-medium text-foreground">Belum ada marker.</p>
               <p className="text-sm text-muted-foreground">Ubah pencarian/filter atau tambahkan marker baru.</p>
             </TableCell>
@@ -109,6 +119,15 @@ export function CustomMarkersList({
 
           return (
             <TableRow key={marker.id}>
+              <TableCell>
+                <input
+                  type="checkbox"
+                  aria-label={`Pilih ${marker.title}`}
+                  checked={selectedIds.has(marker.id)}
+                  onChange={(event) => onSelectionChange(marker, event.target.checked)}
+                  disabled={isBulkDeleting}
+                />
+              </TableCell>
               <TableCell className="text-xl">{markerType?.icon || "•"}</TableCell>
               <TableCell className="font-medium">{marker.title}</TableCell>
               <TableCell>
@@ -193,6 +212,12 @@ export function CustomMarkersList({
           />
         </div>
         <div className="grid grid-cols-[96px_1fr] gap-2 lg:flex lg:items-center">
+          {selectedIds.size > 0 && (
+            <Button onClick={onBulkDelete} disabled={isLoading || isBulkDeleting} variant="destructive" size="sm" className="h-9 gap-2 lg:order-last">
+              <Trash2 className="h-4 w-4" />
+              {isBulkDeleting ? "Memindahkan..." : `Hapus pilihan (${selectedIds.size})`}
+            </Button>
+          )}
           <select
             value={String(limit)}
             onChange={(event) => onLimitChange((event.target.value === "all" ? "all" : Number(event.target.value)) as ListLimit)}
@@ -215,6 +240,15 @@ export function CustomMarkersList({
         <Table>
           <TableHeader>
             <TableRow className="bg-muted/50">
+              <TableHead className="w-12">
+                <input
+                  type="checkbox"
+                  aria-label="Pilih semua marker di halaman ini"
+                  checked={markers.length > 0 && markers.every((marker) => selectedIds.has(marker.id))}
+                  onChange={(event) => onSelectAll(event.target.checked)}
+                  disabled={markers.length === 0 || isBulkDeleting}
+                />
+              </TableHead>
               <TableHead>Ikon</TableHead>
               <TableHead>Judul</TableHead>
               <TableHead>Jenis</TableHead>

@@ -27,6 +27,7 @@ import { CustomMarkerTypePreview } from "./custom-marker-type-preview"
 import { CustomMarkerPreview } from "./custom-marker-preview"
 import customMarkerTypeService from "@/api/CustomMarkerTypeApi"
 import customMarkerService from "@/api/CustomMarkerApi"
+import { moveMapMarkersToTrash } from "@/api/MapMarkersTrashApi"
 import type { CustomMarkerType, CustomMarker } from "@/types/entities"
 import { createEntityDraftId } from "@/api/EntityFactory"
 import { useListQuery } from "@/hooks/use-list-query"
@@ -52,6 +53,7 @@ export function CustomMarkerManagement() {
 
   // Custom Markers State
   const [customMarkers, setCustomMarkers] = useState<CustomMarker[]>([])
+  const [selectedMarkerIds, setSelectedMarkerIds] = useState<Set<string>>(new Set())
   const [loadingMarkers, setLoadingMarkers] = useState(true)
   const [markerSearchInput, setMarkerSearchInput] = useState("")
   const [markerListError, setMarkerListError] = useState("")
@@ -96,6 +98,7 @@ export function CustomMarkerManagement() {
     try {
       setLoadingMarkers(true)
       setMarkerListError("")
+      setSelectedMarkerIds(new Set())
       const result = await customMarkerService.list(markerQueryParams)
       if (!isActive()) return
 
@@ -230,10 +233,28 @@ export function CustomMarkerManagement() {
       await customMarkerService.delete(deleteConfirmMarker.id)
       await loadCustomMarkers()
       setDeleteConfirmMarker(undefined)
-      toast.success("Marker berhasil dihapus")
+      toast.success("Marker dipindahkan ke Sampah")
     } catch (error) {
       console.error("Gagal menghapus marker:", error)
       toast.error("Gagal menghapus marker")
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
+
+  const handleBulkDeleteMarkers = async () => {
+    const ids = Array.from(selectedMarkerIds)
+    if (ids.length === 0 || isSubmitting) return
+    if (!window.confirm(`Pindahkan ${ids.length} marker terpilih ke Sampah? Marker dapat dipulihkan atau dihapus permanen oleh admin.`)) return
+
+    try {
+      setIsSubmitting(true)
+      const result = await moveMapMarkersToTrash("custom_markers", ids)
+      toast.success(`${result.affected} marker dipindahkan ke Sampah.`)
+      setSelectedMarkerIds(new Set())
+      await loadCustomMarkers()
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Marker terpilih gagal dipindahkan ke Sampah.")
     } finally {
       setIsSubmitting(false)
     }
@@ -329,6 +350,25 @@ export function CustomMarkerManagement() {
           ) : (
             <CustomMarkersList
               markers={customMarkers}
+              selectedIds={selectedMarkerIds}
+              onSelectionChange={(marker, checked) => {
+                if (checked && !selectedMarkerIds.has(marker.id) && selectedMarkerIds.size >= 500) {
+                  toast.error("Pilih maksimal 500 marker sekaligus.")
+                  return
+                }
+                setSelectedMarkerIds((current) => {
+                  const next = new Set(current)
+                  if (checked) next.add(marker.id)
+                  else next.delete(marker.id)
+                  return next
+                })
+              }}
+              onSelectAll={(checked) => {
+                if (checked && customMarkers.length > 500) toast.error("Hanya 500 marker pertama yang dipilih.")
+                setSelectedMarkerIds(checked ? new Set(customMarkers.slice(0, 500).map((marker) => marker.id)) : new Set())
+              }}
+              onBulkDelete={() => void handleBulkDeleteMarkers()}
+              isBulkDeleting={isSubmitting}
               markerTypes={markerTypeMap}
               meta={markerMeta}
               limit={markerLimit}
@@ -445,7 +485,7 @@ export function CustomMarkerManagement() {
           <AlertDialogHeader>
             <AlertDialogTitle>Hapus marker?</AlertDialogTitle>
             <AlertDialogDescription>
-              Marker &quot;{deleteConfirmMarker?.title}&quot; akan dihapus dan tidak dapat dipulihkan.
+              Marker &quot;{deleteConfirmMarker?.title}&quot; akan dipindahkan ke Sampah. Admin dapat memulihkannya atau menghapusnya permanen dari menu Sampah marker.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogCancel disabled={isSubmitting}>Batal</AlertDialogCancel>

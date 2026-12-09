@@ -23,6 +23,7 @@ import {
   Radio,
   ScrollText,
   Signpost,
+  Trash2,
   User,
   Users,
 } from "lucide-react"
@@ -139,6 +140,12 @@ const markersItem: NavItem = {
   label: "Kelola marker kustom",
   href: "/custom-marker",
   icon: MapPinned,
+}
+
+const trashItem: NavItem = {
+  label: "Sampah marker",
+  href: "/dashboard/trash",
+  icon: Trash2,
 }
 
 function isRouteActive(pathname: string, href: string) {
@@ -292,7 +299,7 @@ export default function Navbar({
   const operationalItems = isLoggedIn
     ? [trackingItem, ...(isViewer ? [] : [incidentItem, ...(isAdmin ? [operationsItem] : []), shelterItem, evacuationItem])]
     : []
-  const administrationItems = isAdmin ? [logsItem, usersItem, markersItem] : []
+  const administrationItems = isAdmin ? [logsItem, usersItem, markersItem, trashItem] : []
   const managementGroups: NavGroup[] = [
     { label: "Operasional", items: operationalItems },
     ...(administrationItems.length > 0
