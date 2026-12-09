@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="id" data-resolution="landscape">
+  <head><meta charset="utf-8"><meta name="viewport" content="width=1920,height=1080"></head>
+  <body><template>
+    <style>#root { position: absolute; inset: 0; pointer-events: none; font-family: Inter, Arial, sans-serif; }
+.prompt-clip { position: absolute; left: 64px; top: 625px; width: 540px; height: 250px; z-index: 50; pointer-events: none; }
+.prompt-card { width: 100%; min-height: 176px; padding: 22px 28px 30px; border: 2px solid #CFFF42; border-radius: 20px; background: #102B22; color: #F5FAF6; box-shadow: 0 16px 40px rgba(9,31,22,.28); opacity: 0; transform-origin: left center; }
+.prompt-clip[data-tone="amber"] .prompt-card { border-color: #F0A32A; background: #FFF4D8; color: #30250E; }
+.prompt-eyebrow { color: #D8FF4F; font-size: 28px; font-weight: 800; line-height: 1.12; letter-spacing: .08em; }
+.prompt-clip[data-tone="amber"] .prompt-eyebrow { color: #9A5600; }
+.prompt-title { margin-top: 8px; font-size: 42px; font-weight: 800; line-height: 1.02; letter-spacing: -.04em; }
+.prompt-body, .prompt-answer { margin-top: 9px; font-size: 30px; font-weight: 600; line-height: 1.22; }
+#restore-question-card { min-height: 240px; }
+.prompt-answer { position: absolute; left: 28px; bottom: 31px; color: #D8FF4F; opacity: 0; }
+.prompt-clip[data-tone="amber"] .prompt-answer { color: #8D5000; }
+.prompt-progress { position: absolute; left: 28px; right: 28px; bottom: 16px; height: 4px; border-radius: 9px; background: rgba(255,255,255,.22); overflow: hidden; }
+.prompt-clip[data-tone="amber"] .prompt-progress { background: rgba(48,37,14,.16); }
+.prompt-progress > div { width: 100%; height: 100%; border-radius: inherit; background: #D8FF4F; transform: scaleX(0); transform-origin: left center; }
+.prompt-clip[data-tone="amber"] .prompt-progress > div { background: #C77800; }</style>
+    <div id="root" data-composition-id="prompt-guardrails" data-width="1920" data-height="1080">
+      <div id="permanent-pause" class="prompt-clip clip" data-layout-allow-occlusion data-start="21.752" data-duration="2.000" data-track-index="1" data-tone="amber"><div id="permanent-pause-card" class="prompt-card"><div class="prompt-eyebrow">PAUSE DULU · 2 DETIK</div><div class="prompt-title">Cek sekali lagi.</div><div id="permanent-pause-body" class="prompt-body">Hapus permanen nggak bisa dipulihkan.</div><div class="prompt-progress"><div id="permanent-pause-progress-fill"></div></div></div></div><div id="audit-prompt" class="prompt-clip clip" data-layout-allow-occlusion data-start="29.279" data-duration="1.800" data-track-index="1" data-tone="lime"><div id="audit-prompt-card" class="prompt-card"><div class="prompt-eyebrow">GOOD TO KNOW</div><div class="prompt-title">Jejaknya tetap ada.</div><div id="audit-prompt-body" class="prompt-body">Cek di Log Aktivitas.</div><div class="prompt-progress"><div id="audit-prompt-progress-fill"></div></div></div></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#permanent-pause-card", { opacity: 0, x: -16, scale: 0.96 }, { opacity: 1, x: 0, scale: 1, duration: 0.25, ease: "power3.out" }, 21.752);tl.to("#permanent-pause-card", { opacity: 0, y: -5, duration: 0.15, ease: "power2.in" }, 23.602);tl.fromTo("#permanent-pause-progress-fill", { scaleX: 0 }, { scaleX: 1, duration: 1.75, ease: "none" }, 22.052);tl.fromTo("#audit-prompt-card", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.24, ease: "power3.out" }, 29.279);tl.to("#audit-prompt-card", { opacity: 0, y: -5, duration: 0.15, ease: "power2.in" }, 30.929);tl.fromTo("#audit-prompt-progress-fill", { scaleX: 0 }, { scaleX: 1, duration: 1.55, ease: "none" }, 29.579);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["prompt-guardrails"] = tl;
+      tl.seek(0);
+    </script>
+  </template></body>
+</html>

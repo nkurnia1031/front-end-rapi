@@ -8,7 +8,8 @@ Admin memilih satu kejadian contoh, memindahkannya ke Sampah, lalu memulihkannya
 
 - **Dua detik pertama:** halaman Kejadian sudah terbuka; satu record ilustrasi terlihat di tabel.
 - **Rangkaian:** pilih record → pindahkan ke Sampah → buka Sampah marker → pulihkan → hapus permanen record ilustrasi lain → periksa Log Aktivitas.
-- **Tampilan:** rekaman UI frontend sungguhan; bidang data sintetis yang mengikuti response API; pita caption di bawah layar.
+- **Tampilan:** rekaman UI frontend sungguhan; bidang data sintetis yang mengikuti response API; caption karaoke yang tetap verbatim, pointer pada klik nyata, dan prompt interaktif pada ruang kosong.
+- **Interaksi penonton:** pertanyaan "Bisa balik?" menahan jawaban 1,2 detik; sesudah narasi pemulihan, peringatan "Pause dulu" memberi 2 detik untuk mengecek pilihan sebelum record dicentang.
 - **Suara:** narasi Bahasa Indonesia dengan suara Putri dari HeyGen, instrumental lembut di bawah narasi, tanpa efek bunyi dekoratif.
 
 ## Alternatif 1: Data aman di Sampah

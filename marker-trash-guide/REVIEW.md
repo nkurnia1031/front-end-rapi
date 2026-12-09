@@ -1,24 +1,24 @@
 # Review produksi
 
-## Pilihan cerita
+## Pilihan cerita dan interaksi
 
-Video mengikuti satu alur administrasi yang lengkap: memilih record ilustrasi, memindahkannya ke Sampah marker, memulihkannya, lalu menghapus record ilustrasi lain secara permanen dan melihat Log Aktivitas. Alur ini menjelaskan perbedaan penghapusan biasa dengan penghapusan permanen, termasuk jejak auditnya.
+Video mengikuti satu alur administrasi: memilih record ilustrasi, memindahkannya ke Sampah marker, memulihkannya, lalu menghapus record ilustrasi lain secara permanen dan memeriksa Log Aktivitas. Record fiktif memakai bentuk data dan UI frontend RAPI yang sebenarnya; semua request API saat perekaman dijawab fixture lokal, bukan backend produksi.
 
-Rekaman memakai UI frontend RAPI yang sebenarnya. Request API saat pengambilan layar dijawab dengan fixture sintetis, sehingga tidak ada data pengguna atau backend produksi yang direkam. Label data ilustrasi tetap tampak di video.
+Caption mengikuti narasi secara verbatim dan menyorot kata aktif dengan gaya karaoke. Micro-copy tambahan memakai bahasa yang lebih santai—misalnya “Bisa balik?”—tanpa mengubah nama kontrol atau isi instruksi. Cursor bergerak ke kontrol yang sedang dijelaskan, highlight muncul hanya saat diperlukan, dan kartu pertanyaan memberi waktu singkat untuk menebak hasil pemulihan. Sebelum penghapusan permanen, layar berhenti 2,2 detik setelah alur pemulihan dan menampilkan peringatan selama 2 detik sebelum record dicentang.
+
+Halaman Panduan menyediakan kontrol video bawaan, caption yang bisa diunduh, transkrip, dan lima tombol chapter untuk langsung menuju bagian tindakan.
+
+Pilihan caption, gerak, dan tempo mengikuti [catatan riset keterlibatan tutorial](../../docs/hyperframes-engagement-research.md), yang merangkum panduan W3C/WAI, YouTube, Apple, HyperFrames, dan riset tutorial perangkat lunak.
 
 ## Pemeriksaan
 
-- `hyperframes check`: 0 error dan 0 warning pada komposisi final.
-- Screenshot diperiksa pada pembuka, fokus tindakan, perubahan status, log aktivitas, dan penutup dalam tampilan landscape dan phone.
-- Audio final berdurasi 35,533 detik, 48 kHz stereo; hasil ukur −13,9 LUFS terintegrasi, −12,8 LUFS maksimum jangka pendek, true peak −4,8 dBTP, dan 0 clipping.
-- `pnpm run build`: lulus pada Node 24.23.0 dengan Next.js 16.5.1 dan `forceWorkerThreads`. Next.js memberi peringatan bahwa strategi paksa melewati perlindungan atas bug teardown worker Node.js yang diketahui; strategi biasa sengaja kembali ke child process pada versi Node ini dan tidak menghindari masalah koneksi loopback Hostinger.
-- Playwright headless pada 1440 × 900 dan 390 × 844: halaman Panduan tampil, video/poster/VTT merespons HTTP 200, transkrip bisa dibuka, tombol admin tersedia, konten dapat discroll sampai bawah, dan tidak ada error JavaScript.
-
-## Alternatif cerita
-
-- **Data aman di Sampah:** satu record yang sama terlihat masuk ke Sampah dan kembali setelah dipulihkan. Lebih menekankan pemulihan, tetapi tidak menunjukkan jejak penghapusan permanen.
-- **Jejak audit:** dimulai dari Log Aktivitas lalu menelusuri penghapusan ke Sampah. Lebih menekankan audit, tetapi alurnya kurang langsung bagi pengguna baru.
+- Render akhir berdurasi 38,2 detik, 1920 × 1080, 30 fps, H.264/AAC, audio 48 kHz stereo.
+- `hyperframes check`: 0 error dan 0 warning pada lint, runtime, layout, motion, contrast, craft, dan audio. Pemeriksaan contrast lulus 16/16 sampel; craft memeriksa 306 frame.
+- Snapshot komposisi diperiksa pada pembuka, perubahan status, pemulihan, jeda sebelum hapus permanen, dan Log Aktivitas; termasuk tampilan phone 360 px.
+- `pnpm run build`: lulus dengan Node.js 24.23.0 dan Next.js 16.5.1. Peringatan Next.js tentang `forceWorkerThreads` tetap muncul karena diperlukan untuk build Hostinger yang memblokir koneksi loopback.
+- Playwright headless pada 1440 × 900 dan 390 × 844: halaman Panduan tampil, metadata video terbaca, lima chapter tersedia, seek ke “Hapus permanen” dan “Cek Log” berfungsi, tanpa error JavaScript.
+- Audio final terukur −13,9 LUFS integrated, LRA 3,3 LU, true peak −4,8 dBTP, tanpa clipping.
 
 ## Batas peninjauan
 
-UI dan caption diperiksa visual dari hasil snapshot HyperFrames. Audio diukur secara teknis; pemeriksaan ini tidak menggantikan mendengarkan hasil render penuh oleh penutur Bahasa Indonesia.
+Frame dan caption diperiksa visual. Audio diukur secara teknis; pemeriksaan ini tidak menggantikan mendengarkan seluruh narasi oleh penutur Bahasa Indonesia.

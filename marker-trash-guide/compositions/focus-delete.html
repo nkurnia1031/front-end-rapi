@@ -5,14 +5,14 @@
     <template>
       <style>
         #root { position: absolute; inset: 0; pointer-events: none; }
-        .callout { position: absolute; z-index: 1; border: 3px solid #C27A00; border-radius: 7px; opacity: 0; transform-origin: center; }
+        .callout { position: absolute; z-index: 1; border: 3px solid #276749; border-radius: 8px; box-shadow: 0 0 0 5px rgba(205,255,65,.36), 0 0 22px rgba(137,191,35,.28); opacity: 0; transform-origin: center; }
       </style>
       <div id="root" data-composition-id="focus-delete" data-width="1920" data-height="1080">
-        <div id="focus-incident_checkbox" class="callout clip" data-start="4.435" data-duration="0.850" data-track-index="1" style="left:34.00px;top:279.00px;width:27.00px;height:27.00px"></div><div id="focus-bulk_delete_button" class="callout clip" data-start="6.334" data-duration="1.050" data-track-index="1" style="left:1433.77px;top:78.00px;width:178.81px;height:52.00px"></div>
+        <div id="focus-incident_checkbox" class="callout clip" data-start="4.360" data-duration="0.850" data-track-index="1" style="left:31.00px;top:276.00px;width:33.00px;height:33.00px"></div><div id="focus-bulk_delete_button" class="callout clip" data-start="6.261" data-duration="1.050" data-track-index="1" style="left:1433.77px;top:78.00px;width:178.81px;height:52.00px"></div>
       </div>
       <script>
         const tl = gsap.timeline({ paused: true });
-        tl.fromTo("#focus-incident_checkbox", { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, duration: 0.16, ease: "power3.out" }, 4.435); tl.to("#focus-incident_checkbox", { opacity: 0, duration: 0.12, ease: "power2.in" }, 5.165);tl.fromTo("#focus-bulk_delete_button", { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, duration: 0.16, ease: "power3.out" }, 6.334); tl.to("#focus-bulk_delete_button", { opacity: 0, duration: 0.12, ease: "power2.in" }, 7.264);
+        tl.fromTo("#focus-incident_checkbox", { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, duration: 0.16, ease: "power3.out" }, 4.360); tl.to("#focus-incident_checkbox", { opacity: 0, duration: 0.12, ease: "power2.in" }, 5.090);tl.fromTo("#focus-bulk_delete_button", { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, duration: 0.16, ease: "power3.out" }, 6.261); tl.to("#focus-bulk_delete_button", { opacity: 0, duration: 0.12, ease: "power2.in" }, 7.191);
         window.__timelines = window.__timelines || {};
         window.__timelines["focus-delete"] = tl;
         tl.seek(0);

@@ -294,13 +294,16 @@ async def record() -> None:
         await mark("kelola_menu", kelola)
         await kelola.click()
         await page.wait_for_timeout(500)
-        await page.get_by_role("menuitem", name="Sampah marker").click()
+        trash_menu_item = page.get_by_role("menuitem", name="Sampah marker")
+        await mark("trash_menu_item", trash_menu_item)
+        await trash_menu_item.click()
         await page.get_by_role("table").get_by_text(INCIDENT["title"], exact=True).first.wait_for()
         await mark("trash_list")
         await page.wait_for_timeout(2400)
 
         restore_checkbox = page.locator("tbody input[type=checkbox]").first
         await restore_checkbox.check()
+        await mark("restore_checkbox", restore_checkbox)
         await page.wait_for_timeout(1100)
         restore_button = page.get_by_role("button", name="Pulihkan pilihan")
         await mark("restore_button", restore_button)
@@ -312,6 +315,7 @@ async def record() -> None:
 
         permanent_checkbox = page.locator("tbody input[type=checkbox]").first
         await permanent_checkbox.check()
+        await mark("permanent_checkbox", permanent_checkbox)
         await page.wait_for_timeout(650)
         permanent_button = page.get_by_role("button", name="Hapus permanen")
         await mark("permanent_button", permanent_button)
@@ -320,9 +324,12 @@ async def record() -> None:
         await mark("permanently_deleted")
         await page.wait_for_timeout(500)
 
+        await mark("kelola_menu_audit", kelola)
         await kelola.click()
         await page.wait_for_timeout(500)
-        await page.get_by_role("menuitem", name="Log aktivitas").click()
+        audit_menu_item = page.get_by_role("menuitem", name="Log aktivitas")
+        await mark("audit_menu_item", audit_menu_item)
+        await audit_menu_item.click()
         audit_row = page.get_by_role("table").get_by_text("Hapus Permanen dari Sampah", exact=True).first
         await audit_row.wait_for()
         await mark("activity_log", audit_row)

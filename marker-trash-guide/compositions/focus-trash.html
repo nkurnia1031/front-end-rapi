@@ -5,14 +5,14 @@
     <template>
       <style>
         #root { position: absolute; inset: 0; pointer-events: none; }
-        .callout { position: absolute; z-index: 1; border: 3px solid #C27A00; border-radius: 7px; opacity: 0; transform-origin: center; }
+        .callout { position: absolute; z-index: 1; border: 3px solid #276749; border-radius: 8px; box-shadow: 0 0 0 5px rgba(205,255,65,.36), 0 0 22px rgba(137,191,35,.28); opacity: 0; transform-origin: center; }
       </style>
       <div id="root" data-composition-id="focus-trash" data-width="1920" data-height="1080">
-        <div id="focus-kelola_menu" class="callout clip" data-start="11.166" data-duration="0.900" data-track-index="1" style="left:1119.25px;top:5.50px;width:98.92px;height:52.00px"></div><div id="focus-restore_button" class="callout clip" data-start="16.226" data-duration="1.150" data-track-index="1" style="left:1576.52px;top:153.00px;width:164.08px;height:56.00px"></div>
+        <div id="focus-kelola_menu" class="callout clip" data-start="11.128" data-duration="0.900" data-track-index="1" style="left:1117.25px;top:3.50px;width:102.92px;height:56.00px"></div><div id="focus-trash_menu_item" class="callout clip" data-start="11.755" data-duration="0.900" data-track-index="1" style="left:1122.00px;top:446.00px;width:262.00px;height:56.00px"></div>
       </div>
       <script>
         const tl = gsap.timeline({ paused: true });
-        tl.fromTo("#focus-kelola_menu", { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, duration: 0.16, ease: "power3.out" }, 11.166); tl.to("#focus-kelola_menu", { opacity: 0, duration: 0.12, ease: "power2.in" }, 11.946);tl.fromTo("#focus-restore_button", { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, duration: 0.16, ease: "power3.out" }, 16.226); tl.to("#focus-restore_button", { opacity: 0, duration: 0.12, ease: "power2.in" }, 17.256);
+        tl.fromTo("#focus-kelola_menu", { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, duration: 0.16, ease: "power3.out" }, 11.128); tl.to("#focus-kelola_menu", { opacity: 0, duration: 0.12, ease: "power2.in" }, 11.908);tl.fromTo("#focus-trash_menu_item", { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, duration: 0.16, ease: "power3.out" }, 11.755); tl.to("#focus-trash_menu_item", { opacity: 0, duration: 0.12, ease: "power2.in" }, 12.535);
         window.__timelines = window.__timelines || {};
         window.__timelines["focus-trash"] = tl;
         tl.seek(0);

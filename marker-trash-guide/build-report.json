@@ -1,15 +1,15 @@
 {
-  "trim_seconds": 3.157,
-  "footage_duration_s": 35.52,
-  "voice_end_s": 33.108,
-  "composition_duration_s": 35.52,
+  "trim_seconds": 2.548,
+  "footage_duration_s": 38.2,
+  "voice_end_s": 35.308,
+  "composition_duration_s": 38.2,
   "caption_cues": 20,
   "voice_starts": {
     "intro": 0.0,
     "soft-delete": 4.14,
     "open-trash": 10.951,
     "restore": 15.803,
-    "permanent-delete": 21.752,
-    "admin-note": 29.451
+    "permanent-delete": 23.952,
+    "admin-note": 31.651
   }
 }

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="id" data-resolution="landscape">
+  <head><meta charset="utf-8"><meta name="viewport" content="width=1920,height=1080"></head>
+  <body>
+    <template>
+      <style>
+        #root { position: absolute; inset: 0; pointer-events: none; }
+        .callout { position: absolute; z-index: 1; border: 3px solid #276749; border-radius: 8px; box-shadow: 0 0 0 5px rgba(205,255,65,.36), 0 0 22px rgba(137,191,35,.28); opacity: 0; transform-origin: center; }
+      </style>
+      <div id="root" data-composition-id="focus-audit_navigation" data-width="1920" data-height="1080">
+        <div id="focus-kelola_menu_audit" class="callout clip" data-start="27.720" data-duration="0.900" data-track-index="1" style="left:1117.25px;top:3.50px;width:102.92px;height:56.00px"></div><div id="focus-audit_menu_item" class="callout clip" data-start="28.464" data-duration="0.900" data-track-index="1" style="left:1122.00px;top:326.00px;width:262.00px;height:56.00px"></div><div id="focus-activity_log" class="callout clip" data-start="29.199" data-duration="1.350" data-track-index="1" style="left:589.84px;top:297.50px;width:208.23px;height:32.00px"></div>
+      </div>
+      <script>
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#focus-kelola_menu_audit", { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, duration: 0.16, ease: "power3.out" }, 27.720); tl.to("#focus-kelola_menu_audit", { opacity: 0, duration: 0.12, ease: "power2.in" }, 28.500);tl.fromTo("#focus-audit_menu_item", { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, duration: 0.16, ease: "power3.out" }, 28.464); tl.to("#focus-audit_menu_item", { opacity: 0, duration: 0.12, ease: "power2.in" }, 29.244);tl.fromTo("#focus-activity_log", { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, duration: 0.16, ease: "power3.out" }, 29.199); tl.to("#focus-activity_log", { opacity: 0, duration: 0.12, ease: "power2.in" }, 30.429);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["focus-audit_navigation"] = tl;
+        tl.seek(0);
+      </script>
+    </template>
+  </body>
+</html>

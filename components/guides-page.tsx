@@ -1,5 +1,6 @@
 "use client"
 
+import { useRef, useState } from "react"
 import Link from "next/link"
 import {
   ArchiveRestore,
@@ -7,6 +8,7 @@ import {
   CheckCircle2,
   CircleHelp,
   ExternalLink,
+  Play,
   ShieldCheck,
   Trash2,
 } from "lucide-react"
@@ -21,9 +23,36 @@ const transcript = [
   "Menu Sampah marker hanya dapat dikelola oleh admin. Data yang ditampilkan di video adalah ilustrasi dengan format yang sama seperti data dari server.",
 ]
 
+const chapters = [
+  { time: 4.3, label: "Hapus ke Sampah" },
+  { time: 10.95, label: "Buka Sampah" },
+  { time: 15.8, label: "Pulihkan" },
+  { time: 23.95, label: "Hapus permanen" },
+  { time: 31.65, label: "Cek Log" },
+]
+
 export function GuidesPage() {
   const { session } = useAuth()
   const isAdmin = session?.user.role === "admin"
+  const videoRef = useRef<HTMLVideoElement>(null)
+  const [activeChapter, setActiveChapter] = useState(-1)
+
+  const updateActiveChapter = () => {
+    const currentTime = videoRef.current?.currentTime ?? 0
+    const chapterIndex = chapters.reduce(
+      (index, chapter, candidateIndex) => currentTime >= chapter.time ? candidateIndex : index,
+      -1,
+    )
+    setActiveChapter((previous) => previous === chapterIndex ? previous : chapterIndex)
+  }
+
+  const playChapter = (time: number, index: number) => {
+    const video = videoRef.current
+    if (!video) return
+    video.currentTime = time
+    setActiveChapter(index)
+    void video.play().catch(() => undefined)
+  }
 
   return (
     <div className="flex h-full min-h-0 flex-col overflow-y-auto bg-background">
@@ -46,7 +75,7 @@ export function GuidesPage() {
         <section aria-labelledby="marker-guide-title" className="min-w-0">
           <div className="mb-3 flex flex-wrap items-center gap-2">
             <span className="rounded-full bg-surface-selected px-2.5 py-1 text-xs font-semibold text-primary">Pengelolaan marker</span>
-            <span className="text-xs text-muted-foreground">Video panduan · sekitar 35 detik</span>
+            <span className="text-xs text-muted-foreground">Video panduan · sekitar 38 detik</span>
           </div>
           <h2 id="marker-guide-title" className="text-lg font-bold text-foreground sm:text-xl">
             Hapus, pulihkan, atau hapus permanen marker
@@ -57,10 +86,13 @@ export function GuidesPage() {
 
           <div className="mt-5 overflow-hidden rounded-xl border border-border bg-card shadow-operational">
             <video
+              ref={videoRef}
               className="aspect-video w-full bg-[#101714]"
               controls
               playsInline
               preload="metadata"
+              onTimeUpdate={updateActiveChapter}
+              onSeeked={updateActiveChapter}
               poster="/videos/panduan-hapus-pulihkan-marker-poster.png"
               aria-label="Video panduan hapus dan pulihkan marker dengan narasi bahasa Indonesia dan caption"
             >
@@ -91,6 +123,25 @@ export function GuidesPage() {
               )}
             </div>
           </div>
+
+          <nav aria-label="Pilih bagian video" className="mt-3 rounded-xl border border-border bg-card p-3 shadow-operational">
+            <p className="mb-2 text-xs font-semibold text-foreground">Langsung ke bagian</p>
+            <div className="flex gap-2 overflow-x-auto pb-1">
+              {chapters.map((chapter, index) => (
+                <button
+                  key={chapter.label}
+                  type="button"
+                  aria-label={`Putar mulai: ${chapter.label}`}
+                  aria-pressed={activeChapter === index}
+                  onClick={() => playChapter(chapter.time, index)}
+                  className={`flex shrink-0 items-center gap-2 rounded-full border px-3 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${activeChapter === index ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-foreground hover:bg-muted"}`}
+                >
+                  <Play className="size-3" aria-hidden="true" />
+                  {chapter.label}
+                </button>
+              ))}
+            </div>
+          </nav>
 
           <details className="mt-4 rounded-xl border border-border bg-card p-4 shadow-operational">
             <summary className="cursor-pointer text-sm font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
