@@ -93,7 +93,7 @@ export function GuidesPage() {
               preload="metadata"
               onTimeUpdate={updateActiveChapter}
               onSeeked={updateActiveChapter}
-              poster="/videos/panduan-hapus-pulihkan-marker-poster.png"
+              poster="/videos/panduan-hapus-pulihkan-marker-poster-v2.png"
               aria-label="Video panduan hapus dan pulihkan marker dengan narasi bahasa Indonesia dan caption"
             >
               <source src="/videos/panduan-hapus-pulihkan-marker.mp4" type="video/mp4" />
