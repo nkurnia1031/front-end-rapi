@@ -112,7 +112,8 @@ test("T5: TrackingUnitsController returns normalized units and TrackingDashboard
   assert.match(unitCtrl, /\$this->normalizeUnit\(\$updated\)/)
 
   const trackingUi = readFe("components/tracking-dashboard.tsx")
-  assert.match(trackingUi, /timeZone:\s*"Asia\/Jakarta"/)
+  const trackingFormat = readFe("components/tracking/tracking-format.ts")
+  assert.match(trackingFormat, /timeZone:\s*"Asia\/Jakarta"/)
   assert.match(trackingUi, /selectedUnit && assignedUnitIds\.has\(selectedUnit\.id\)/)
   assert.match(trackingUi, /isMutatingRef/)
 })
