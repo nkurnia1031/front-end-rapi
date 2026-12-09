@@ -32,10 +32,11 @@ npx --yes @puppeteer/browsers install chrome-headless-shell@158.0.8127.107
 Render setiap `projects/<id>` ke `public/videos/panduan-<id>.mp4` dengan HyperFrames CLI v0.10.27 (`--resolution 1080p --fps 24 --quality delivery --workers 2`) dan set `HYPERFRAMES_BROWSER_PATH` ke executable yang dicetak oleh perintah install. Ambil poster dari hasil render, lalu jalankan:
 
 ```sh
+python guide-video-series/scripts/optimize-web-videos.py
 python guide-video-series/scripts/build-library-catalog.py
 ```
 
-Output web yang dihasilkan adalah MP4, poster PNG, dan subtitle WebVTT di `public/videos/`; katalog berisi metadata video untuk library. WAV Kokoro menjadi sumber audio yang dapat diregenerasi, bukan file yang dikirim ke pengguna.
+Output web yang dihasilkan adalah MP4 H.264 1080p yang dioptimalkan untuk web, poster PNG, dan subtitle WebVTT di `public/videos/`; katalog berisi metadata video untuk library. Pengoptimal menjaga resolusi dan durasi, menyalin stream audio Kokoro apa adanya, dan mengatur MP4 agar siap diputar saat diunduh. WAV Kokoro menjadi sumber audio yang dapat diregenerasi, bukan file yang dikirim ke pengguna.
 
 ## Konten dan batasan data
 
