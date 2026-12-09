@@ -41,9 +41,8 @@ def main() -> None:
         media_name = f"panduan-{guide_id}"
         video_path = PUBLIC_VIDEO_ROOT / f"{media_name}.mp4"
         poster_path = PUBLIC_VIDEO_ROOT / f"{media_name}-poster.png"
-        captions_path = PUBLIC_VIDEO_ROOT / f"{media_id(guide_id)}.vtt"
         voice_meta_path = SERIES_ROOT / "projects" / guide_id / "assets" / "voice" / "segments.json"
-        for required in (video_path, poster_path, captions_path, voice_meta_path):
+        for required in (video_path, poster_path, voice_meta_path):
             require_file(required)
 
         segments = json.loads(voice_meta_path.read_text(encoding="utf-8"))["segments"]
@@ -60,7 +59,6 @@ def main() -> None:
             "video": {
                 "src": f"/videos/{video_path.name}",
                 "poster": f"/videos/{poster_path.name}",
-                "captionsSrc": f"/videos/{captions_path.name}",
                 "durationSeconds": probe_duration(video_path),
                 "chapters": [
                     {"time": segment_times[chapter["segment"]], "label": chapter["label"]}

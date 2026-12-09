@@ -46,7 +46,6 @@ interface GuideStep {
 interface GuideVideo {
   src: string
   poster: string
-  captionsSrc: string
   durationSeconds: number
   chapters: GuideChapter[]
   transcript: string[]
@@ -121,7 +120,6 @@ const guides: GuideEntry[] = [
     video: {
       src: "/videos/panduan-hapus-pulihkan-marker.mp4",
       poster: "/videos/panduan-hapus-pulihkan-marker-poster-v2.png",
-      captionsSrc: "/videos/panduan-hapus-pulihkan-marker.vtt",
       durationSeconds: 38.2,
       chapters: markerTrashChapters,
       transcript: markerTrashTranscript,
@@ -421,15 +419,11 @@ function GuideVideoDetail({ guide, role, onBack }: { guide: GuideEntry; role: Us
               aria-label={videoConfig.ariaLabel}
             >
               <source src={videoConfig.src} type="video/mp4" />
-              <track kind="captions" src={videoConfig.captionsSrc} srcLang="id" label="Bahasa Indonesia" default />
               Browser Anda belum mendukung pemutar video. Baca transkrip panduan di bawah.
             </video>
             <div className="flex flex-col gap-3 border-t border-border px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-xs leading-5 text-muted-foreground">
-                Caption bahasa Indonesia tampil di video.{" "}
-                <a className="font-semibold text-primary underline underline-offset-2" href={videoConfig.captionsSrc} download>
-                  Unduh file caption (.vtt)
-                </a>
+                Caption bahasa Indonesia tampil langsung di dalam video.
               </p>
               {videoConfig.roleCta && videoConfig.roleCta.roles.includes(role) && CtaIcon ? (
                 <Button asChild variant="outline" className="shrink-0 gap-2">

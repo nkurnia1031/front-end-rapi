@@ -245,7 +245,6 @@ async def synthesize_all(content_path: Path, guide_ids: list[str] | None, output
             "segments": segment_records,
         }
         (dest / "segments.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        write_vtt(segment_records, PUBLIC_VIDEO_ROOT / f"panduan-{gid}.vtt")
         print(f"[VO] {gid}: {total_dur:.2f}s ({len(segment_records)} segs, {sum(len(s['words']) for s in segment_records)} words) -> {mixed_wav.name}")
 
 

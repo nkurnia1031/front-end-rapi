@@ -11,7 +11,6 @@
     "video": {
       "src": "/videos/panduan-report-incident.mp4",
       "poster": "/videos/panduan-report-incident-poster.png",
-      "captionsSrc": "/videos/panduan-report-incident.vtt",
       "durationSeconds": 58.3,
       "chapters": [
         {
@@ -93,7 +92,6 @@
     "video": {
       "src": "/videos/panduan-manage-incident.mp4",
       "poster": "/videos/panduan-manage-incident-poster.png",
-      "captionsSrc": "/videos/panduan-manage-incident.vtt",
       "durationSeconds": 60.502,
       "chapters": [
         {
@@ -174,7 +172,6 @@
     "video": {
       "src": "/videos/panduan-member-tracking.mp4",
       "poster": "/videos/panduan-member-tracking-poster.png",
-      "captionsSrc": "/videos/panduan-member-tracking.vtt",
       "durationSeconds": 62.5,
       "chapters": [
         {
@@ -256,7 +253,6 @@
     "video": {
       "src": "/videos/panduan-operator-tracking.mp4",
       "poster": "/videos/panduan-operator-tracking-poster.png",
-      "captionsSrc": "/videos/panduan-operator-tracking.vtt",
       "durationSeconds": 68.616,
       "chapters": [
         {
@@ -337,7 +333,6 @@
     "video": {
       "src": "/videos/panduan-map-resources.mp4",
       "poster": "/videos/panduan-map-resources-poster.png",
-      "captionsSrc": "/videos/panduan-map-resources.vtt",
       "durationSeconds": 65.75,
       "chapters": [
         {
@@ -418,7 +413,6 @@
     "video": {
       "src": "/videos/panduan-custom-markers.mp4",
       "poster": "/videos/panduan-custom-markers-poster.png",
-      "captionsSrc": "/videos/panduan-custom-markers.vtt",
       "durationSeconds": 64.167,
       "chapters": [
         {
@@ -499,7 +493,6 @@
     "video": {
       "src": "/videos/panduan-members-access.mp4",
       "poster": "/videos/panduan-members-access-poster.png",
-      "captionsSrc": "/videos/panduan-members-access.vtt",
       "durationSeconds": 60.458,
       "chapters": [
         {
@@ -580,7 +573,6 @@
     "video": {
       "src": "/videos/panduan-logs-reports.mp4",
       "poster": "/videos/panduan-logs-reports-poster.png",
-      "captionsSrc": "/videos/panduan-logs-reports.vtt",
       "durationSeconds": 67.917,
       "chapters": [
         {
