@@ -81,7 +81,13 @@ function statusTone(status: string, online = true) {
 function formatTime(value?: string | null) {
   if (!value) return "Belum ada"
   const date = new Date(value)
-  return Number.isNaN(date.getTime()) ? "Waktu tidak valid" : date.toISOString().slice(11, 16)
+  if (Number.isNaN(date.getTime())) return "Waktu tidak valid"
+  return `${new Intl.DateTimeFormat("id-ID", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+    timeZone: "Asia/Jakarta",
+  }).format(date)} WIB`
 }
 
 function formatDistance(value?: number | null) {
@@ -258,7 +264,11 @@ export function TrackingDashboard() {
   const activeUnitIds = new Set(units.filter((unit) => unit.isActive === true && unit.isOnline).map((unit) => unit.id))
   const assignedUnitIds = new Set(assignments.filter((assignment) => assignment.isActive).map((assignment) => assignment.unitId))
   const writableUnit = isAdmin || isMember
-    ? (isMember ? units.find((unit) => assignedUnitIds.has(unit.id)) || null : selectedUnit)
+    ? (isMember
+      ? (selectedUnit && assignedUnitIds.has(selectedUnit.id)
+        ? selectedUnit
+        : units.find((unit) => assignedUnitIds.has(unit.id)) || null)
+      : selectedUnit)
     : null
   const selectedRoster = assignments.filter((assignment) => assignment.isActive && assignment.unitId === selectedUnitId)
 
@@ -398,8 +408,12 @@ export function TrackingDashboard() {
     }
   }, [refreshLive, updateGpsUnavailable])
 
+  const isMutatingRef = useRef(false)
+
   const submitUnit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
+    if (isMutatingRef.current) return
+    isMutatingRef.current = true
     setActionError(null)
     try {
       const created = await createTrackingUnit(newUnit)
@@ -409,11 +423,15 @@ export function TrackingDashboard() {
       await refreshLive(true)
     } catch (createError) {
       setActionError(createError instanceof Error ? createError.message : "Unit belum dapat dibuat.")
+    } finally {
+      isMutatingRef.current = false
     }
   }
 
   const submitAssignment = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
+    if (isMutatingRef.current) return
+    isMutatingRef.current = true
     setActionError(null)
     try {
       await createTrackingAssignment(assignmentForm)
@@ -422,11 +440,15 @@ export function TrackingDashboard() {
       setAssignments(await getTrackingAssignments({ active: true }))
     } catch (assignmentError) {
       setActionError(assignmentError instanceof Error ? assignmentError.message : "Assignment belum dapat dibuat.")
+    } finally {
+      isMutatingRef.current = false
     }
   }
 
   const submitDispatch = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
+    if (isMutatingRef.current) return
+    isMutatingRef.current = true
     setActionError(null)
     try {
       await createTrackingDispatch(dispatchForm)
@@ -435,52 +457,69 @@ export function TrackingDashboard() {
       await refreshLive(true)
     } catch (dispatchError) {
       setActionError(dispatchError instanceof Error ? dispatchError.message : "Dispatch belum dapat dibuat.")
+    } finally {
+      isMutatingRef.current = false
     }
   }
 
   const handleSos = async () => {
+    if (isMutatingRef.current) return
     if (!trackingSession) {
       setActionError("Aktifkan tracking dan tunggu posisi GPS sebelum mengirim SOS.")
       return
     }
     if (!window.confirm("Kirim SOS ke operator sekarang?")) return
+    isMutatingRef.current = true
     try {
       await triggerTrackingSos(trackingSession.id, "SOS dikirim dari browser tracker")
       setNotice({ kind: "success", message: "SOS dikirim ke operator." })
       await refreshLive(true)
     } catch (sosError) {
       setActionError(sosError instanceof Error ? sosError.message : "SOS belum dapat dikirim.")
+    } finally {
+      isMutatingRef.current = false
     }
   }
 
   const handleStatus = async (status: TrackingUnitStatus) => {
-    if (!writableUnit) return
+    if (!writableUnit || isMutatingRef.current) return
+    isMutatingRef.current = true
     try {
       await updateTrackingUnitStatus(writableUnit.id, status)
       setNotice({ kind: "success", message: "Status unit diperbarui." })
       await refreshLive(true)
     } catch (statusError) {
       setActionError(statusError instanceof Error ? statusError.message : "Status belum dapat diperbarui.")
+    } finally {
+      isMutatingRef.current = false
     }
   }
 
   const handleDispatchStatus = async (id: string, status: TrackingDispatch["status"]) => {
+    if (isMutatingRef.current) return
+    isMutatingRef.current = true
     try {
       await updateTrackingDispatchStatus(id, status)
       setNotice({ kind: "success", message: "Status dispatch diperbarui." })
       await refreshLive(true)
     } catch (statusError) {
       setActionError(statusError instanceof Error ? statusError.message : "Status dispatch belum dapat diperbarui.")
+    } finally {
+      isMutatingRef.current = false
     }
   }
 
   const handleSosStatus = async (id: string, action: "acknowledge" | "resolve") => {
+    if (isMutatingRef.current) return
+    isMutatingRef.current = true
     try {
       await updateTrackingSosStatus(id, action)
       setNotice({ kind: "success", message: action === "acknowledge" ? "SOS diakui operator." : "SOS diselesaikan." })
       await refreshLive(true)
     } catch (statusError) {
       setActionError(statusError instanceof Error ? statusError.message : "Status SOS belum dapat diperbarui.")
+    } finally {
+      isMutatingRef.current = false
     }
   }
 

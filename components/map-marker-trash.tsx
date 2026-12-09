@@ -42,8 +42,26 @@ export function MapMarkerTrash() {
   }, [])
 
   useEffect(() => {
-    void refresh()
-  }, [refresh])
+    let cancelled = false
+    getMapMarkerTrash()
+      .then((items) => {
+        if (cancelled) return
+        setRecords(items)
+        setSelectedIds(new Set())
+        setError(null)
+      })
+      .catch((loadError) => {
+        if (cancelled) return
+        const message = loadError instanceof Error ? loadError.message : "Sampah marker belum dapat dimuat."
+        setError(message)
+      })
+      .finally(() => {
+        if (!cancelled) setIsLoading(false)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [])
 
   const filteredRecords = useMemo(() => {
     const needle = search.trim().toLowerCase()
@@ -52,7 +70,7 @@ export function MapMarkerTrash() {
     )
   }, [records, search])
 
-  const selectedRecords = records.filter((record) => selectedIds.has(`${record.type}:${record.id}`))
+  const selectedRecords = filteredRecords.filter((record) => selectedIds.has(`${record.type}:${record.id}`))
   const allVisibleSelected = filteredRecords.length > 0 && filteredRecords.every((record) => selectedIds.has(`${record.type}:${record.id}`))
 
   const toggleRecord = (record: MapMarkerTrashRecord, checked: boolean) => {

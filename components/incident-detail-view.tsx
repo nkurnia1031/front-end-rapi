@@ -235,7 +235,6 @@ export function IncidentDetailView({ incidentId, incident: initialIncident, onCl
       setHistory(loadedHistory.data.filter((item) => needIds.has(item.needId)))
       setShelters(loadedShelters.data)
       setEvacuationPoints(loadedEvacuationPoints.data)
-      onUpdated?.()
     } catch (loadError) {
       if (isActive()) {
           setError(loadError instanceof Error ? loadError.message : "Gagal memuat detail kejadian.")
@@ -243,15 +242,47 @@ export function IncidentDetailView({ incidentId, incident: initialIncident, onCl
     } finally {
       if (isActive()) setIsLoading(false)
     }
-  }, [initialIncident, onUpdated, targetId])
+  }, [initialIncident, targetId])
 
-  const canEdit = Boolean(session && session.user.role !== "viewer")
+  const canEdit = useMemo(() => {
+    if (!session || !incident) return false
+    if (session.user.role === "admin") return true
+    if (session.user.role !== "member") return false
+    const aliases = new Set<string>()
+    const addAlias = (v?: string | number | null) => {
+      if (v === undefined || v === null) return
+      const raw = String(v).trim()
+      if (!raw) return
+      aliases.add(raw)
+      const m = raw.match(/^(?:MBR-)?0*([0-9]+)$/i)
+      if (m) {
+        aliases.add(m[1])
+        aliases.add(`MBR-${m[1].padStart(3, "0")}`)
+      }
+    }
+    addAlias(session.user.id)
+    addAlias(session.user.memberId)
+    addAlias(session.member?.id)
+    const rowIds = [
+      incident.createdBy,
+      incident.reporterMemberId,
+      ...(incident.taggedMemberIds || []),
+    ]
+    return rowIds.some((id) => {
+      if (!id) return false
+      const raw = String(id).trim()
+      if (aliases.has(raw)) return true
+      const m = raw.match(/^(?:MBR-)?0*([0-9]+)$/i)
+      return Boolean(m && (aliases.has(m[1]) || aliases.has(`MBR-${m[1].padStart(3, "0")}`)))
+    })
+  }, [incident, session])
 
   const handleEditSubmit = async (data: import("@/components/report-form").ReportFormData) => {
     if (!session || !incident || !canEdit) return
     const saved = await saveIncidentReportForm(data, session)
     setIncident(saved)
     setIsEditOpen(false)
+    onUpdated?.()
     await loadDetail()
   }
 

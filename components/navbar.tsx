@@ -156,7 +156,7 @@ const trashItem: NavItem = {
 }
 
 function isRouteActive(pathname: string, href: string) {
-  return pathname === href
+  return pathname === href || (href !== "/" && href !== "/dashboard" && pathname.startsWith(`${href}/`))
 }
 
 function navigationItemClass(active: boolean, compact = false) {
@@ -304,9 +304,9 @@ export default function Navbar({
   const mainItems = isLoggedIn ? [dashboardItem, guideItem, aboutItem] : [aboutItem]
   const reportItems = isLoggedIn && !isViewer ? [reportItem] : []
   const operationalItems = isLoggedIn
-    ? [trackingItem, ...(isViewer ? [] : [incidentItem, ...(isAdmin ? [operationsItem] : []), shelterItem, evacuationItem])]
+    ? [trackingItem, ...(isViewer ? [] : [incidentItem, ...(isAdmin ? [operationsItem] : []), shelterItem, evacuationItem, markersItem])]
     : []
-  const administrationItems = isAdmin ? [logsItem, usersItem, markersItem, trashItem] : []
+  const administrationItems = isAdmin ? [logsItem, usersItem, trashItem] : []
   const managementGroups: NavGroup[] = [
     { label: "Operasional", items: operationalItems },
     ...(administrationItems.length > 0

@@ -243,7 +243,7 @@ const incidentFormFields: EntityFormField[] = [
     key: "taggedMemberIdsText",
     label: "Tagged Member IDs",
     className: "md:col-span-2",
-    helperText: "Pisahkan dengan koma. Anggota yang ditag dapat edit/hapus data ini.",
+    helperText: "Pisahkan dengan koma. Anggota yang ditag dapat mengedit data ini. Penghapusan tetap khusus admin.",
   },
   { key: "description", label: "Deskripsi", type: "textarea", className: "md:col-span-2" },
 ]
@@ -1648,6 +1648,7 @@ const logFilters: EntityFilterConfig[] = [
     options: [
       { value: "Normal", label: "Normal" },
       { value: "Error", label: "Error" },
+      { value: "Security", label: "Security" },
     ],
   },
 ]

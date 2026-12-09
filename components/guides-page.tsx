@@ -220,7 +220,7 @@ function GuideLibrary({
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-4 rounded-xl border border-border bg-card p-4 shadow-operational sm:flex-row sm:items-center sm:justify-between sm:p-5">
           <label className="relative block min-w-0 flex-1">
             <span className="sr-only">Cari panduan</span>
@@ -294,7 +294,7 @@ function GuideLibrary({
             <p className="mt-1 text-sm text-muted-foreground">Coba kata kunci atau kategori lain.</p>
           </div>
         )}
-      </main>
+      </div>
     </>
   )
 }
@@ -403,7 +403,7 @@ function GuideVideoDetail({ guide, role, onBack }: { guide: GuideEntry; role: Us
         </div>
       </header>
 
-      <main className="mx-auto grid w-full max-w-6xl flex-1 gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[minmax(0,1.7fr)_minmax(280px,0.8fr)] lg:px-8">
+      <div className="mx-auto grid w-full max-w-6xl flex-1 gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[minmax(0,1.7fr)_minmax(280px,0.8fr)] lg:px-8">
         <section aria-labelledby="guide-video-title" className="min-w-0">
           <h2 id="guide-video-title" className="sr-only">Video: {guide.title}</h2>
           <div className="overflow-hidden rounded-xl border border-border bg-card shadow-operational">
@@ -506,7 +506,7 @@ function GuideVideoDetail({ guide, role, onBack }: { guide: GuideEntry; role: Us
             </div>
           </section>
         </aside>
-      </main>
+      </div>
     </>
   )
 }

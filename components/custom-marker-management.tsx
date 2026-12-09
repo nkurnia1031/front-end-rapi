@@ -16,6 +16,7 @@ import {
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
+  AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
@@ -31,10 +32,14 @@ import { moveMapMarkersToTrash } from "@/api/MapMarkersTrashApi"
 import type { CustomMarkerType, CustomMarker } from "@/types/entities"
 import { createEntityDraftId } from "@/api/EntityFactory"
 import { useListQuery } from "@/hooks/use-list-query"
+import { useAuth } from "@/hooks/use-auth"
 import { toast } from "sonner"
 import { Plus } from "lucide-react"
 
 export function CustomMarkerManagement() {
+  const { session } = useAuth()
+  const isAdmin = session?.user.role === "admin"
+  const currentUserId = session?.user.id || "USR-001"
   const markerListQuery = useListQuery({ initialLimit: 10, sortBy: "id", sortWith: "DESC" })
   const {
     limit: markerLimit,
@@ -263,7 +268,7 @@ export function CustomMarkerManagement() {
   const handleDuplicateMarker = async (marker: CustomMarker) => {
     try {
       setIsSubmitting(true)
-      await customMarkerService.duplicate(marker.id, "USR-001")
+      await customMarkerService.duplicate(marker.id, currentUserId)
       await loadCustomMarkers()
       toast.success("Marker berhasil diduplikasi")
     } catch (error) {
@@ -283,13 +288,14 @@ export function CustomMarkerManagement() {
 
   return (
     <div className="space-y-6">
-      <Tabs defaultValue="types" className="w-full">
-        <TabsList className="grid w-full grid-cols-2">
-          <TabsTrigger value="types">Jenis marker</TabsTrigger>
+      <Tabs defaultValue={isAdmin ? "types" : "markers"} className="w-full">
+        <TabsList className={`grid w-full ${isAdmin ? "grid-cols-2" : "grid-cols-1"}`}>
+          {isAdmin && <TabsTrigger value="types">Jenis marker</TabsTrigger>}
           <TabsTrigger value="markers">Marker</TabsTrigger>
         </TabsList>
 
-        {/* Marker Types Tab */}
+        {/* Marker Types Tab (Admin only) */}
+        {isAdmin && (
         <TabsContent value="types" className="space-y-4">
           <div className="flex items-center justify-between">
             <div>
@@ -318,6 +324,7 @@ export function CustomMarkerManagement() {
             isLoading={loadingTypes}
           />
         </TabsContent>
+        )}
 
         {/* Markers Tab */}
         <TabsContent value="markers" className="space-y-4">
@@ -453,13 +460,14 @@ export function CustomMarkerManagement() {
                 setEditingMarker(undefined)
               }}
               isLoading={isSubmitting}
+              userId={currentUserId}
             />
           )}
         </DialogContent>
       </Dialog>
 
       {/* Delete Type Confirmation */}
-      <AlertDialog open={!!deleteConfirmType} onOpenChange={(open) => !open && setDeleteConfirmType(undefined)}>
+      <AlertDialog open={!!deleteConfirmType} onOpenChange={(open) => !open && !isSubmitting && setDeleteConfirmType(undefined)}>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Hapus jenis marker?</AlertDialogTitle>
@@ -468,19 +476,24 @@ export function CustomMarkerManagement() {
               Marker yang masih merujuk tipe ini akan tetap tersimpan, tetapi perlu tipe pengganti agar tampil dengan benar.
             </AlertDialogDescription>
           </AlertDialogHeader>
-          <AlertDialogCancel disabled={isSubmitting}>Batal</AlertDialogCancel>
-          <AlertDialogAction
-            onClick={handleDeleteType}
-            disabled={isSubmitting}
-            className="bg-red-600 hover:bg-red-700"
-          >
-            {isSubmitting ? "Menghapus..." : "Hapus"}
-          </AlertDialogAction>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={isSubmitting}>Batal</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={(event) => {
+                event.preventDefault()
+                void handleDeleteType()
+              }}
+              disabled={isSubmitting}
+              className="bg-red-600 hover:bg-red-700"
+            >
+              {isSubmitting ? "Menghapus..." : "Hapus"}
+            </AlertDialogAction>
+          </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
 
       {/* Delete Marker Confirmation */}
-      <AlertDialog open={!!deleteConfirmMarker} onOpenChange={(open) => !open && setDeleteConfirmMarker(undefined)}>
+      <AlertDialog open={!!deleteConfirmMarker} onOpenChange={(open) => !open && !isSubmitting && setDeleteConfirmMarker(undefined)}>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Hapus marker?</AlertDialogTitle>
@@ -488,14 +501,19 @@ export function CustomMarkerManagement() {
               Marker &quot;{deleteConfirmMarker?.title}&quot; akan dipindahkan ke Sampah. Admin dapat memulihkannya atau menghapusnya permanen dari menu Sampah marker.
             </AlertDialogDescription>
           </AlertDialogHeader>
-          <AlertDialogCancel disabled={isSubmitting}>Batal</AlertDialogCancel>
-          <AlertDialogAction
-            onClick={handleDeleteMarker}
-            disabled={isSubmitting}
-            className="bg-red-600 hover:bg-red-700"
-          >
-            {isSubmitting ? "Menghapus..." : "Hapus"}
-          </AlertDialogAction>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={isSubmitting}>Batal</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={(event) => {
+                event.preventDefault()
+                void handleDeleteMarker()
+              }}
+              disabled={isSubmitting}
+              className="bg-red-600 hover:bg-red-700"
+            >
+              {isSubmitting ? "Menghapus..." : "Hapus"}
+            </AlertDialogAction>
+          </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
 

@@ -72,7 +72,13 @@ function detailStatusClass(status: string) {
 function formatTrackingTime(value?: string | null) {
   if (!value) return "Belum ada"
   const date = new Date(value)
-  return Number.isNaN(date.getTime()) ? "Waktu tidak valid" : date.toISOString().slice(11, 16)
+  if (Number.isNaN(date.getTime())) return "Waktu tidak valid"
+  return `${new Intl.DateTimeFormat("id-ID", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+    timeZone: "Asia/Jakarta",
+  }).format(date)} WIB`
 }
 
 function InfoRow({ label, value }: { label: string; value?: ReactNode }) {
@@ -326,6 +332,7 @@ export default function HomePage() {
     setSelectedShelter(null)
     setSelectedEvacuationPoint(null)
     setSelectedCustomMarker(null)
+    setSelectedTrackingUnit(null)
     setShowDetail(true)
   }, [])
 
@@ -402,6 +409,7 @@ export default function HomePage() {
     setSelectedIncident(null)
     setSelectedEvacuationPoint(null)
     setSelectedCustomMarker(null)
+    setSelectedTrackingUnit(null)
     setShowDetail(true)
   }, [])
 
@@ -411,19 +419,18 @@ export default function HomePage() {
   }, [])
 
   const handleSubmitShelter = useCallback(async (data: Partial<Shelter>) => {
-    if (session?.user.role !== "admin") return
+    if (!session || session.user.role === "viewer") return
+    let saved: Shelter | undefined
     if (data.id) {
-      // Update existing
-      await getShelterService().update(data.id, data)
+      saved = await getShelterService().update(data.id, data)
     } else {
-      // Create new
       const shelter = EntityFactory.createShelter(data)
-      await getShelterService().create(shelter)
+      saved = await getShelterService().create(shelter)
     }
     await loadShelters()
     setShowShelterForm(false)
     setEditingShelter(null)
-    if (data.id) setSelectedShelter(data as Shelter)
+    if (saved && data.id) setSelectedShelter(saved)
   }, [loadShelters, session])
 
   const handleDeleteShelter = useCallback(async (id: string) => {
@@ -433,6 +440,7 @@ export default function HomePage() {
     setShowShelterForm(false)
     setEditingShelter(null)
     setSelectedShelter(null)
+    setShowDetail(false)
   }, [loadShelters, session])
 
   // =============================================
@@ -444,6 +452,7 @@ export default function HomePage() {
     setSelectedIncident(null)
     setSelectedShelter(null)
     setSelectedCustomMarker(null)
+    setSelectedTrackingUnit(null)
     setShowDetail(true)
   }, [])
 
@@ -453,17 +462,18 @@ export default function HomePage() {
   }, [])
 
   const handleSubmitEvacuationPoint = useCallback(async (data: Partial<EvacuationPoint>) => {
-    if (session?.user.role !== "admin") return
+    if (!session || session.user.role === "viewer") return
+    let saved: EvacuationPoint | undefined
     if (data.id) {
-      await getEvacuationPointService().update(data.id, data)
+      saved = await getEvacuationPointService().update(data.id, data)
     } else {
       const point = EntityFactory.createEvacuationPoint(data)
-      await getEvacuationPointService().create(point)
+      saved = await getEvacuationPointService().create(point)
     }
     await loadEvacuationPoints()
     setShowEvacuationForm(false)
     setEditingEvacuationPoint(null)
-    if (data.id) setSelectedEvacuationPoint(data as EvacuationPoint)
+    if (saved && data.id) setSelectedEvacuationPoint(saved)
   }, [loadEvacuationPoints, session])
 
   const handleDeleteEvacuationPoint = useCallback(async (id: string) => {
@@ -473,6 +483,7 @@ export default function HomePage() {
     setShowEvacuationForm(false)
     setEditingEvacuationPoint(null)
     setSelectedEvacuationPoint(null)
+    setShowDetail(false)
   }, [loadEvacuationPoints, session])
 
   // =============================================
@@ -484,11 +495,12 @@ export default function HomePage() {
     setSelectedIncident(null)
     setSelectedShelter(null)
     setSelectedEvacuationPoint(null)
+    setSelectedTrackingUnit(null)
     setShowDetail(true)
   }, [])
 
   const handleCreateCustomMarker = useCallback(() => {
-    if (session?.user.role !== "admin") return
+    if (!session || session.user.role === "viewer") return
     setEditingCustomMarker(null)
     setShowCustomMarkerForm(true)
   }, [session])

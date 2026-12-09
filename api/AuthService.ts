@@ -1,5 +1,5 @@
 import { normalizeUserRole, type User, type AuthSession, type Member } from "@/types/entities"
-import { apiFetch, getAuthToken, getLoginApiPath, setAuthToken } from "./BaseApi"
+import { apiFetch, getAuthToken, getLoginApiPath, setAuthToken, subscribeAuthInvalidation } from "./BaseApi"
 import { getMemberService } from "./MemberApi"
 
 const SESSION_STORAGE_KEY = "rapi.auth.session"
@@ -82,6 +82,11 @@ class AuthService {
 
   constructor() {
     this.currentSession = this.readStoredSession()
+    subscribeAuthInvalidation(() => {
+      if (this.currentSession !== null) {
+        this.setSession(null)
+      }
+    })
   }
 
   subscribe(listener: (session: AuthSession | null) => void): () => void {

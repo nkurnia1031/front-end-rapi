@@ -393,11 +393,12 @@
         "href": "/dashboard/shelters",
         "label": "Buka Posko",
         "roles": [
-          "admin"
+          "admin",
+          "member"
         ],
         "icon": "MapPinned"
       },
-      "roleMessage": "Minta administrator mengelola Posko dan Titik Evakuasi.",
+      "roleMessage": "Masuk sebagai anggota atau administrator untuk mengelola Posko dan Titik Evakuasi.",
       "adminNote": "Data contoh dalam video bersifat ilustrasi; hak akses mengikuti peran akun Anda."
     }
   },
@@ -473,11 +474,12 @@
         "href": "/custom-marker",
         "label": "Kelola marker kustom",
         "roles": [
-          "admin"
+          "admin",
+          "member"
         ],
         "icon": "MapPinned"
       },
-      "roleMessage": "Minta administrator membuat dan mengelola marker kustom.",
+      "roleMessage": "Masuk sebagai anggota atau administrator untuk mengelola marker kustom.",
       "adminNote": "Data contoh dalam video bersifat ilustrasi; hak akses mengikuti peran akun Anda."
     }
   },

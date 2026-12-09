@@ -1367,16 +1367,21 @@ export function EntityManagementPage<T>({
 
       {detailRow && renderDetail && (
         <div className="fixed inset-0 z-[1050] flex items-start justify-end bg-foreground/40 p-0 backdrop-blur-sm md:items-center md:p-4">
-          <div ref={detailDialogRef} className="relative h-full max-h-[100dvh] w-full max-w-3xl overflow-hidden bg-card shadow-2xl md:max-h-[92vh] md:rounded-xl" role="dialog" aria-modal="true" aria-label="Detail data">
-            <button
-              type="button"
-              onClick={() => setDetailRow(null)}
-              className="absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground shadow-sm transition-colors hover:bg-muted hover:text-foreground"
-              aria-label="Tutup detail"
-            >
-              <X className="h-4 w-4" />
-            </button>
-            {renderDetail(detailRow, () => setDetailRow(null), loadRows)}
+          <div ref={detailDialogRef} className="relative flex h-full max-h-[100dvh] w-full max-w-3xl flex-col overflow-hidden bg-card shadow-2xl md:max-h-[92vh] md:rounded-xl" role="dialog" aria-modal="true" aria-label="Detail data">
+            <div className="flex shrink-0 items-center justify-between border-b border-border bg-card px-4 py-2.5">
+              <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Detail data</span>
+              <button
+                type="button"
+                onClick={() => setDetailRow(null)}
+                className="flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                aria-label="Tutup detail"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="min-h-0 flex-1 overflow-y-auto">
+              {renderDetail(detailRow, () => setDetailRow(null), loadRows)}
+            </div>
           </div>
         </div>
       )}

@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
 import { useAuth } from "@/hooks/use-auth"
 import Navbar from "@/components/navbar"
@@ -12,27 +12,24 @@ export default function CustomMarkerPage() {
   const { session, login, logout, isLoggingIn } = useAuth()
   const [activeMenu] = useState("custom-marker")
 
+  const canAccess = Boolean(session && (session.user.role === "admin" || session.user.role === "member"))
+
+  useEffect(() => {
+    if (!canAccess) {
+      router.replace("/")
+    }
+  }, [canAccess, router])
+
   const handleLogout = () => {
     logout()
     toast.success("Berhasil keluar")
     router.push("/")
   }
 
-  // Redirect if not admin
-  if (session && session.user.role !== "admin") {
-    router.push("/")
+  if (!canAccess) {
     return (
       <div className="flex min-h-[100dvh] items-center justify-center">
-        <p className="text-muted-foreground">Akses ditolak. Hanya admin.</p>
-      </div>
-    )
-  }
-
-  if (!session) {
-    router.push("/")
-    return (
-      <div className="flex min-h-[100dvh] items-center justify-center">
-        <p className="text-muted-foreground">Silakan masuk untuk membuka halaman ini.</p>
+        <p className="text-muted-foreground">Silakan masuk sebagai admin atau anggota untuk membuka halaman ini.</p>
       </div>
     )
   }

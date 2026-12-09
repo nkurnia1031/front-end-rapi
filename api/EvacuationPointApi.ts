@@ -1,9 +1,31 @@
 import { ApiRepository, BaseService } from "./BaseApi"
+import { normalizeEvacuationPoint } from "@/lib/entity-normalizers"
 import type { EvacuationPoint } from "@/types/entities"
+
+export { normalizeEvacuationPoint }
 
 class EvacuationPointRepository extends ApiRepository<EvacuationPoint> {
   constructor() {
     super("EvacuationPoints")
+  }
+
+  override async getAll(params?: Record<string, string | number | boolean | undefined>): Promise<EvacuationPoint[]> {
+    const items = await super.getAll(params)
+    return items.map(normalizeEvacuationPoint)
+  }
+
+  override async getById(id: string): Promise<EvacuationPoint | undefined> {
+    const item = await super.getById(id)
+    return item ? normalizeEvacuationPoint(item) : undefined
+  }
+
+  override async create(data: EvacuationPoint): Promise<EvacuationPoint> {
+    return normalizeEvacuationPoint(await super.create(data))
+  }
+
+  override async update(id: string, data: Partial<EvacuationPoint>): Promise<EvacuationPoint | undefined> {
+    const item = await super.update(id, data)
+    return item ? normalizeEvacuationPoint(item) : undefined
   }
 
   async getByStatus(status: EvacuationPoint["status"]): Promise<EvacuationPoint[]> {

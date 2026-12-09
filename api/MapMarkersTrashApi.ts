@@ -36,7 +36,7 @@ async function updateMapMarkerTrash(
 ): Promise<TrashMutationPayload> {
   const envelope = await apiFetch<ApiEnvelope<TrashMutationPayload>>("MapMarkersTrash-CRUD", {
     method: "POST",
-    body: JSON.stringify({ type, ids, action }),
+    body: JSON.stringify({ input: { type, ids, action } }),
   })
   return envelope.data
 }

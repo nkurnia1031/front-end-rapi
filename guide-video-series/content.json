@@ -141,8 +141,8 @@
       "audience": "Administrator",
       "description": "Tambahkan data Posko dan Titik Evakuasi secara terpisah lengkap dengan kapasitas, fasilitas, akses, dan koordinat peta.",
       "intro": "Pelajari cara mengisi form Posko dan Titik Evakuasi secara terpisah serta memperbarui okupansi saat kondisi berubah.",
-      "cta": {"href": "/dashboard/shelters", "label": "Buka Posko", "roles": ["admin"], "icon": "MapPinned"},
-      "roleMessage": "Minta administrator mengelola Posko dan Titik Evakuasi.",
+      "cta": {"href": "/dashboard/shelters", "label": "Buka Posko", "roles": ["admin", "member"], "icon": "MapPinned"},
+      "roleMessage": "Masuk sebagai anggota atau administrator untuk mengelola Posko dan Titik Evakuasi.",
       "steps": [
         {"title": "Tambah data Posko", "description": "Buka menu Kelola lalu Posko, isi nama, alamat, kapasitas, fasilitas, dan koordinator."},
         {"title": "Tambah Titik Evakuasi", "description": "Buat entri terpisah di menu Titik Evakuasi dengan akses kendaraan dan aksesibilitas."},
@@ -173,8 +173,8 @@
       "audience": "Administrator",
       "description": "Buat jenis marker baru lengkap dengan warna, ikon, dan atribut, lalu tambahkan titik marker ke peta.",
       "intro": "Atur template Jenis Marker lebih dulu agar semua titik khusus di peta punya warna, ikon, dan atribut yang seragam.",
-      "cta": {"href": "/custom-marker", "label": "Kelola marker kustom", "roles": ["admin"], "icon": "MapPinned"},
-      "roleMessage": "Minta administrator membuat dan mengelola marker kustom.",
+      "cta": {"href": "/custom-marker", "label": "Kelola marker kustom", "roles": ["admin", "member"], "icon": "MapPinned"},
+      "roleMessage": "Masuk sebagai anggota atau administrator untuk mengelola marker kustom.",
       "steps": [
         {"title": "Buat Jenis Marker", "description": "Tentukan nama jenis, warna, ikon, bentuk pin, dan atribut kustom."},
         {"title": "Simpan template jenis", "description": "Simpan jenis baru agar bisa dipakai ulang untuk banyak titik serupa."},

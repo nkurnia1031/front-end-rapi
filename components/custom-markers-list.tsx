@@ -148,7 +148,11 @@ export function CustomMarkersList({
                   variant={marker.status === "active" ? "default" : "secondary"}
                   className="capitalize"
                 >
-                  {marker.status === "active" ? "Aktif" : "Nonaktif"}
+                  {marker.status === "active"
+                    ? "Aktif"
+                    : marker.status === "archived"
+                      ? "Diarsipkan"
+                      : "Nonaktif"}
                 </Badge>
               </TableCell>
               <TableCell className="text-right">
