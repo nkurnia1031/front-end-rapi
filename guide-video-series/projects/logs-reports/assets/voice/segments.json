@@ -1,0 +1,79 @@
+{
+  "provider": "Kokoro-82M local",
+  "voice": "af_heart",
+  "language": "id (eSpeak phonemizer)",
+  "sampleRate": 24000,
+  "duration": 34.6187,
+  "segments": [
+    {
+      "id": "hook",
+      "text": "Butuh jejak aksi dan ringkasan? Dua menu ini punya peran berbeda.",
+      "start": 0.0,
+      "end": 4.8,
+      "duration": 4.8,
+      "pauseAfter": 0.38,
+      "quiz": false,
+      "answer": false
+    },
+    {
+      "id": "step-1",
+      "text": "Log Sistem bersifat baca saja. Filter entitas atau aksi lalu cek detail.",
+      "start": 5.18,
+      "end": 11.004,
+      "duration": 5.824,
+      "pauseAfter": 0.38,
+      "quiz": false,
+      "answer": false
+    },
+    {
+      "id": "step-2",
+      "text": "Gunakan halaman laporan untuk memilih rentang tanggal, status, kategori, atau kecamatan.",
+      "start": 11.384,
+      "end": 17.6133,
+      "duration": 6.2293,
+      "pauseAfter": 0.38,
+      "quiz": false,
+      "answer": false
+    },
+    {
+      "id": "step-3",
+      "text": "Tinjau grafik dan daftar kejadian sebelum ekspor Excel.",
+      "start": 17.9933,
+      "end": 21.8333,
+      "duration": 3.84,
+      "pauseAfter": 0.38,
+      "quiz": false,
+      "answer": false
+    },
+    {
+      "id": "question",
+      "text": "Export Excel menggantikan log?",
+      "start": 22.2133,
+      "end": 24.3467,
+      "duration": 2.1333,
+      "pauseAfter": 1.7,
+      "quiz": true,
+      "answer": false
+    },
+    {
+      "id": "answer",
+      "text": "Tidak. Laporan merangkum kejadian; log mencatat perubahan sistem.",
+      "start": 26.0467,
+      "end": 30.676,
+      "duration": 4.6293,
+      "pauseAfter": 0.38,
+      "quiz": false,
+      "answer": true
+    },
+    {
+      "id": "wrap",
+      "text": "Simpan file ekspor sesuai kebijakan organisasi.",
+      "start": 31.056,
+      "end": 34.6187,
+      "duration": 3.5627,
+      "pauseAfter": 0.0,
+      "quiz": false,
+      "answer": false
+    }
+  ]
+}

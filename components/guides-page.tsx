@@ -26,6 +26,8 @@ import {
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useAuth } from "@/hooks/use-auth"
+import type { UserRole } from "@/types/entities"
+import guideCatalog from "./guide-video-catalog.json"
 
 type GuideCategory = "Kejadian" | "Operasional" | "Peta & data" | "Akun & audit"
 type GuideStatus = "available" | "planned"
@@ -51,8 +53,8 @@ interface GuideVideo {
   steps: GuideStep[]
   intro: string
   ariaLabel: string
-  roleCta?: { href: string; label: string; icon: LucideIcon }
-  nonAdminMessage?: string
+  roleCta?: { href: string; label: string; icon: LucideIcon; roles: UserRole[] }
+  roleMessage?: string
   adminNote?: string
 }
 
@@ -67,6 +69,28 @@ interface GuideEntry {
   duration?: string
   video?: GuideVideo
 }
+
+interface GuideCatalogEntry extends Omit<GuideEntry, "icon" | "video"> {
+  icon: string
+  video: Omit<GuideVideo, "roleCta" | "steps"> & {
+    roleCta: Omit<NonNullable<GuideVideo["roleCta"]>, "icon"> & { icon: string; roles: UserRole[] }
+    steps: Array<Omit<GuideStep, "icon"> & { icon: string }>
+  }
+}
+
+const guideIcons: Record<string, LucideIcon> = {
+  Activity, AlertTriangle, ArchiveRestore, CheckCircle2, ClipboardList, FileText, MapPinned, Radio, Siren, Trash2, Users,
+}
+
+const generatedGuides: GuideEntry[] = (guideCatalog as GuideCatalogEntry[]).map((entry) => ({
+  ...entry,
+  icon: guideIcons[entry.icon] ?? BookOpen,
+  video: {
+    ...entry.video,
+    roleCta: { ...entry.video.roleCta, icon: guideIcons[entry.video.roleCta.icon] ?? BookOpen },
+    steps: entry.video.steps.map((step) => ({ ...step, icon: guideIcons[step.icon] ?? CheckCircle2 })),
+  },
+}))
 
 const markerTrashTranscript = [
   "Panduan hapus dan pulihkan marker. Untuk menjaga riwayat, marker tidak dihapus sekaligus. Pilih data yang perlu dihapus.",
@@ -103,8 +127,8 @@ const guides: GuideEntry[] = [
       transcript: markerTrashTranscript,
       intro: "Ikuti alur memilih record, memindahkannya ke Sampah marker, memulihkan data, dan menghapusnya permanen bila diperlukan.",
       ariaLabel: "Video panduan hapus dan pulihkan marker dengan narasi bahasa Indonesia dan caption",
-      roleCta: { href: "/dashboard/trash", label: "Buka Sampah marker", icon: Trash2 },
-      nonAdminMessage: "Minta admin membuka menu Sampah marker untuk mengelola record.",
+      roleCta: { href: "/dashboard/trash", label: "Buka Sampah marker", icon: Trash2, roles: ["admin"] },
+      roleMessage: "Minta admin membuka menu Sampah marker untuk mengelola record.",
       adminNote: "Hanya admin yang dapat memindahkan data ke Sampah, memulihkan, atau menghapus permanen. Semua aksi tersebut tercatat di Log Aktivitas.",
       steps: [
         { title: "Pindahkan ke Sampah", description: "Centang record, pilih Hapus pilihan, lalu konfirmasi. Data tidak langsung dihapus permanen.", icon: Trash2 },
@@ -113,78 +137,7 @@ const guides: GuideEntry[] = [
       ],
     },
   },
-  {
-    id: "report-incident",
-    title: "Buat laporan kejadian",
-    description: "Isi informasi kejadian, lokasi, tingkat urgensi, dan bukti pendukung agar laporan siap ditindaklanjuti.",
-    category: "Kejadian",
-    audience: "Anggota",
-    status: "planned",
-    icon: AlertTriangle,
-  },
-  {
-    id: "manage-incident",
-    title: "Tinjau kejadian dan perbarui statusnya",
-    description: "Temukan laporan, cek detail dan dampak, lalu perbarui status penanganan sampai selesai.",
-    category: "Kejadian",
-    audience: "Administrator",
-    status: "planned",
-    icon: ClipboardList,
-  },
-  {
-    id: "member-tracking",
-    title: "Mulai Live Tracking di lapangan",
-    description: "Pilih unit yang ditugaskan, izinkan akses GPS, perbarui status, kirim SOS bila perlu, lalu hentikan tracking dengan benar.",
-    category: "Operasional",
-    audience: "Anggota lapangan",
-    status: "planned",
-    icon: Radio,
-  },
-  {
-    id: "operator-tracking",
-    title: "Kelola unit, roster, dispatch, dan SOS",
-    description: "Siapkan unit dan personel, kirim dispatch ke kejadian, lalu tindak lanjuti status dispatch dan alert SOS.",
-    category: "Operasional",
-    audience: "Administrator",
-    status: "planned",
-    icon: Siren,
-  },
-  {
-    id: "map-resources",
-    title: "Kelola Posko dan Titik Evakuasi",
-    description: "Tambahkan dan perbarui lokasi sumber daya agar informasi yang tampil di peta tetap berguna bagi tim.",
-    category: "Peta & data",
-    audience: "Administrator",
-    status: "planned",
-    icon: MapPinned,
-  },
-  {
-    id: "custom-markers",
-    title: "Buat marker kustom dan atur jenisnya",
-    description: "Atur jenis marker, tambahkan titik ke peta, dan pastikan detail lokasi mudah dikenali.",
-    category: "Peta & data",
-    audience: "Administrator",
-    status: "planned",
-    icon: Activity,
-  },
-  {
-    id: "members-access",
-    title: "Kelola akun anggota dan akses",
-    description: "Cari akun, periksa status aktif, dan kelola informasi serta hak akses sesuai tanggung jawabnya.",
-    category: "Akun & audit",
-    audience: "Administrator",
-    status: "planned",
-    icon: Users,
-  },
-  {
-    id: "logs-reports",
-    title: "Baca Log Aktivitas dan laporan kejadian",
-    description: "Telusuri catatan perubahan, gunakan filter laporan, dan ekspor ringkasan saat dibutuhkan.",
-    category: "Akun & audit",
-    audience: "Administrator",
-    status: "planned",
-    icon: FileText,
-  },
+  ...generatedGuides,
 ]
 
 const categories: Array<"Semua" | GuideCategory> = [
@@ -197,7 +150,7 @@ const categories: Array<"Semua" | GuideCategory> = [
 
 export function GuidesPage() {
   const { session } = useAuth()
-  const isAdmin = session?.user.role === "admin"
+  const role = session?.user.role ?? "viewer"
   const [selectedGuide, setSelectedGuide] = useState<string | null>(null)
   const [search, setSearch] = useState("")
   const [activeCategory, setActiveCategory] = useState<(typeof categories)[number]>("Semua")
@@ -212,7 +165,7 @@ export function GuidesPage() {
       {selectedGuide && guides.find((guide) => guide.id === selectedGuide)?.video ? (
         <GuideVideoDetail
           guide={guides.find((guide) => guide.id === selectedGuide)!}
-          isAdmin={isAdmin}
+          role={role}
           onBack={() => setSelectedGuide(null)}
         />
       ) : (
@@ -412,7 +365,7 @@ function PlannedGuideCard({ guide, priority }: { guide: GuideEntry; priority: nu
   )
 }
 
-function GuideVideoDetail({ guide, isAdmin, onBack }: { guide: GuideEntry; isAdmin: boolean; onBack: () => void }) {
+function GuideVideoDetail({ guide, role, onBack }: { guide: GuideEntry; role: UserRole; onBack: () => void }) {
   const videoConfig = guide.video!
   const CtaIcon = videoConfig.roleCta?.icon
   const videoRef = useRef<HTMLVideoElement>(null)
@@ -478,7 +431,7 @@ function GuideVideoDetail({ guide, isAdmin, onBack }: { guide: GuideEntry; isAdm
                   Unduh file caption (.vtt)
                 </a>
               </p>
-              {isAdmin && videoConfig.roleCta && CtaIcon ? (
+              {videoConfig.roleCta && videoConfig.roleCta.roles.includes(role) && CtaIcon ? (
                 <Button asChild variant="outline" className="shrink-0 gap-2">
                   <Link href={videoConfig.roleCta.href}>
                     <CtaIcon className="size-4" aria-hidden="true" />
@@ -486,8 +439,8 @@ function GuideVideoDetail({ guide, isAdmin, onBack }: { guide: GuideEntry; isAdm
                     <ExternalLink className="size-3.5" aria-hidden="true" />
                   </Link>
                 </Button>
-              ) : videoConfig.nonAdminMessage ? (
-                <p className="text-xs text-muted-foreground">{videoConfig.nonAdminMessage}</p>
+              ) : videoConfig.roleMessage ? (
+                <p className="text-xs text-muted-foreground">{videoConfig.roleMessage}</p>
               ) : null}
             </div>
           </div>
@@ -541,7 +494,7 @@ function GuideVideoDetail({ guide, isAdmin, onBack }: { guide: GuideEntry; isAdm
             <div className="flex items-start gap-3">
               <ShieldCheck className="mt-0.5 size-5 shrink-0 text-info-text" aria-hidden="true" />
               <div>
-                <h2 className="text-sm font-semibold text-foreground">Khusus admin</h2>
+                <h2 className="text-sm font-semibold text-foreground">Catatan penggunaan</h2>
                 <p className="mt-1 text-xs leading-5 text-muted-foreground">{videoConfig.adminNote}</p>
               </div>
             </div>

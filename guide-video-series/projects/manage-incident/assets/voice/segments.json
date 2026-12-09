@@ -1,0 +1,79 @@
+{
+  "provider": "Kokoro-82M local",
+  "voice": "af_heart",
+  "language": "id (eSpeak phonemizer)",
+  "sampleRate": 24000,
+  "duration": 36.6453,
+  "segments": [
+    {
+      "id": "hook",
+      "text": "Laporan masuk? Buka Kejadian untuk cek konteks sebelum ubah status.",
+      "start": 0.0,
+      "end": 5.12,
+      "duration": 5.12,
+      "pauseAfter": 0.38,
+      "quiz": false,
+      "answer": false
+    },
+    {
+      "id": "step-1",
+      "text": "Pilih judulnya, cek waktu, lokasi, pelapor, dampak, serta aktivitas terbaru.",
+      "start": 5.5,
+      "end": 11.0253,
+      "duration": 5.5253,
+      "pauseAfter": 0.38,
+      "quiz": false,
+      "answer": false
+    },
+    {
+      "id": "step-2",
+      "text": "Gunakan tab Ringkasan, Aktivitas, Kebutuhan, Korban, Distribusi, dan Media.",
+      "start": 11.4053,
+      "end": 16.568,
+      "duration": 5.1627,
+      "pauseAfter": 0.38,
+      "quiz": false,
+      "answer": false
+    },
+    {
+      "id": "step-3",
+      "text": "Kalau ada info baru, pilih status yang sesuai bukti dan catat alasannya.",
+      "start": 16.948,
+      "end": 22.0253,
+      "duration": 5.0773,
+      "pauseAfter": 0.38,
+      "quiz": false,
+      "answer": false
+    },
+    {
+      "id": "question",
+      "text": "Status selesai berarti semua beres?",
+      "start": 22.4053,
+      "end": 24.7093,
+      "duration": 2.304,
+      "pauseAfter": 1.7,
+      "quiz": true,
+      "answer": false
+    },
+    {
+      "id": "answer",
+      "text": "Tandai selesai setelah tindak lanjut dikonfirmasi. Kalau belum, pilih status yang tepat.",
+      "start": 26.4093,
+      "end": 32.916,
+      "duration": 6.5067,
+      "pauseAfter": 0.38,
+      "quiz": false,
+      "answer": true
+    },
+    {
+      "id": "wrap",
+      "text": "Perubahan status tersimpan di riwayat kejadian.",
+      "start": 33.296,
+      "end": 36.6453,
+      "duration": 3.3493,
+      "pauseAfter": 0.0,
+      "quiz": false,
+      "answer": false
+    }
+  ]
+}

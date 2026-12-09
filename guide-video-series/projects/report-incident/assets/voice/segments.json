@@ -1,0 +1,79 @@
+{
+  "provider": "Kokoro-82M local",
+  "voice": "af_heart",
+  "language": "id (eSpeak phonemizer)",
+  "sampleRate": 24000,
+  "duration": 37.84,
+  "segments": [
+    {
+      "id": "hook",
+      "text": "Ada kejadian di sekitar? Bikin laporan yang jelas biar tim cepat gerak.",
+      "start": 0.0,
+      "end": 5.2693,
+      "duration": 5.2693,
+      "pauseAfter": 0.38,
+      "quiz": false,
+      "answer": false
+    },
+    {
+      "id": "step-1",
+      "text": "Mulai dari Buat Kejadian, isi judul, jenis, dan cerita singkat sesuai fakta.",
+      "start": 5.6493,
+      "end": 11.58,
+      "duration": 5.9307,
+      "pauseAfter": 0.38,
+      "quiz": false,
+      "answer": false
+    },
+    {
+      "id": "step-2",
+      "text": "Tambahkan kecamatan, alamat, lalu cek titik lokasi sebelum lanjut.",
+      "start": 11.96,
+      "end": 16.9947,
+      "duration": 5.0347,
+      "pauseAfter": 0.38,
+      "quiz": false,
+      "answer": false
+    },
+    {
+      "id": "step-3",
+      "text": "Isi dampak, korban, kebutuhan, kondisi, serta bukti yang membantu petugas.",
+      "start": 17.3747,
+      "end": 22.7507,
+      "duration": 5.376,
+      "pauseAfter": 0.38,
+      "quiz": false,
+      "answer": false
+    },
+    {
+      "id": "question",
+      "text": "Apa yang bikin laporan gampang ditindaklanjuti?",
+      "start": 23.1307,
+      "end": 26.1813,
+      "duration": 3.0507,
+      "pauseAfter": 1.7,
+      "quiz": true,
+      "answer": false
+    },
+    {
+      "id": "answer",
+      "text": "Lokasi yang tepat dan dampak yang konkret. Cek lagi, lalu kirim laporan.",
+      "start": 27.8813,
+      "end": 33.108,
+      "duration": 5.2267,
+      "pauseAfter": 0.38,
+      "quiz": false,
+      "answer": true
+    },
+    {
+      "id": "wrap",
+      "text": "Simpan nomor atau status laporan untuk memantau tindak lanjut.",
+      "start": 33.488,
+      "end": 37.84,
+      "duration": 4.352,
+      "pauseAfter": 0.0,
+      "quiz": false,
+      "answer": false
+    }
+  ]
+}

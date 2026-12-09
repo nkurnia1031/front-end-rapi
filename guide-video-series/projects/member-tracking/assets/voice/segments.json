@@ -1,0 +1,79 @@
+{
+  "provider": "Kokoro-82M local",
+  "voice": "af_heart",
+  "language": "id (eSpeak phonemizer)",
+  "sampleRate": 24000,
+  "duration": 38.6293,
+  "segments": [
+    {
+      "id": "hook",
+      "text": "Di lapangan? Jika Live Tracking sudah diaktifkan admin, posko bisa melihat posisi unit dan statusmu.",
+      "start": 0.0,
+      "end": 7.2533,
+      "duration": 7.2533,
+      "pauseAfter": 0.38,
+      "quiz": false,
+      "answer": false
+    },
+    {
+      "id": "step-1",
+      "text": "Pastikan assignment dan izin lokasi aktif, lalu pilih unit yang ditugaskan.",
+      "start": 7.6333,
+      "end": 12.8173,
+      "duration": 5.184,
+      "pauseAfter": 0.38,
+      "quiz": false,
+      "answer": false
+    },
+    {
+      "id": "step-2",
+      "text": "Tekan Mulai Tracking, izinkan GPS, dan tunggu posisi pertama terkirim.",
+      "start": 13.1973,
+      "end": 18.488,
+      "duration": 5.2907,
+      "pauseAfter": 0.38,
+      "quiz": false,
+      "answer": false
+    },
+    {
+      "id": "step-3",
+      "text": "Pilih status yang sesuai kondisi. Kirim SOS hanya saat butuh bantuan segera.",
+      "start": 18.868,
+      "end": 24.6067,
+      "duration": 5.7387,
+      "pauseAfter": 0.38,
+      "quiz": false,
+      "answer": false
+    },
+    {
+      "id": "question",
+      "text": "Ganti unit sebelum berhenti?",
+      "start": 24.9867,
+      "end": 27.0133,
+      "duration": 2.0267,
+      "pauseAfter": 1.7,
+      "quiz": true,
+      "answer": false
+    },
+    {
+      "id": "answer",
+      "text": "Hentikan tracking dulu, lalu pilih assignment yang benar.",
+      "start": 28.7133,
+      "end": 32.4253,
+      "duration": 3.712,
+      "pauseAfter": 0.38,
+      "quiz": false,
+      "answer": true
+    },
+    {
+      "id": "wrap",
+      "text": "Setelah tugas selesai, tekan Hentikan Tracking agar lokasimu tidak terus dikirim.",
+      "start": 32.8053,
+      "end": 38.6293,
+      "duration": 5.824,
+      "pauseAfter": 0.0,
+      "quiz": false,
+      "answer": false
+    }
+  ]
+}

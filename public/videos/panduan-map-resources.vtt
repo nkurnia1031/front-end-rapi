@@ -1,0 +1,29 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.809
+Posko dan titik evakuasi sama-sama penting, tapi fungsinya berbeda.
+
+2
+00:00:05.009 --> 00:00:11.376
+Di Posko, isi nama, alamat, status, kapasitas, fasilitas, dan kontak koordinator.
+
+3
+00:00:11.576 --> 00:00:18.071
+Di Titik Evakuasi, catat kapasitas, akses kendaraan, aksesibilitas, serta fasilitas.
+
+4
+00:00:18.271 --> 00:00:22.488
+Bisa pakai satu entri buat dua fungsi?
+
+5
+00:00:22.488 --> 00:00:27.489
+Buat entri terpisah. Posko dan titik evakuasi punya alur sendiri.
+
+6
+00:00:27.689 --> 00:00:30.493
+Cek lagi alamat peta sebelum simpan.
+
+7
+00:00:30.693 --> 00:00:35.387
+Perbarui okupansi dan status setiap kali kondisi lapangan berubah.

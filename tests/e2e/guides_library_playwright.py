@@ -13,6 +13,16 @@ from playwright.sync_api import expect, sync_playwright
 
 BASE_URL = os.environ.get("RAPIGIS_BASE_URL", "http://localhost:3000").rstrip("/")
 CHROME_PATH = os.environ.get("PLAYWRIGHT_CHROMIUM_EXECUTABLE", "/snap/bin/chromium")
+SERIES_GUIDES = [
+    ("report-incident", "Buat laporan kejadian"),
+    ("manage-incident", "Tinjau kejadian dan perbarui statusnya"),
+    ("member-tracking", "Mulai Live Tracking di lapangan"),
+    ("operator-tracking", "Kelola unit, roster, dispatch, dan SOS"),
+    ("map-resources", "Kelola Posko dan Titik Evakuasi"),
+    ("custom-markers", "Buat marker kustom dan atur jenisnya"),
+    ("members-access", "Kelola akun anggota dan akses"),
+    ("logs-reports", "Baca Log Sistem dan ekspor laporan kejadian"),
+]
 ADMIN = {
     "id": "guide-admin-1",
     "email": "guide-admin@example.test",
@@ -57,6 +67,16 @@ def test_library_detail_chapter_and_back_preserve_filters():
         try:
             page.goto(f"{BASE_URL}/dashboard/panduan", wait_until="domcontentloaded")
             expect(page.get_by_role("heading", name="Library Panduan RAPI")).to_be_visible(timeout=20_000)
+            for guide_id, title in SERIES_GUIDES:
+                card = page.get_by_role("button", name=f"Buka video panduan: {title}")
+                expect(card).to_have_count(1)
+                card.click()
+                expect(page.get_by_role("heading", name=title, exact=True)).to_be_visible()
+                video = page.locator("video")
+                expect(video.locator("source")).to_have_attribute("src", f"/videos/panduan-{guide_id}.mp4")
+                expect(video.locator("track")).to_have_attribute("src", f"/videos/panduan-{guide_id}.vtt")
+                page.get_by_role("button", name="Kembali ke library panduan").click()
+
             search = page.get_by_placeholder("Cari topik panduan...")
             search.fill("marker")
             category = page.get_by_role("button", name="Peta & data", exact=True)
@@ -82,9 +102,19 @@ def test_library_detail_chapter_and_back_preserve_filters():
             expect(search).to_have_value("marker")
             expect(category).to_have_attribute("aria-pressed", "true")
             expect(card).to_be_visible()
-            expect(page.get_by_role("heading", name="Panduan berikutnya")).to_be_visible()
-            expect(page.get_by_role("heading", name="Buat marker kustom dan atur jenisnya")).to_be_visible()
+            expect(page.get_by_role("heading", name="Panduan berikutnya")).to_have_count(0)
+            expect(page.get_by_role("button", name="Buka video panduan: Buat marker kustom dan atur jenisnya")).to_be_visible()
             expect(page.get_by_role("heading", name="Buat laporan kejadian")).to_have_count(0)
+
+            search.fill("laporan")
+            page.get_by_role("button", name="Semua", exact=True).click()
+            report_card = page.get_by_role("button", name="Buka video panduan: Buat laporan kejadian")
+            expect(report_card).to_be_visible()
+            report_card.click()
+            expect(page.get_by_role("heading", name="Buat laporan kejadian", exact=True)).to_be_visible()
+            report_video = page.locator("video")
+            expect(report_video.locator("source")).to_have_attribute("src", "/videos/panduan-report-incident.mp4")
+            expect(report_video.locator("track")).to_have_attribute("src", "/videos/panduan-report-incident.vtt")
 
             assert not page_errors, f"Browser errors: {page_errors}"
             assert not external_api_requests, f"Requests reached a non-local API: {external_api_requests}"

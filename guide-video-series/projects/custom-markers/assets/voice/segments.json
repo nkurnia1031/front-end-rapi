@@ -1,0 +1,79 @@
+{
+  "provider": "Kokoro-82M local",
+  "voice": "af_heart",
+  "language": "id (eSpeak phonemizer)",
+  "sampleRate": 24000,
+  "duration": 30.8213,
+  "segments": [
+    {
+      "id": "hook",
+      "text": "Ada lokasi khusus yang belum punya tipe? Buat jenis marker dulu.",
+      "start": 0.0,
+      "end": 4.5013,
+      "duration": 4.5013,
+      "pauseAfter": 0.38,
+      "quiz": false,
+      "answer": false
+    },
+    {
+      "id": "step-1",
+      "text": "Atur nama, warna, ikon, bentuk, dan atribut yang dibutuhkan petugas.",
+      "start": 4.8813,
+      "end": 9.8947,
+      "duration": 5.0133,
+      "pauseAfter": 0.38,
+      "quiz": false,
+      "answer": false
+    },
+    {
+      "id": "step-2",
+      "text": "Simpan jenis, lalu buka tab Marker untuk menambah titik baru.",
+      "start": 10.2747,
+      "end": 14.6053,
+      "duration": 4.3307,
+      "pauseAfter": 0.38,
+      "quiz": false,
+      "answer": false
+    },
+    {
+      "id": "step-3",
+      "text": "Pilih jenisnya, isi judul, alamat, koordinat, dan atribut tambahan.",
+      "start": 14.9853,
+      "end": 19.5507,
+      "duration": 4.5653,
+      "pauseAfter": 0.38,
+      "quiz": false,
+      "answer": false
+    },
+    {
+      "id": "question",
+      "text": "Kenapa bikin jenis dulu?",
+      "start": 19.9307,
+      "end": 21.6373,
+      "duration": 1.7067,
+      "pauseAfter": 1.7,
+      "quiz": true,
+      "answer": false
+    },
+    {
+      "id": "answer",
+      "text": "Supaya titik seragam dan gampang dikenali di peta.",
+      "start": 23.3373,
+      "end": 26.9,
+      "duration": 3.5627,
+      "pauseAfter": 0.38,
+      "quiz": false,
+      "answer": true
+    },
+    {
+      "id": "wrap",
+      "text": "Cek status aktif dan posisi marker sebelum selesai.",
+      "start": 27.28,
+      "end": 30.8213,
+      "duration": 3.5413,
+      "pauseAfter": 0.0,
+      "quiz": false,
+      "answer": false
+    }
+  ]
+}

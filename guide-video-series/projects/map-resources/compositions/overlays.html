@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id" data-resolution="landscape">
+    <head><meta charset="utf-8"><meta name="viewport" content="width=1920,height=1080"><script src="../assets/vendor/gsap.min.js"></script></head>
+  <body>
+    <template>
+      <style>
+        #root { position:absolute; inset:0; pointer-events:none; font-family:Inter,Arial,sans-serif; }
+        #rail-rule { position:absolute; top:900px; left:0; width:1920px; height:1px; background:#DCE7E1; }
+        #rail-title { position:absolute; left:200px; top:917px; color:#17352C; font-size:31px; font-weight:700; line-height:40px; letter-spacing:-.03em; max-width:1040px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        #demo-label { position:absolute; right:200px; top:921px; color:#557064; font-size:28px; font-weight:700; line-height:32px; letter-spacing:.04em; }
+        #progress-track { position:absolute; left:0; bottom:0; width:1920px; height:5px; background:#DCE7E1; overflow:hidden; }
+        #progress-bar { width:100%; height:100%; background:#137253; transform:scaleX(0); transform-origin:left center; }
+        .focus-ring { position:absolute; z-index:30; border:3px solid #CFFF42; border-radius:12px; box-shadow:0 0 0 4px rgba(207,255,66,.18),0 0 26px rgba(207,255,66,.72); opacity:0; }
+        #cursor-actor { position:absolute; inset:0; z-index:80; pointer-events:none; }
+        #ui-pointer { position:absolute; left:0; top:0; width:62px; height:78px; fill:#D8FF4F; stroke:#102B22; stroke-width:1.6; stroke-linejoin:round; stroke-linecap:round; filter:drop-shadow(0 4px 4px rgba(0,0,0,.42)); transform-origin:20.83% 12.5%; }
+        #ui-pointer svg { width:100%; height:100%; display:block; overflow:visible; }
+        .quiz-card,.answer-card { position:absolute; left:200px; top:128px; max-width:620px; border-radius:18px; padding:18px 22px; box-shadow:0 16px 36px rgba(9,32,22,.28); opacity:0; visibility:hidden; }
+        .quiz-card { border:2px solid #CFFF42; background:#102B22; color:#F4FFE3; }
+        .quiz-kicker { color:#D8FF4F; font-size:28px; font-weight:900; letter-spacing:.09em; }
+        .quiz-card p { margin:8px 0 0; font-size:30px; font-weight:800; line-height:1.2; }
+        .answer-card { border:2px solid #F5BD4F; background:#FFF7E5; color:#422D05; font-size:28px; font-weight:800; }
+      </style>
+      <div id="root" data-composition-id="guide-overlays" data-width="1920" data-height="1080">
+        <div id="rail-rule"></div><div id="rail-title">Kelola Posko dan Titik Evakuasi</div><div id="demo-label">DATA DEMO · DUMAI</div>
+        <div id="progress-track"><div id="progress-bar"></div></div>
+        <div id="focus-00" class="focus-ring" style="left:16.0px;top:72.0px;width:405.1px;height:44.0px"></div><div id="focus-01" class="focus-ring" style="left:16.0px;top:72.0px;width:405.1px;height:44.0px"></div><div id="focus-02" class="focus-ring" style="left:588.0px;top:130.0px;width:372.0px;height:32.0px"></div><div id="focus-03" class="focus-ring" style="left:16.0px;top:72.0px;width:475.9px;height:44.0px"></div><div id="focus-04" class="focus-ring" style="left:16.0px;top:72.0px;width:475.9px;height:44.0px"></div><div id="focus-05" class="focus-ring" style="left:16.0px;top:72.0px;width:475.9px;height:44.0px"></div><div id="focus-06" class="focus-ring" style="left:588.0px;top:130.0px;width:372.0px;height:32.0px"></div>
+        <div id="quiz-card" class="quiz-card"><span class="quiz-kicker">MINI CEK · PAUSE DULU</span><p>Bisa pakai satu entri buat dua fungsi?</p></div><div id="answer-card" class="answer-card">Pisahkan biar jelas</div>
+        <div id="cursor-actor"><div id="ui-pointer" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 3 L5 19 L9 15 L12 22 L15 20.5 L11.5 14 L18 14 Z" /></svg></div></div>
+      </div>
+      <script>
+        const tl = gsap.timeline({ paused:true });
+        tl.fromTo("#progress-bar", { scaleX: 0 }, { scaleX: 1, duration: 37.187, ease: "none" }, 0);tl.fromTo("#focus-00", { opacity:0, scale:0.96 }, { opacity:1, scale:1, duration:0.16, ease:"power2.out" }, 0.180);
+                tl.to("#focus-00", { opacity:0, scale:1.02, duration:0.16 }, 1.430);tl.fromTo("#focus-01", { opacity:0, scale:0.96 }, { opacity:1, scale:1, duration:0.16, ease:"power2.out" }, 5.189);
+                tl.to("#focus-01", { opacity:0, scale:1.02, duration:0.16 }, 6.439);tl.fromTo("#focus-02", { opacity:0, scale:0.96 }, { opacity:1, scale:1, duration:0.16, ease:"power2.out" }, 11.756);
+                tl.to("#focus-02", { opacity:0, scale:1.02, duration:0.16 }, 13.006);tl.fromTo("#focus-03", { opacity:0, scale:0.96 }, { opacity:1, scale:1, duration:0.16, ease:"power2.out" }, 18.451);
+                tl.to("#focus-03", { opacity:0, scale:1.02, duration:0.16 }, 19.701);tl.fromTo("#quiz-card", { autoAlpha:0, y:18, scale:0.96 }, { autoAlpha:1, y:0, scale:1, duration:0.24, ease:"back.out(1.5)" }, 18.271);tl.to("#quiz-card", { autoAlpha:0, y:-8, duration:0.16 }, 22.308);tl.fromTo("#focus-04", { opacity:0, scale:0.96 }, { opacity:1, scale:1, duration:0.16, ease:"power2.out" }, 22.668);
+                tl.to("#focus-04", { opacity:0, scale:1.02, duration:0.16 }, 23.918);tl.fromTo("#answer-card", { autoAlpha:0, y:14, scale:0.96 }, { autoAlpha:1, y:0, scale:1, duration:0.20, ease:"back.out(1.4)" }, 22.488);tl.to("#answer-card", { autoAlpha:0, y:-5, duration:0.14 }, 24.088);tl.fromTo("#focus-05", { opacity:0, scale:0.96 }, { opacity:1, scale:1, duration:0.16, ease:"power2.out" }, 27.869);
+                tl.to("#focus-05", { opacity:0, scale:1.02, duration:0.16 }, 29.119);tl.fromTo("#focus-06", { opacity:0, scale:0.96 }, { opacity:1, scale:1, duration:0.16, ease:"power2.out" }, 30.873);
+                tl.to("#focus-06", { opacity:0, scale:1.02, duration:0.16 }, 32.123);
+        tl.set("#ui-pointer", { x:1056.0, y:432.0, opacity:0, scale:0.82 }, 0.000);
+            tl.to("#ui-pointer", { x:206.6, y:84.6, opacity:1, scale:1, duration:0.30, ease:"power3.out" }, 0.000);
+            tl.to("#ui-pointer", { scale:0.84, duration:0.07, ease:"power2.in" }, 0.350);
+            tl.to("#ui-pointer", { scale:1, duration:0.12, ease:"back.out(1.8)" }, 0.420);tl.set("#ui-pointer", { x:206.6, y:84.6, opacity:1, scale:0.82 }, 5.009);
+            tl.to("#ui-pointer", { x:206.6, y:84.6, opacity:1, scale:1, duration:0.30, ease:"power3.out" }, 5.009);
+            tl.to("#ui-pointer", { scale:0.84, duration:0.07, ease:"power2.in" }, 5.359);
+            tl.to("#ui-pointer", { scale:1, duration:0.12, ease:"back.out(1.8)" }, 5.429);tl.set("#ui-pointer", { x:206.6, y:84.6, opacity:1, scale:0.82 }, 11.576);
+            tl.to("#ui-pointer", { x:762.0, y:136.3, opacity:1, scale:1, duration:0.30, ease:"power3.out" }, 11.576);
+            tl.to("#ui-pointer", { scale:0.84, duration:0.07, ease:"power2.in" }, 11.926);
+            tl.to("#ui-pointer", { scale:1, duration:0.12, ease:"back.out(1.8)" }, 11.996);tl.set("#ui-pointer", { x:762.0, y:136.3, opacity:1, scale:0.82 }, 18.271);
+            tl.to("#ui-pointer", { x:242.0, y:84.6, opacity:1, scale:1, duration:0.30, ease:"power3.out" }, 18.271);
+            tl.to("#ui-pointer", { scale:0.84, duration:0.07, ease:"power2.in" }, 18.621);
+            tl.to("#ui-pointer", { scale:1, duration:0.12, ease:"back.out(1.8)" }, 18.691);tl.set("#ui-pointer", { x:242.0, y:84.6, opacity:1, scale:0.82 }, 22.488);
+            tl.to("#ui-pointer", { x:242.0, y:84.6, opacity:1, scale:1, duration:0.30, ease:"power3.out" }, 22.488);
+            tl.to("#ui-pointer", { scale:0.84, duration:0.07, ease:"power2.in" }, 22.838);
+            tl.to("#ui-pointer", { scale:1, duration:0.12, ease:"back.out(1.8)" }, 22.908);tl.set("#ui-pointer", { x:242.0, y:84.6, opacity:1, scale:0.82 }, 27.689);
+            tl.to("#ui-pointer", { x:242.0, y:84.6, opacity:1, scale:1, duration:0.30, ease:"power3.out" }, 27.689);
+            tl.to("#ui-pointer", { scale:0.84, duration:0.07, ease:"power2.in" }, 28.039);
+            tl.to("#ui-pointer", { scale:1, duration:0.12, ease:"back.out(1.8)" }, 28.109);tl.set("#ui-pointer", { x:242.0, y:84.6, opacity:1, scale:0.82 }, 30.693);
+            tl.to("#ui-pointer", { x:762.0, y:136.3, opacity:1, scale:1, duration:0.30, ease:"power3.out" }, 30.693);
+            tl.to("#ui-pointer", { scale:0.84, duration:0.07, ease:"power2.in" }, 31.043);
+            tl.to("#ui-pointer", { scale:1, duration:0.12, ease:"back.out(1.8)" }, 31.113);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["guide-overlays"] = tl;
+        tl.seek(0);
+      </script>
+    </template>
+  </body>
+</html>

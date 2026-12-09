@@ -1,0 +1,79 @@
+{
+  "provider": "Kokoro-82M local",
+  "voice": "af_heart",
+  "language": "id (eSpeak phonemizer)",
+  "sampleRate": 24000,
+  "duration": 35.3867,
+  "segments": [
+    {
+      "id": "hook",
+      "text": "Posko dan titik evakuasi sama-sama penting, tapi fungsinya berbeda.",
+      "start": 0.0,
+      "end": 4.6293,
+      "duration": 4.6293,
+      "pauseAfter": 0.38,
+      "quiz": false,
+      "answer": false
+    },
+    {
+      "id": "step-1",
+      "text": "Di Posko, isi nama, alamat, status, kapasitas, fasilitas, dan kontak koordinator.",
+      "start": 5.0093,
+      "end": 11.196,
+      "duration": 6.1867,
+      "pauseAfter": 0.38,
+      "quiz": false,
+      "answer": false
+    },
+    {
+      "id": "step-2",
+      "text": "Di Titik Evakuasi, catat kapasitas, akses kendaraan, aksesibilitas, serta fasilitas.",
+      "start": 11.576,
+      "end": 17.8907,
+      "duration": 6.3147,
+      "pauseAfter": 0.38,
+      "quiz": false,
+      "answer": false
+    },
+    {
+      "id": "question",
+      "text": "Bisa pakai satu entri buat dua fungsi?",
+      "start": 18.2707,
+      "end": 20.788,
+      "duration": 2.5173,
+      "pauseAfter": 1.7,
+      "quiz": true,
+      "answer": false
+    },
+    {
+      "id": "answer",
+      "text": "Buat entri terpisah. Posko dan titik evakuasi punya alur sendiri.",
+      "start": 22.488,
+      "end": 27.3093,
+      "duration": 4.8213,
+      "pauseAfter": 0.38,
+      "quiz": false,
+      "answer": true
+    },
+    {
+      "id": "step-3",
+      "text": "Cek lagi alamat peta sebelum simpan.",
+      "start": 27.6893,
+      "end": 30.3133,
+      "duration": 2.624,
+      "pauseAfter": 0.38,
+      "quiz": false,
+      "answer": false
+    },
+    {
+      "id": "wrap",
+      "text": "Perbarui okupansi dan status setiap kali kondisi lapangan berubah.",
+      "start": 30.6933,
+      "end": 35.3867,
+      "duration": 4.6933,
+      "pauseAfter": 0.0,
+      "quiz": false,
+      "answer": false
+    }
+  ]
+}

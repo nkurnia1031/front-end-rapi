@@ -1,0 +1,79 @@
+{
+  "provider": "Kokoro-82M local",
+  "voice": "af_heart",
+  "language": "id (eSpeak phonemizer)",
+  "sampleRate": 24000,
+  "duration": 36.6027,
+  "segments": [
+    {
+      "id": "hook",
+      "text": "Jika Live Tracking sudah aktif, koordinasi makin rapi saat roster dan dispatch up to date.",
+      "start": 0.0,
+      "end": 6.7413,
+      "duration": 6.7413,
+      "pauseAfter": 0.38,
+      "quiz": false,
+      "answer": false
+    },
+    {
+      "id": "step-1",
+      "text": "Daftarkan unit dengan kode yang konsisten, nama, dan tipe yang tepat.",
+      "start": 7.1213,
+      "end": 11.5373,
+      "duration": 4.416,
+      "pauseAfter": 0.38,
+      "quiz": false,
+      "answer": false
+    },
+    {
+      "id": "step-2",
+      "text": "Atur roster dengan personel aktif. Pilih peran serta unit penugasannya.",
+      "start": 11.9173,
+      "end": 16.888,
+      "duration": 4.9707,
+      "pauseAfter": 0.38,
+      "quiz": false,
+      "answer": false
+    },
+    {
+      "id": "step-3",
+      "text": "Kirim dispatch pada kejadian dan unit tersedia, lalu tambahkan catatan akses.",
+      "start": 17.268,
+      "end": 22.8147,
+      "duration": 5.5467,
+      "pauseAfter": 0.38,
+      "quiz": false,
+      "answer": false
+    },
+    {
+      "id": "question",
+      "text": "Apa arti SOS aktif?",
+      "start": 23.1947,
+      "end": 24.88,
+      "duration": 1.6853,
+      "pauseAfter": 1.7,
+      "quiz": true,
+      "answer": false
+    },
+    {
+      "id": "answer",
+      "text": "Tinjau lokasi dan unitnya, akui alert, lalu koordinasikan bantuan.",
+      "start": 26.58,
+      "end": 31.3587,
+      "duration": 4.7787,
+      "pauseAfter": 0.38,
+      "quiz": false,
+      "answer": true
+    },
+    {
+      "id": "wrap",
+      "text": "Perbarui status dispatch sampai selesai supaya peta tim tetap akurat.",
+      "start": 31.7387,
+      "end": 36.6027,
+      "duration": 4.864,
+      "pauseAfter": 0.0,
+      "quiz": false,
+      "answer": false
+    }
+  ]
+}

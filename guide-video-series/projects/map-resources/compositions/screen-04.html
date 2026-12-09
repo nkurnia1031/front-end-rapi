@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="id" data-resolution="landscape">
+  <head><meta charset="utf-8"><meta name="viewport" content="width=1920,height=1080"><script src="../assets/vendor/gsap.min.js"></script></head>
+  <body>
+    <template>
+      <style>
+        #root { position:absolute; inset:0; width:1920px; height:1080px; overflow:hidden; background:#F7FAF8; }
+        #scene-visual { position:absolute; inset:0; width:1920px; height:1080px; overflow:hidden; opacity:0; transform-origin:774.0px 146.0px; }
+        #ui-shot { position:absolute; left:0; top:0; width:1920px; height:900px; object-fit:cover; }
+      </style>
+      <div id="root" data-composition-id="screen-scene" data-width="1920" data-height="1080">
+        <div id="scene-visual" data-layout-allow-overflow>
+          <img id="ui-shot" class="clip" data-start="0" data-duration="6.493" data-track-index="0" src="../assets/ui/scene-04.png" alt="Tangkapan layar aplikasi RAPI" />
+        </div>
+      </div>
+      <script>
+        const tl = gsap.timeline({ paused:true });
+        tl.fromTo("#scene-visual", { opacity:0, scale:1.018 }, { opacity:1, scale:1, duration:0.24, ease:"power2.out" }, 0);
+        tl.to("#scene-visual", { scale:1.035, duration:6.253, ease:"sine.inOut" }, 0.24);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["screen-scene"] = tl;
+        tl.seek(0);
+      </script>
+    </template>
+  </body>
+</html>

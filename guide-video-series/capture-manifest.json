@@ -1,0 +1,298 @@
+{
+  "report-incident": [
+    {
+      "path": "screenshots/report-incident/scene-01.png",
+      "route": "/dashboard/incidents",
+      "target": "Buat Kejadian",
+      "targetBox": {
+        "x": 1754.640625,
+        "y": 86,
+        "width": 141.359375,
+        "height": 36
+      },
+      "pageTitle": "RAPI Kota Dumai - Sistem Manajemen Bencana",
+      "pageErrors": [],
+      "nonLocalApiRequests": []
+    },
+    {
+      "path": "screenshots/report-incident/scene-02.png",
+      "route": "/dashboard/incidents",
+      "target": "Informasi kejadian",
+      "targetBox": {
+        "x": 692,
+        "y": 275,
+        "width": 122.9375,
+        "height": 20
+      },
+      "pageTitle": "RAPI Kota Dumai - Sistem Manajemen Bencana",
+      "pageErrors": [],
+      "nonLocalApiRequests": []
+    },
+    {
+      "path": "screenshots/report-incident/scene-03.png",
+      "route": "/dashboard/incidents",
+      "target": "Lokasi",
+      "targetBox": {
+        "x": 561.78125,
+        "y": 231,
+        "width": 282.765625,
+        "height": 41
+      },
+      "pageTitle": "RAPI Kota Dumai - Sistem Manajemen Bencana",
+      "pageErrors": [],
+      "nonLocalApiRequests": []
+    }
+  ],
+  "manage-incident": [
+    {
+      "path": "screenshots/manage-incident/scene-01.png",
+      "route": "/dashboard/incidents",
+      "target": "Banjir di Kelurahan Bukit Datuk",
+      "targetBox": {
+        "x": 89,
+        "y": 284,
+        "width": 210.046875,
+        "height": 20
+      },
+      "pageTitle": "RAPI Kota Dumai - Sistem Manajemen Bencana",
+      "pageErrors": [],
+      "nonLocalApiRequests": []
+    },
+    {
+      "path": "screenshots/manage-incident/scene-02.png",
+      "route": "/dashboard/incidents/d8f6a149-48cc-4d29-b871-0f62f8f91a20",
+      "target": "Status kejadian",
+      "targetBox": {
+        "x": 20,
+        "y": 160,
+        "width": 89.828125,
+        "height": 24
+      },
+      "pageTitle": "RAPI Kota Dumai - Sistem Manajemen Bencana",
+      "pageErrors": [],
+      "nonLocalApiRequests": []
+    }
+  ],
+  "member-tracking": [
+    {
+      "path": "screenshots/member-tracking/scene-01.png",
+      "route": "/dashboard/tracking",
+      "target": "Emergency Live Tracking",
+      "targetBox": {
+        "x": 210,
+        "y": 112,
+        "width": 672,
+        "height": 36
+      },
+      "pageTitle": "RAPI Kota Dumai - Sistem Manajemen Bencana",
+      "pageErrors": [],
+      "nonLocalApiRequests": []
+    },
+    {
+      "path": "screenshots/member-tracking/scene-02.png",
+      "route": "/dashboard/tracking",
+      "target": "Mulai tracking",
+      "targetBox": {
+        "x": 227,
+        "y": 777,
+        "width": 150.140625,
+        "height": 40
+      },
+      "pageTitle": "RAPI Kota Dumai - Sistem Manajemen Bencana",
+      "pageErrors": [],
+      "nonLocalApiRequests": []
+    }
+  ],
+  "operator-tracking": [
+    {
+      "path": "screenshots/operator-tracking/scene-01.png",
+      "route": "/dashboard/tracking",
+      "target": "Emergency Live Tracking",
+      "targetBox": {
+        "x": 210,
+        "y": 112,
+        "width": 672,
+        "height": 36
+      },
+      "pageTitle": "RAPI Kota Dumai - Sistem Manajemen Bencana",
+      "pageErrors": [],
+      "nonLocalApiRequests": []
+    },
+    {
+      "path": "screenshots/operator-tracking/scene-02.png",
+      "route": "/dashboard/tracking",
+      "target": "Manajemen unit dan operasi",
+      "targetBox": {
+        "x": 210,
+        "y": 514,
+        "width": 1500,
+        "height": 28
+      },
+      "pageTitle": "RAPI Kota Dumai - Sistem Manajemen Bencana",
+      "pageErrors": [],
+      "nonLocalApiRequests": []
+    }
+  ],
+  "map-resources": [
+    {
+      "path": "screenshots/map-resources/scene-01.png",
+      "route": "/dashboard/shelters",
+      "target": "Posko",
+      "targetBox": {
+        "x": 24,
+        "y": 80,
+        "width": 389.109375,
+        "height": 28
+      },
+      "pageTitle": "RAPI Kota Dumai - Sistem Manajemen Bencana",
+      "pageErrors": [],
+      "nonLocalApiRequests": []
+    },
+    {
+      "path": "screenshots/map-resources/scene-02.png",
+      "route": "/dashboard/shelters",
+      "target": "Nama Posko",
+      "targetBox": {
+        "x": 596,
+        "y": 138,
+        "width": 356,
+        "height": 16
+      },
+      "pageTitle": "RAPI Kota Dumai - Sistem Manajemen Bencana",
+      "pageErrors": [],
+      "nonLocalApiRequests": []
+    },
+    {
+      "path": "screenshots/map-resources/scene-03.png",
+      "route": "/dashboard/evacuation-points",
+      "target": "Titik Evakuasi",
+      "targetBox": {
+        "x": 24,
+        "y": 80,
+        "width": 459.921875,
+        "height": 28
+      },
+      "pageTitle": "RAPI Kota Dumai - Sistem Manajemen Bencana",
+      "pageErrors": [],
+      "nonLocalApiRequests": []
+    },
+    {
+      "path": "screenshots/map-resources/scene-04.png",
+      "route": "/dashboard/evacuation-points",
+      "target": "Nama Titik",
+      "targetBox": {
+        "x": 596,
+        "y": 138,
+        "width": 356,
+        "height": 16
+      },
+      "pageTitle": "RAPI Kota Dumai - Sistem Manajemen Bencana",
+      "pageErrors": [],
+      "nonLocalApiRequests": []
+    }
+  ],
+  "custom-markers": [
+    {
+      "path": "screenshots/custom-markers/scene-01.png",
+      "route": "/custom-marker",
+      "target": "Kelola jenis marker",
+      "targetBox": {
+        "x": 27,
+        "y": 163.5,
+        "width": 933,
+        "height": 29
+      },
+      "pageTitle": "RAPI Kota Dumai - Sistem Manajemen Bencana",
+      "pageErrors": [],
+      "nonLocalApiRequests": []
+    },
+    {
+      "path": "screenshots/custom-markers/scene-02.png",
+      "route": "/custom-marker",
+      "target": "Kelola marker",
+      "targetBox": {
+        "x": 960,
+        "y": 163.5,
+        "width": 933,
+        "height": 29
+      },
+      "pageTitle": "RAPI Kota Dumai - Sistem Manajemen Bencana",
+      "pageErrors": [],
+      "nonLocalApiRequests": []
+    },
+    {
+      "path": "screenshots/custom-markers/scene-03.png",
+      "route": "/custom-marker",
+      "target": "Kecamatan",
+      "targetBox": {
+        "x": 742,
+        "y": 669,
+        "width": 210,
+        "height": 40
+      },
+      "pageTitle": "RAPI Kota Dumai - Sistem Manajemen Bencana",
+      "pageErrors": [],
+      "nonLocalApiRequests": []
+    }
+  ],
+  "members-access": [
+    {
+      "path": "screenshots/members-access/scene-01.png",
+      "route": "/dashboard/anggota",
+      "target": "Pengelolaan User",
+      "targetBox": {
+        "x": 24,
+        "y": 80,
+        "width": 391.484375,
+        "height": 28
+      },
+      "pageTitle": "RAPI Kota Dumai - Sistem Manajemen Bencana",
+      "pageErrors": [],
+      "nonLocalApiRequests": []
+    },
+    {
+      "path": "screenshots/members-access/scene-02.png",
+      "route": "/dashboard/anggota",
+      "target": "Tambah User",
+      "targetBox": {
+        "x": 1760.328125,
+        "y": 86,
+        "width": 135.671875,
+        "height": 36
+      },
+      "pageTitle": "RAPI Kota Dumai - Sistem Manajemen Bencana",
+      "pageErrors": [],
+      "nonLocalApiRequests": []
+    }
+  ],
+  "logs-reports": [
+    {
+      "path": "screenshots/logs-reports/scene-01.png",
+      "route": "/dashboard/logs",
+      "target": "Log Sistem",
+      "targetBox": {
+        "x": 24,
+        "y": 80,
+        "width": 534.609375,
+        "height": 28
+      },
+      "pageTitle": "RAPI Kota Dumai - Sistem Manajemen Bencana",
+      "pageErrors": [],
+      "nonLocalApiRequests": []
+    },
+    {
+      "path": "screenshots/logs-reports/scene-02.png",
+      "route": "/dashboard/kejadian",
+      "target": "Export Excel",
+      "targetBox": {
+        "x": 1759.40625,
+        "y": 106.5,
+        "width": 136.59375,
+        "height": 38
+      },
+      "pageTitle": "RAPI Kota Dumai - Sistem Manajemen Bencana",
+      "pageErrors": [],
+      "nonLocalApiRequests": []
+    }
+  ]
+}

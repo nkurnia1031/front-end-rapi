@@ -1,0 +1,225 @@
+{
+  "voice": "af_heart",
+  "language": "id",
+  "provider": "kokoro-onnx-local",
+  "series": [
+    {
+      "id": "report-incident",
+      "title": "Buat laporan kejadian",
+      "category": "Kejadian",
+      "audience": "Anggota dan administrator",
+      "description": "Isi informasi kejadian, lokasi, dampak, kebutuhan, dan bukti pendukung agar laporan siap ditindaklanjuti.",
+      "intro": "Dari laporan awal sampai terkirim, ikuti urutan yang membuat informasi kejadian mudah ditindaklanjuti.",
+      "cta": {"href": "/dashboard/incidents", "label": "Buka Kejadian", "roles": ["admin", "member"], "icon": "AlertTriangle"},
+      "roleMessage": "Masuk sebagai anggota atau administrator untuk membuat laporan kejadian.",
+      "steps": [
+        {"title": "Isi kejadian", "description": "Tulis judul dan jenis kejadian berdasarkan informasi yang sudah terkonfirmasi."},
+        {"title": "Pastikan lokasi", "description": "Tambahkan kecamatan, alamat, dan titik peta yang tepat."},
+        {"title": "Lengkapi dampak", "description": "Tambahkan korban, kebutuhan, kondisi, dan media yang membantu petugas."},
+        {"title": "Periksa lalu kirim", "description": "Tinjau bagian wajib dan simpan nomor laporan untuk memantau tindak lanjut."}
+      ],
+      "segments": [
+        {"id": "hook", "text": "Ada kejadian di sekitar? Bikin laporan yang jelas biar tim cepat gerak."},
+        {"id": "step-1", "text": "Mulai dari Buat Kejadian, isi judul, jenis, dan cerita singkat sesuai fakta."},
+        {"id": "step-2", "text": "Tambahkan kecamatan, alamat, lalu cek titik lokasi sebelum lanjut."},
+        {"id": "step-3", "text": "Isi dampak, korban, kebutuhan, kondisi, serta bukti yang membantu petugas."},
+        {"id": "question", "text": "Apa yang bikin laporan gampang ditindaklanjuti?", "pauseAfter": 1.7, "quiz": true},
+        {"id": "answer", "text": "Lokasi yang tepat dan dampak yang konkret. Cek lagi, lalu kirim laporan.", "answer": true},
+        {"id": "wrap", "text": "Simpan nomor atau status laporan untuk memantau tindak lanjut."}
+      ],
+      "chapters": [{"segment": "step-1", "label": "Isi kejadian"}, {"segment": "step-2", "label": "Titik lokasi"}, {"segment": "step-3", "label": "Lengkapi dampak"}, {"segment": "question", "label": "Kuis cepat"}, {"segment": "wrap", "label": "Kirim laporan"}],
+      "microcopy": {"hook": "Mulai dari info yang kamu yakin", "question": "Pause dulu, jawab di kepala", "answer": "Yup, lokasi + dampak", "wrap": "Cek ulang. Baru kirim."}
+    },
+    {
+      "id": "manage-incident",
+      "title": "Tinjau kejadian dan perbarui statusnya",
+      "category": "Kejadian",
+      "audience": "Administrator",
+      "description": "Cek detail dan dampak laporan, lalu perbarui status penanganan berdasarkan informasi yang terverifikasi.",
+      "intro": "Tinjau konteks laporan dari detail sampai riwayat, lalu pilih status yang sesuai dengan kondisi lapangan.",
+      "cta": {"href": "/dashboard/incidents", "label": "Buka daftar kejadian", "roles": ["admin"], "icon": "ClipboardList"},
+      "roleMessage": "Minta administrator meninjau dan memperbarui status kejadian.",
+      "steps": [
+        {"title": "Pilih laporan", "description": "Gunakan judul, lokasi, dan status untuk membuka kejadian yang tepat."},
+        {"title": "Tinjau detail", "description": "Periksa Ringkasan, Aktivitas, Kebutuhan, Korban, Distribusi, dan Media."},
+        {"title": "Perbarui status", "description": "Pilih status berdasarkan perkembangan yang sudah diverifikasi."},
+        {"title": "Cek riwayat", "description": "Pastikan perubahan dan catatan tampil di aktivitas kejadian."}
+      ],
+      "segments": [
+        {"id": "hook", "text": "Laporan masuk? Buka Kejadian untuk cek konteks sebelum ubah status."},
+        {"id": "step-1", "text": "Pilih judulnya, cek waktu, lokasi, pelapor, dampak, serta aktivitas terbaru."},
+        {"id": "step-2", "text": "Gunakan tab Ringkasan, Aktivitas, Kebutuhan, Korban, Distribusi, dan Media."},
+        {"id": "step-3", "text": "Kalau ada info baru, pilih status yang sesuai bukti dan catat alasannya."},
+        {"id": "question", "text": "Status selesai berarti semua beres?", "pauseAfter": 1.7, "quiz": true},
+        {"id": "answer", "text": "Tandai selesai setelah tindak lanjut dikonfirmasi. Kalau belum, pilih status yang tepat.", "answer": true},
+        {"id": "wrap", "text": "Perubahan status tersimpan di riwayat kejadian."}
+      ],
+      "chapters": [{"segment": "step-1", "label": "Pilih kejadian"}, {"segment": "step-2", "label": "Tinjau detail"}, {"segment": "step-3", "label": "Perbarui status"}, {"segment": "question", "label": "Cek status"}, {"segment": "wrap", "label": "Buka riwayat"}],
+      "microcopy": {"hook": "Cek konteks dulu", "question": "Pause dulu, jawab di kepala", "answer": "Tunggu konfirmasi lapangan", "wrap": "Riwayat tetap kebaca."}
+    },
+    {
+      "id": "member-tracking",
+      "title": "Mulai Live Tracking di lapangan",
+      "category": "Operasional",
+      "audience": "Anggota lapangan",
+      "description": "Pilih unit tugas, nyalakan GPS, perbarui status, gunakan SOS saat darurat, lalu hentikan tracking setelah selesai.",
+      "intro": "Aktifkan lokasi hanya untuk unit tugasmu, perbarui status, dan hentikan sesi setelah pekerjaan selesai.",
+      "cta": {"href": "/dashboard/tracking", "label": "Buka Live Tracking", "roles": ["admin", "member"], "icon": "Radio"},
+      "roleMessage": "Masuk sebagai anggota lapangan atau administrator untuk membuka Live Tracking.",
+      "adminNote": "Live Tracking harus diaktifkan oleh admin dan endpoint pelacakan harus siap. Jika halaman masih menunjukkan status nonaktif, hubungi admin.",
+      "steps": [
+        {"title": "Pilih assignment", "description": "Pastikan unit dan assignment aktif sesuai penugasanmu."},
+        {"title": "Mulai tracking", "description": "Izinkan GPS dan tunggu posisi pertama terkirim."},
+        {"title": "Perbarui status", "description": "Pilih status unit yang benar; kirim SOS jika butuh bantuan segera."},
+        {"title": "Akhiri sesi", "description": "Hentikan tracking setelah tugas selesai agar posisi tidak terus dikirim."}
+      ],
+      "segments": [
+        {"id": "hook", "text": "Di lapangan? Jika Live Tracking sudah diaktifkan admin, posko bisa melihat posisi unit dan statusmu."},
+        {"id": "step-1", "text": "Pastikan assignment dan izin lokasi aktif, lalu pilih unit yang ditugaskan."},
+        {"id": "step-2", "text": "Tekan Mulai Tracking, izinkan GPS, dan tunggu posisi pertama terkirim."},
+        {"id": "step-3", "text": "Pilih status yang sesuai kondisi. Kirim SOS hanya saat butuh bantuan segera."},
+        {"id": "question", "text": "Ganti unit sebelum berhenti?", "pauseAfter": 1.7, "quiz": true},
+        {"id": "answer", "text": "Hentikan tracking dulu, lalu pilih assignment yang benar.", "answer": true},
+        {"id": "wrap", "text": "Setelah tugas selesai, tekan Hentikan Tracking agar lokasimu tidak terus dikirim."}
+      ],
+      "chapters": [{"segment": "step-1", "label": "Pilih unit"}, {"segment": "step-2", "label": "Mulai tracking"}, {"segment": "step-3", "label": "Status dan SOS"}, {"segment": "question", "label": "Kuis tracking"}, {"segment": "wrap", "label": "Hentikan sesi"}],
+      "microcopy": {"hook": "Posisi terkirim ke posko", "question": "Pause dulu, jawab di kepala", "answer": "Stop dulu, baru ganti", "wrap": "Sesi selesai? Matikan tracking."}
+    },
+    {
+      "id": "operator-tracking",
+      "title": "Kelola unit, roster, dispatch, dan SOS",
+      "category": "Operasional",
+      "audience": "Administrator",
+      "description": "Siapkan unit dan personel, kirim dispatch ke kejadian, lalu tindak lanjuti status dispatch serta alert SOS.",
+      "intro": "Jaga data unit, personel, dispatch, dan alert tetap sinkron agar tim lapangan dan posko melihat informasi yang sama.",
+      "cta": {"href": "/dashboard/tracking", "label": "Kelola operasi", "roles": ["admin"], "icon": "Siren"},
+      "roleMessage": "Minta administrator mengelola unit, roster, dispatch, dan alert SOS.",
+      "adminNote": "Live Tracking harus diaktifkan oleh admin dan endpoint pelacakan harus siap. Jika halaman masih menunjukkan status nonaktif, hubungi admin.",
+      "steps": [
+        {"title": "Daftarkan unit", "description": "Gunakan kode unik, nama jelas, dan tipe unit yang tepat."},
+        {"title": "Atur roster", "description": "Pasangkan unit dengan personel aktif dan peran lapangan."},
+        {"title": "Kirim dispatch", "description": "Pilih kejadian dan unit tersedia, lalu tambahkan catatan akses."},
+        {"title": "Tindak lanjuti SOS", "description": "Tinjau posisi, akui alert, dan selesaikan setelah bantuan terkoordinasi."}
+      ],
+      "segments": [
+        {"id": "hook", "text": "Jika Live Tracking sudah aktif, koordinasi makin rapi saat roster dan dispatch up to date."},
+        {"id": "step-1", "text": "Daftarkan unit dengan kode yang konsisten, nama, dan tipe yang tepat."},
+        {"id": "step-2", "text": "Atur roster dengan personel aktif. Pilih peran serta unit penugasannya."},
+        {"id": "step-3", "text": "Kirim dispatch pada kejadian dan unit tersedia, lalu tambahkan catatan akses."},
+        {"id": "question", "text": "Apa arti SOS aktif?", "pauseAfter": 1.7, "quiz": true},
+        {"id": "answer", "text": "Tinjau lokasi dan unitnya, akui alert, lalu koordinasikan bantuan.", "answer": true},
+        {"id": "wrap", "text": "Perbarui status dispatch sampai selesai supaya peta tim tetap akurat."}
+      ],
+      "chapters": [{"segment": "step-1", "label": "Tambah unit"}, {"segment": "step-2", "label": "Atur roster"}, {"segment": "step-3", "label": "Kirim dispatch"}, {"segment": "question", "label": "Respons SOS"}, {"segment": "wrap", "label": "Selesaikan dispatch"}],
+      "microcopy": {"hook": "Satu status, satu sumber", "question": "Pause dulu, jawab di kepala", "answer": "Respons dulu, rapikan jejak", "wrap": "Update sampai tuntas."}
+    },
+    {
+      "id": "map-resources",
+      "title": "Kelola Posko dan Titik Evakuasi",
+      "category": "Peta & data",
+      "audience": "Administrator",
+      "description": "Perbarui lokasi, kapasitas, fasilitas, akses, dan status sumber daya yang tampil di peta.",
+      "intro": "Pisahkan data Posko dan Titik Evakuasi, lalu isi lokasi dan kapasitas agar peta membantu keputusan lapangan.",
+      "cta": {"href": "/dashboard/shelters", "label": "Buka Posko", "roles": ["admin"], "icon": "MapPinned"},
+      "roleMessage": "Minta administrator mengelola Posko dan Titik Evakuasi.",
+      "steps": [
+        {"title": "Catat Posko", "description": "Isi alamat, status, kapasitas, fasilitas, dan kontak koordinator."},
+        {"title": "Catat titik evakuasi", "description": "Tambahkan kapasitas, akses kendaraan, aksesibilitas, serta fasilitas."},
+        {"title": "Cek koordinat", "description": "Pastikan alamat dan titik peta sesuai kondisi di lapangan."},
+        {"title": "Perbarui kondisi", "description": "Ubah okupansi dan status setiap kali situasi berubah."}
+      ],
+      "segments": [
+        {"id": "hook", "text": "Posko dan titik evakuasi sama-sama penting, tapi fungsinya berbeda."},
+        {"id": "step-1", "text": "Di Posko, isi nama, alamat, status, kapasitas, fasilitas, dan kontak koordinator."},
+        {"id": "step-2", "text": "Di Titik Evakuasi, catat kapasitas, akses kendaraan, aksesibilitas, serta fasilitas."},
+        {"id": "question", "text": "Bisa pakai satu entri buat dua fungsi?", "pauseAfter": 1.7, "quiz": true},
+        {"id": "answer", "text": "Buat entri terpisah. Posko dan titik evakuasi punya alur sendiri.", "answer": true},
+        {"id": "step-3", "text": "Cek lagi alamat peta sebelum simpan."},
+        {"id": "wrap", "text": "Perbarui okupansi dan status setiap kali kondisi lapangan berubah."}
+      ],
+      "chapters": [{"segment": "step-1", "label": "Data Posko"}, {"segment": "step-2", "label": "Titik evakuasi"}, {"segment": "question", "label": "Cek fungsi"}, {"segment": "step-3", "label": "Cek alamat"}, {"segment": "wrap", "label": "Perbarui kondisi"}],
+      "microcopy": {"hook": "Dua entri, dua fungsi", "question": "Pause dulu, jawab di kepala", "answer": "Pisahkan biar jelas", "wrap": "Data lokasi wajib dicek."}
+    },
+    {
+      "id": "custom-markers",
+      "title": "Buat marker kustom dan atur jenisnya",
+      "category": "Peta & data",
+      "audience": "Administrator",
+      "description": "Atur jenis marker, tambahkan titik ke peta, dan lengkapi atribut agar lokasi mudah dikenali.",
+      "intro": "Buat jenis marker lebih dulu, lalu gunakan format yang sama untuk menambahkan titik di peta.",
+      "cta": {"href": "/custom-marker", "label": "Kelola marker kustom", "roles": ["admin"], "icon": "MapPinned"},
+      "roleMessage": "Minta administrator membuat dan mengelola marker kustom.",
+      "steps": [
+        {"title": "Buat jenis", "description": "Tentukan nama, warna, ikon, bentuk, dan atribut yang diperlukan."},
+        {"title": "Tambah titik", "description": "Pilih jenis, tulis judul, alamat, koordinat, dan atribut tambahan."},
+        {"title": "Cek tampilan peta", "description": "Pastikan posisi dan status marker sesuai informasi lapangan."},
+        {"title": "Jaga format konsisten", "description": "Gunakan jenis yang sama untuk lokasi dengan fungsi serupa."}
+      ],
+      "segments": [
+        {"id": "hook", "text": "Ada lokasi khusus yang belum punya tipe? Buat jenis marker dulu."},
+        {"id": "step-1", "text": "Atur nama, warna, ikon, bentuk, dan atribut yang dibutuhkan petugas."},
+        {"id": "step-2", "text": "Simpan jenis, lalu buka tab Marker untuk menambah titik baru."},
+        {"id": "step-3", "text": "Pilih jenisnya, isi judul, alamat, koordinat, dan atribut tambahan."},
+        {"id": "question", "text": "Kenapa bikin jenis dulu?", "pauseAfter": 1.7, "quiz": true},
+        {"id": "answer", "text": "Supaya titik seragam dan gampang dikenali di peta.", "answer": true},
+        {"id": "wrap", "text": "Cek status aktif dan posisi marker sebelum selesai."}
+      ],
+      "chapters": [{"segment": "step-1", "label": "Atur jenis"}, {"segment": "step-2", "label": "Tambah titik"}, {"segment": "step-3", "label": "Isi lokasi"}, {"segment": "question", "label": "Kenapa jenis dulu?"}, {"segment": "wrap", "label": "Cek marker"}],
+      "microcopy": {"hook": "Tipe dulu, baru titik", "question": "Pause dulu, jawab di kepala", "answer": "Biar konsisten di peta", "wrap": "Cek koordinatnya."}
+    },
+    {
+      "id": "members-access",
+      "title": "Kelola akun anggota dan akses",
+      "category": "Akun & audit",
+      "audience": "Administrator",
+      "description": "Cari akun, periksa status aktif, dan kelola informasi serta hak akses sesuai tanggung jawabnya.",
+      "intro": "Tinjau akun sebelum mengubahnya dan berikan role sesuai pekerjaan, supaya akses tetap terkontrol.",
+      "cta": {"href": "/dashboard/anggota", "label": "Buka pengguna", "roles": ["admin"], "icon": "Users"},
+      "roleMessage": "Minta administrator mengelola akun dan role pengguna.",
+      "steps": [
+        {"title": "Cari akun", "description": "Gunakan nama, email, atau ID anggota untuk menemukan akun yang tepat."},
+        {"title": "Cek role dan status", "description": "Pastikan akun aktif dan aksesnya sesuai tanggung jawab."},
+        {"title": "Buat atau perbarui", "description": "Isi email dan role untuk akun baru; periksa perubahan sebelum menyimpan."},
+        {"title": "Tinjau kembali", "description": "Sesuaikan akses ketika tugas anggota berubah."}
+      ],
+      "segments": [
+        {"id": "hook", "text": "Akses yang pas bikin kerjaan tim lebih aman dan jelas."},
+        {"id": "step-1", "text": "Cari akun lewat nama atau email, lalu cek role dan status aktif."},
+        {"id": "step-2", "text": "Buat akun baru dengan email, role yang sesuai, dan kata sandi."},
+        {"id": "step-3", "text": "Berikan akses minimum sesuai tugas, lalu pastikan anggota sudah aktif."},
+        {"id": "question", "text": "Semua akun perlu jadi admin?", "pauseAfter": 1.7, "quiz": true},
+        {"id": "answer", "text": "Nggak. Pilih role sesuai kebutuhan, admin hanya untuk pengelola.", "answer": true},
+        {"id": "wrap", "text": "Perbarui informasi akun saat tanggung jawab berubah."}
+      ],
+      "chapters": [{"segment": "step-1", "label": "Cari akun"}, {"segment": "step-2", "label": "Buat user"}, {"segment": "step-3", "label": "Atur akses"}, {"segment": "question", "label": "Cek role"}, {"segment": "wrap", "label": "Perbarui akun"}],
+      "microcopy": {"hook": "Akses seperlunya", "question": "Pause dulu, jawab di kepala", "answer": "Admin bukan role default", "wrap": "Review kalau tugas berubah."}
+    },
+    {
+      "id": "logs-reports",
+      "title": "Baca Log Sistem dan ekspor laporan kejadian",
+      "category": "Akun & audit",
+      "audience": "Administrator",
+      "description": "Telusuri log perubahan, filter laporan kejadian, lalu ekspor ringkasan saat dibutuhkan.",
+      "intro": "Gunakan Log Sistem untuk jejak perubahan dan laporan kejadian untuk membaca pola serta mengekspor ringkasan.",
+      "cta": {"href": "/dashboard/logs", "label": "Buka Log Sistem", "roles": ["admin"], "icon": "FileText"},
+      "roleMessage": "Minta administrator meninjau Log Sistem dan mengekspor laporan.",
+      "steps": [
+        {"title": "Filter Log Sistem", "description": "Cari entitas, aksi, tipe, atau rentang waktu pada data baca saja."},
+        {"title": "Tinjau detail", "description": "Periksa payload dan aktor sebelum mengambil tindak lanjut."},
+        {"title": "Atur laporan kejadian", "description": "Pilih tanggal, kecamatan, kategori, tingkat, dan status yang relevan."},
+        {"title": "Ekspor Excel", "description": "Tinjau grafik dan daftar sebelum menyimpan ringkasan."}
+      ],
+      "segments": [
+        {"id": "hook", "text": "Butuh jejak aksi dan ringkasan? Dua menu ini punya peran berbeda."},
+        {"id": "step-1", "text": "Log Sistem bersifat baca saja. Filter entitas atau aksi lalu cek detail."},
+        {"id": "step-2", "text": "Gunakan halaman laporan untuk memilih rentang tanggal, status, kategori, atau kecamatan."},
+        {"id": "step-3", "text": "Tinjau grafik dan daftar kejadian sebelum ekspor Excel."},
+        {"id": "question", "text": "Export Excel menggantikan log?", "pauseAfter": 1.7, "quiz": true},
+        {"id": "answer", "text": "Tidak. Laporan merangkum kejadian; log mencatat perubahan sistem.", "answer": true},
+        {"id": "wrap", "text": "Simpan file ekspor sesuai kebijakan organisasi."}
+      ],
+      "chapters": [{"segment": "step-1", "label": "Filter Log Sistem"}, {"segment": "step-2", "label": "Pilih filter laporan"}, {"segment": "step-3", "label": "Ekspor Excel"}, {"segment": "question", "label": "Cek perbedaan"}, {"segment": "wrap", "label": "Simpan ekspor"}],
+      "microcopy": {"hook": "Jejak aksi vs ringkasan", "question": "Pause dulu, jawab di kepala", "answer": "Beda fungsi, saling melengkapi", "wrap": "Simpan dengan rapi."}
+    }
+  ]
+}

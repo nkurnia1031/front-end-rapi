@@ -54,6 +54,9 @@ web_modules/
 __pycache__/
 *.py[cod]
 
+# HyperFrames runtime check, preview, and snapshot caches
+guide-video-series/projects/*/.hyperframes/
+
 # Optional npm cache directory
 .npm
 

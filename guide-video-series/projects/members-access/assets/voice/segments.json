@@ -1,0 +1,79 @@
+{
+  "provider": "Kokoro-82M local",
+  "voice": "af_heart",
+  "language": "id (eSpeak phonemizer)",
+  "sampleRate": 24000,
+  "duration": 31.4613,
+  "segments": [
+    {
+      "id": "hook",
+      "text": "Akses yang pas bikin kerjaan tim lebih aman dan jelas.",
+      "start": 0.0,
+      "end": 3.8827,
+      "duration": 3.8827,
+      "pauseAfter": 0.38,
+      "quiz": false,
+      "answer": false
+    },
+    {
+      "id": "step-1",
+      "text": "Cari akun lewat nama atau email, lalu cek role dan status aktif.",
+      "start": 4.2627,
+      "end": 8.956,
+      "duration": 4.6933,
+      "pauseAfter": 0.38,
+      "quiz": false,
+      "answer": false
+    },
+    {
+      "id": "step-2",
+      "text": "Buat akun baru dengan email, role yang sesuai, dan kata sandi.",
+      "start": 9.336,
+      "end": 13.496,
+      "duration": 4.16,
+      "pauseAfter": 0.38,
+      "quiz": false,
+      "answer": false
+    },
+    {
+      "id": "step-3",
+      "text": "Berikan akses minimum sesuai tugas, lalu pastikan anggota sudah aktif.",
+      "start": 13.876,
+      "end": 18.9533,
+      "duration": 5.0773,
+      "pauseAfter": 0.38,
+      "quiz": false,
+      "answer": false
+    },
+    {
+      "id": "question",
+      "text": "Semua akun perlu jadi admin?",
+      "start": 19.3333,
+      "end": 21.3813,
+      "duration": 2.048,
+      "pauseAfter": 1.7,
+      "quiz": true,
+      "answer": false
+    },
+    {
+      "id": "answer",
+      "text": "Nggak. Pilih role sesuai kebutuhan, admin hanya untuk pengelola.",
+      "start": 23.0813,
+      "end": 27.5187,
+      "duration": 4.4373,
+      "pauseAfter": 0.38,
+      "quiz": false,
+      "answer": true
+    },
+    {
+      "id": "wrap",
+      "text": "Perbarui informasi akun saat tanggung jawab berubah.",
+      "start": 27.8987,
+      "end": 31.4613,
+      "duration": 3.5627,
+      "pauseAfter": 0.0,
+      "quiz": false,
+      "answer": false
+    }
+  ]
+}
