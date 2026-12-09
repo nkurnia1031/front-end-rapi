@@ -30,6 +30,32 @@ import { useAuth } from "@/hooks/use-auth"
 type GuideCategory = "Kejadian" | "Operasional" | "Peta & data" | "Akun & audit"
 type GuideStatus = "available" | "planned"
 
+interface GuideChapter {
+  time: number
+  label: string
+}
+
+interface GuideStep {
+  title: string
+  description: string
+  icon: LucideIcon
+}
+
+interface GuideVideo {
+  src: string
+  poster: string
+  captionsSrc: string
+  durationSeconds: number
+  chapters: GuideChapter[]
+  transcript: string[]
+  steps: GuideStep[]
+  intro: string
+  ariaLabel: string
+  roleCta?: { href: string; label: string; icon: LucideIcon }
+  nonAdminMessage?: string
+  adminNote?: string
+}
+
 interface GuideEntry {
   id: string
   title: string
@@ -39,7 +65,24 @@ interface GuideEntry {
   status: GuideStatus
   icon: LucideIcon
   duration?: string
+  video?: GuideVideo
 }
+
+const markerTrashTranscript = [
+  "Panduan hapus dan pulihkan marker. Untuk menjaga riwayat, marker tidak dihapus sekaligus. Pilih data yang perlu dihapus.",
+  "Dari menu Kejadian, Posko, Titik Evakuasi, atau Marker Kustom, centang satu atau beberapa record. Pilih Hapus pilihan, lalu konfirmasi. Record berpindah ke Sampah marker dan tidak tampil lagi di peta aktif.",
+  "Untuk mengelolanya, buka Kelola lalu Sampah marker. Pilih record dan tekan Pulihkan pilihan. Data kembali ke daftar aktif dengan isi yang sama.",
+  "Jika memang harus dihapus, pilih Hapus permanen dan konfirmasi. Record tidak dapat dipulihkan setelah itu, tetapi catatan tindakannya tetap tersimpan di Log Aktivitas.",
+  "Menu Sampah marker hanya dapat dikelola oleh admin. Data yang ditampilkan di video adalah ilustrasi dengan format yang sama seperti data dari server.",
+]
+
+const markerTrashChapters: GuideChapter[] = [
+  { time: 4.3, label: "Hapus ke Sampah" },
+  { time: 10.95, label: "Buka Sampah" },
+  { time: 15.8, label: "Pulihkan" },
+  { time: 23.95, label: "Hapus permanen" },
+  { time: 31.65, label: "Cek Log" },
+]
 
 const guides: GuideEntry[] = [
   {
@@ -51,6 +94,24 @@ const guides: GuideEntry[] = [
     status: "available",
     icon: ArchiveRestore,
     duration: "38 detik",
+    video: {
+      src: "/videos/panduan-hapus-pulihkan-marker.mp4",
+      poster: "/videos/panduan-hapus-pulihkan-marker-poster-v2.png",
+      captionsSrc: "/videos/panduan-hapus-pulihkan-marker.vtt",
+      durationSeconds: 38.2,
+      chapters: markerTrashChapters,
+      transcript: markerTrashTranscript,
+      intro: "Ikuti alur memilih record, memindahkannya ke Sampah marker, memulihkan data, dan menghapusnya permanen bila diperlukan.",
+      ariaLabel: "Video panduan hapus dan pulihkan marker dengan narasi bahasa Indonesia dan caption",
+      roleCta: { href: "/dashboard/trash", label: "Buka Sampah marker", icon: Trash2 },
+      nonAdminMessage: "Minta admin membuka menu Sampah marker untuk mengelola record.",
+      adminNote: "Hanya admin yang dapat memindahkan data ke Sampah, memulihkan, atau menghapus permanen. Semua aksi tersebut tercatat di Log Aktivitas.",
+      steps: [
+        { title: "Pindahkan ke Sampah", description: "Centang record, pilih Hapus pilihan, lalu konfirmasi. Data tidak langsung dihapus permanen.", icon: Trash2 },
+        { title: "Pulihkan bila diperlukan", description: "Buka Sampah marker, pilih record, lalu tekan Pulihkan pilihan.", icon: ArchiveRestore },
+        { title: "Hapus permanen jika yakin", description: "Record tidak dapat dipulihkan. Tindakan tetap tercatat di Log Aktivitas.", icon: CheckCircle2 },
+      ],
+    },
   },
   {
     id: "report-incident",
@@ -134,22 +195,6 @@ const categories: Array<"Semua" | GuideCategory> = [
   "Akun & audit",
 ]
 
-const transcript = [
-  "Panduan hapus dan pulihkan marker. Untuk menjaga riwayat, marker tidak dihapus sekaligus. Pilih data yang perlu dihapus.",
-  "Dari menu Kejadian, Posko, Titik Evakuasi, atau Marker Kustom, centang satu atau beberapa record. Pilih Hapus pilihan, lalu konfirmasi. Record berpindah ke Sampah marker dan tidak tampil lagi di peta aktif.",
-  "Untuk mengelolanya, buka Kelola lalu Sampah marker. Pilih record dan tekan Pulihkan pilihan. Data kembali ke daftar aktif dengan isi yang sama.",
-  "Jika memang harus dihapus, pilih Hapus permanen dan konfirmasi. Record tidak dapat dipulihkan setelah itu, tetapi catatan tindakannya tetap tersimpan di Log Aktivitas.",
-  "Menu Sampah marker hanya dapat dikelola oleh admin. Data yang ditampilkan di video adalah ilustrasi dengan format yang sama seperti data dari server.",
-]
-
-const chapters = [
-  { time: 4.3, label: "Hapus ke Sampah" },
-  { time: 10.95, label: "Buka Sampah" },
-  { time: 15.8, label: "Pulihkan" },
-  { time: 23.95, label: "Hapus permanen" },
-  { time: 31.65, label: "Cek Log" },
-]
-
 export function GuidesPage() {
   const { session } = useAuth()
   const isAdmin = session?.user.role === "admin"
@@ -164,8 +209,12 @@ export function GuidesPage() {
 
   return (
     <div ref={scrollRef} className="flex h-full min-h-0 flex-col overflow-y-auto bg-background">
-      {selectedGuide === "marker-trash" ? (
-        <MarkerTrashGuide isAdmin={isAdmin} onBack={() => setSelectedGuide(null)} />
+      {selectedGuide && guides.find((guide) => guide.id === selectedGuide)?.video ? (
+        <GuideVideoDetail
+          guide={guides.find((guide) => guide.id === selectedGuide)!}
+          isAdmin={isAdmin}
+          onBack={() => setSelectedGuide(null)}
+        />
       ) : (
         <GuideLibrary
           activeCategory={activeCategory}
@@ -300,6 +349,7 @@ function GuideLibrary({
 }
 
 function AvailableGuideCard({ guide, onOpen }: { guide: GuideEntry; onOpen: () => void }) {
+  const poster = guide.video?.poster
   return (
     <button
       type="button"
@@ -308,13 +358,15 @@ function AvailableGuideCard({ guide, onOpen }: { guide: GuideEntry; onOpen: () =
       aria-label={`Buka video panduan: ${guide.title}`}
     >
       <div className="relative aspect-video overflow-hidden bg-[#101714]">
-        <Image
-          src="/videos/panduan-hapus-pulihkan-marker-poster-v2.png"
-          alt=""
-          fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-        />
+        {poster ? (
+          <Image
+            src={poster}
+            alt=""
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+          />
+        ) : <span className="absolute inset-0 bg-gradient-to-br from-[#102b22] via-[#1b4934] to-[#101714]" aria-hidden="true" />}
         <div className="absolute inset-0 flex items-center justify-center bg-black/15 transition-colors group-hover:bg-black/30">
           <span className="flex size-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-transform group-hover:scale-110">
             <Play className="ml-0.5 size-5 fill-current" aria-hidden="true" />
@@ -360,13 +412,15 @@ function PlannedGuideCard({ guide, priority }: { guide: GuideEntry; priority: nu
   )
 }
 
-function MarkerTrashGuide({ isAdmin, onBack }: { isAdmin: boolean; onBack: () => void }) {
+function GuideVideoDetail({ guide, isAdmin, onBack }: { guide: GuideEntry; isAdmin: boolean; onBack: () => void }) {
+  const videoConfig = guide.video!
+  const CtaIcon = videoConfig.roleCta?.icon
   const videoRef = useRef<HTMLVideoElement>(null)
   const [activeChapter, setActiveChapter] = useState(-1)
 
   const updateActiveChapter = () => {
     const currentTime = videoRef.current?.currentTime ?? 0
-    const chapterIndex = chapters.reduce(
+    const chapterIndex = videoConfig.chapters.reduce(
       (index, chapter, candidateIndex) => currentTime >= chapter.time ? candidateIndex : index,
       -1,
     )
@@ -390,19 +444,17 @@ function MarkerTrashGuide({ isAdmin, onBack }: { isAdmin: boolean; onBack: () =>
             Kembali ke library panduan
           </Button>
           <div className="mt-3 flex flex-wrap items-center gap-2">
-            <span className="rounded-full bg-surface-selected px-2.5 py-1 text-xs font-semibold text-primary">Peta & data</span>
-            <span className="text-xs text-muted-foreground">Video panduan · sekitar 38 detik</span>
+            <span className="rounded-full bg-surface-selected px-2.5 py-1 text-xs font-semibold text-primary">{guide.category}</span>
+            <span className="text-xs text-muted-foreground">Video panduan · sekitar {guide.duration}</span>
           </div>
-          <h1 className="mt-2 text-xl font-bold text-foreground sm:text-2xl">Hapus, pulihkan, atau hapus permanen marker</h1>
-          <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
-            Ikuti alur memilih record, memindahkannya ke Sampah marker, memulihkan data, dan menghapusnya permanen bila diperlukan.
-          </p>
+          <h1 className="mt-2 text-xl font-bold text-foreground sm:text-2xl">{guide.title}</h1>
+          <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">{videoConfig.intro}</p>
         </div>
       </header>
 
       <main className="mx-auto grid w-full max-w-6xl flex-1 gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[minmax(0,1.7fr)_minmax(280px,0.8fr)] lg:px-8">
-        <section aria-labelledby="marker-guide-title" className="min-w-0">
-          <h2 id="marker-guide-title" className="sr-only">Video hapus dan pulihkan marker</h2>
+        <section aria-labelledby="guide-video-title" className="min-w-0">
+          <h2 id="guide-video-title" className="sr-only">Video: {guide.title}</h2>
           <div className="overflow-hidden rounded-xl border border-border bg-card shadow-operational">
             <video
               ref={videoRef}
@@ -412,37 +464,38 @@ function MarkerTrashGuide({ isAdmin, onBack }: { isAdmin: boolean; onBack: () =>
               preload="metadata"
               onTimeUpdate={updateActiveChapter}
               onSeeked={updateActiveChapter}
-              poster="/videos/panduan-hapus-pulihkan-marker-poster-v2.png"
-              aria-label="Video panduan hapus dan pulihkan marker dengan narasi bahasa Indonesia dan caption"
+              poster={videoConfig.poster}
+              aria-label={videoConfig.ariaLabel}
             >
-              <source src="/videos/panduan-hapus-pulihkan-marker.mp4" type="video/mp4" />
+              <source src={videoConfig.src} type="video/mp4" />
+              <track kind="captions" src={videoConfig.captionsSrc} srcLang="id" label="Bahasa Indonesia" default />
               Browser Anda belum mendukung pemutar video. Baca transkrip panduan di bawah.
             </video>
             <div className="flex flex-col gap-3 border-t border-border px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-xs leading-5 text-muted-foreground">
                 Caption bahasa Indonesia tampil di video.{" "}
-                <a className="font-semibold text-primary underline underline-offset-2" href="/videos/panduan-hapus-pulihkan-marker.vtt" download>
+                <a className="font-semibold text-primary underline underline-offset-2" href={videoConfig.captionsSrc} download>
                   Unduh file caption (.vtt)
                 </a>
               </p>
-              {isAdmin ? (
+              {isAdmin && videoConfig.roleCta && CtaIcon ? (
                 <Button asChild variant="outline" className="shrink-0 gap-2">
-                  <Link href="/dashboard/trash">
-                    <Trash2 className="size-4" aria-hidden="true" />
-                    Buka Sampah marker
+                  <Link href={videoConfig.roleCta.href}>
+                    <CtaIcon className="size-4" aria-hidden="true" />
+                    {videoConfig.roleCta.label}
                     <ExternalLink className="size-3.5" aria-hidden="true" />
                   </Link>
                 </Button>
-              ) : (
-                <p className="text-xs text-muted-foreground">Minta admin membuka menu Sampah marker untuk mengelola record.</p>
-              )}
+              ) : videoConfig.nonAdminMessage ? (
+                <p className="text-xs text-muted-foreground">{videoConfig.nonAdminMessage}</p>
+              ) : null}
             </div>
           </div>
 
           <nav aria-label="Pilih bagian video" className="mt-3 rounded-xl border border-border bg-card p-3 shadow-operational">
             <p className="mb-2 text-xs font-semibold text-foreground">Langsung ke bagian</p>
             <div className="flex gap-2 overflow-x-auto pb-1">
-              {chapters.map((chapter, index) => (
+              {videoConfig.chapters.map((chapter, index) => (
                 <button
                   key={chapter.label}
                   type="button"
@@ -463,7 +516,7 @@ function MarkerTrashGuide({ isAdmin, onBack }: { isAdmin: boolean; onBack: () =>
               Baca transkrip video
             </summary>
             <div className="mt-3 space-y-3 text-sm leading-6 text-muted-foreground">
-              {transcript.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              {videoConfig.transcript.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             </div>
           </details>
         </section>
@@ -472,18 +525,15 @@ function MarkerTrashGuide({ isAdmin, onBack }: { isAdmin: boolean; onBack: () =>
           <section aria-labelledby="guide-steps-title" className="rounded-xl border border-border bg-card p-4 shadow-operational sm:p-5">
             <h2 id="guide-steps-title" className="font-semibold text-foreground">Alur singkat</h2>
             <ol className="mt-4 space-y-4">
-              <li className="flex gap-3">
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-surface-selected text-primary"><Trash2 className="size-4" aria-hidden="true" /></span>
-                <div><h3 className="text-sm font-semibold text-foreground">Pindahkan ke Sampah</h3><p className="mt-1 text-xs leading-5 text-muted-foreground">Centang record, pilih Hapus pilihan, lalu konfirmasi. Data tidak langsung dihapus permanen.</p></div>
-              </li>
-              <li className="flex gap-3">
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-surface-selected text-primary"><ArchiveRestore className="size-4" aria-hidden="true" /></span>
-                <div><h3 className="text-sm font-semibold text-foreground">Pulihkan bila diperlukan</h3><p className="mt-1 text-xs leading-5 text-muted-foreground">Buka Sampah marker, pilih record, lalu tekan Pulihkan pilihan.</p></div>
-              </li>
-              <li className="flex gap-3">
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-danger-bg text-danger-text"><CheckCircle2 className="size-4" aria-hidden="true" /></span>
-                <div><h3 className="text-sm font-semibold text-foreground">Hapus permanen jika yakin</h3><p className="mt-1 text-xs leading-5 text-muted-foreground">Record tidak dapat dipulihkan. Tindakan tetap tercatat di Log Aktivitas.</p></div>
-              </li>
+              {videoConfig.steps.map((step) => {
+                const StepIcon = step.icon
+                return (
+                  <li key={step.title} className="flex gap-3">
+                    <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-surface-selected text-primary"><StepIcon className="size-4" aria-hidden="true" /></span>
+                    <div><h3 className="text-sm font-semibold text-foreground">{step.title}</h3><p className="mt-1 text-xs leading-5 text-muted-foreground">{step.description}</p></div>
+                  </li>
+                )
+              })}
             </ol>
           </section>
 
@@ -492,9 +542,7 @@ function MarkerTrashGuide({ isAdmin, onBack }: { isAdmin: boolean; onBack: () =>
               <ShieldCheck className="mt-0.5 size-5 shrink-0 text-info-text" aria-hidden="true" />
               <div>
                 <h2 className="text-sm font-semibold text-foreground">Khusus admin</h2>
-                <p className="mt-1 text-xs leading-5 text-muted-foreground">
-                  Hanya admin yang dapat memindahkan data ke Sampah, memulihkan, atau menghapus permanen. Semua aksi tersebut tercatat di Log Aktivitas.
-                </p>
+                <p className="mt-1 text-xs leading-5 text-muted-foreground">{videoConfig.adminNote}</p>
               </div>
             </div>
           </section>
