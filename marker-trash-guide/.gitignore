@@ -1,0 +1,6 @@
+.hyperframes/
+.media/
+renders/
+.capture-*
+scripts/__pycache__/
+audio_request.json

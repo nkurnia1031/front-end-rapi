@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="id" data-resolution="landscape">
+  <head><meta charset="utf-8"><meta name="viewport" content="width=1920,height=1080"></head>
+  <body>
+    <template>
+      <div id="root" data-composition-id="guide-narration" data-width="1920" data-height="1080">
+        <div id="narration-opening" class="clip" data-composition-id="narration-opening" data-composition-src="compositions/narration-opening.html" data-start="0.000" data-duration="15.803" data-track-index="2" data-width="1920" data-height="1080"></div><div id="narration-resolution" class="clip" data-composition-id="narration-resolution" data-composition-src="compositions/narration-resolution.html" data-start="15.803" data-duration="17.305" data-track-index="2" data-width="1920" data-height="1080"></div>
+      </div>
+      <script>
+        const tl = gsap.timeline({ paused: true });
+        window.__timelines = window.__timelines || {};
+        window.__timelines["guide-narration"] = tl;
+        tl.seek(0);
+      </script>
+    </template>
+  </body>
+</html>

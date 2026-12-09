@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="id" data-resolution="landscape">
+  <head><meta charset="utf-8"><meta name="viewport" content="width=1920,height=1080"></head>
+  <body>
+    <template>
+      <style>
+        #root { position: absolute; inset: 0; pointer-events: none; }
+        .callout { position: absolute; z-index: 1; border: 3px solid #C27A00; border-radius: 7px; opacity: 0; transform-origin: center; }
+      </style>
+      <div id="root" data-composition-id="focus-trash" data-width="1920" data-height="1080">
+        <div id="focus-kelola_menu" class="callout clip" data-start="11.166" data-duration="0.900" data-track-index="1" style="left:1119.25px;top:5.50px;width:98.92px;height:52.00px"></div><div id="focus-restore_button" class="callout clip" data-start="16.226" data-duration="1.150" data-track-index="1" style="left:1576.52px;top:153.00px;width:164.08px;height:56.00px"></div>
+      </div>
+      <script>
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#focus-kelola_menu", { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, duration: 0.16, ease: "power3.out" }, 11.166); tl.to("#focus-kelola_menu", { opacity: 0, duration: 0.12, ease: "power2.in" }, 11.946);tl.fromTo("#focus-restore_button", { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, duration: 0.16, ease: "power3.out" }, 16.226); tl.to("#focus-restore_button", { opacity: 0, duration: 0.12, ease: "power2.in" }, 17.256);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["focus-trash"] = tl;
+        tl.seek(0);
+      </script>
+    </template>
+  </body>
+</html>

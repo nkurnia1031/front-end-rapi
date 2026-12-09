@@ -8,6 +8,7 @@ import Image from "next/image"
 import {
   AlertCircle,
   Bell,
+  BookOpen,
   ChartNoAxesCombined,
   ChevronDown,
   ClipboardList,
@@ -90,6 +91,12 @@ const aboutItem: NavItem = {
   label: "Tentang",
   href: "/tentang",
   icon: Info,
+}
+
+const guideItem: NavItem = {
+  label: "Panduan",
+  href: "/dashboard/panduan",
+  icon: BookOpen,
 }
 
 const reportItem: NavItem = { label: "LAPORAN", href: "/dashboard/kejadian", icon: FileSpreadsheet, displayLabel: "Laporan" }
@@ -294,7 +301,7 @@ export default function Navbar({
   const isAdmin = session?.user.role === "admin"
   const isViewer = session?.user.role === "viewer"
 
-  const mainItems = isLoggedIn ? [dashboardItem, aboutItem] : [aboutItem]
+  const mainItems = isLoggedIn ? [dashboardItem, guideItem, aboutItem] : [aboutItem]
   const reportItems = isLoggedIn && !isViewer ? [reportItem] : []
   const operationalItems = isLoggedIn
     ? [trackingItem, ...(isViewer ? [] : [incidentItem, ...(isAdmin ? [operationsItem] : []), shelterItem, evacuationItem])]

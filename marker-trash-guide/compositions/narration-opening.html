@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="id" data-resolution="landscape">
+  <head><meta charset="utf-8"><meta name="viewport" content="width=1920,height=1080"></head>
+  <body>
+    <template>
+      <div id="root" data-composition-id="narration-opening" data-width="1920" data-height="1080">
+        <audio id="voice-intro" class="clip" data-start="0.000" data-duration="3.840" data-hf-media-start-basis="local" data-track-index="2" data-volume="0.54" src="assets/voice/intro.wav"></audio><audio id="voice-soft-delete" class="clip" data-start="4.140" data-duration="6.661" data-hf-media-start-basis="local" data-track-index="2" data-volume="0.54" src="assets/voice/soft-delete.wav"></audio><audio id="voice-open-trash" class="clip" data-start="10.951" data-duration="4.702" data-hf-media-start-basis="local" data-track-index="2" data-volume="0.54" src="assets/voice/open-trash.wav"></audio>
+      </div>
+      <script>
+        const tl = gsap.timeline({ paused: true });
+        window.__timelines = window.__timelines || {};
+        window.__timelines["narration-opening"] = tl;
+        tl.seek(0);
+      </script>
+    </template>
+  </body>
+</html>

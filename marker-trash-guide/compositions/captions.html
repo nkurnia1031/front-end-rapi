@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="id" data-resolution="landscape">
+  <head><meta charset="utf-8"><meta name="viewport" content="width=1920,height=1080"></head>
+  <body>
+    <template>
+      <style>
+        #root { position: absolute; inset: 0; pointer-events: none; }
+        .caption {
+          position: absolute; left: 80px; right: 80px; top: 975px; height: 78px;
+          display: flex; align-items: center; justify-content: center;
+          color: #17352C; font: 700 40px/1.15 Inter, Arial, sans-serif;
+          letter-spacing: -0.02em; text-align: center; overflow: visible;
+          white-space: normal; visibility: hidden;
+        }
+      </style>
+      <div id="root" data-composition-id="guide-captions" data-width="1920" data-height="1080">
+        <div id="caption-000" class="caption clip" data-start="0.150" data-duration="1.735" data-track-index="0">Marker yang dihapus masih</div><div id="caption-001" class="caption clip" data-start="1.885" data-duration="2.115" data-track-index="0">bisa dipulihkan melalui Sampah.</div><div id="caption-002" class="caption clip" data-start="4.319" data-duration="1.408" data-track-index="0">Centang kejadian,</div><div id="caption-003" class="caption clip" data-start="5.727" data-duration="1.877" data-track-index="0">pilih Hapus pilihan, lalu</div><div id="caption-004" class="caption clip" data-start="7.604" data-duration="1.963" data-track-index="0">konfirmasi untuk memindahkannya ke</div><div id="caption-005" class="caption clip" data-start="9.567" data-duration="1.361" data-track-index="0">Sampah marker.</div><div id="caption-006" class="caption clip" data-start="11.130" data-duration="1.280" data-track-index="0">Buka Kelola.</div><div id="caption-007" class="caption clip" data-start="12.410" data-duration="1.834" data-track-index="0">Di Sampah marker, periksa</div><div id="caption-008" class="caption clip" data-start="14.244" data-duration="0.384" data-track-index="0">record</div><div id="caption-009" class="caption clip" data-start="14.628" data-duration="1.076" data-track-index="0">yang dipilih.</div><div id="caption-010" class="caption clip" data-start="15.982" data-duration="0.640" data-track-index="0">Pilih</div><div id="caption-011" class="caption clip" data-start="16.622" data-duration="0.938" data-track-index="0">Pulihkan</div><div id="caption-012" class="caption clip" data-start="17.560" data-duration="2.688" data-track-index="0">pilihan untuk mengembalikan record</div><div id="caption-013" class="caption clip" data-start="20.248" data-duration="1.466" data-track-index="0">ke daftar aktif.</div><div id="caption-014" class="caption clip" data-start="21.888" data-duration="2.347" data-track-index="0">Hapus permanen menghilangkan record.</div><div id="caption-015" class="caption clip" data-start="24.235" data-duration="2.133" data-track-index="0">Konfirmasi, lalu buka Log</div><div id="caption-016" class="caption clip" data-start="26.368" data-duration="2.048" data-track-index="0">Aktivitas untuk memastikan jejaknya</div><div id="caption-017" class="caption clip" data-start="28.416" data-duration="1.033" data-track-index="0">tercatat.</div><div id="caption-018" class="caption clip" data-start="29.587" data-duration="1.877" data-track-index="0">Menu Sampah hanya dapat</div><div id="caption-019" class="caption clip" data-start="31.464" data-duration="1.718" data-track-index="0">dikelola oleh admin.</div>
+      </div>
+      <script>
+        const tl = gsap.timeline({ paused: true });
+        const cues = [{"text": "Marker yang dihapus masih", "start": 0.15, "end": 1.8849999999999998}, {"text": "bisa dipulihkan melalui Sampah.", "start": 1.8849999999999998, "end": 4.0}, {"text": "Centang kejadian,", "start": 4.319, "end": 5.726999999999999}, {"text": "pilih Hapus pilihan, lalu", "start": 5.726999999999999, "end": 7.604}, {"text": "konfirmasi untuk memindahkannya ke", "start": 7.604, "end": 9.567}, {"text": "Sampah marker.", "start": 9.567, "end": 10.927999999999999}, {"text": "Buka Kelola.", "start": 11.13, "end": 12.410000000000002}, {"text": "Di Sampah marker, periksa", "start": 12.410000000000002, "end": 14.244000000000002}, {"text": "record", "start": 14.244000000000002, "end": 14.628000000000002}, {"text": "yang dipilih.", "start": 14.628000000000002, "end": 15.703999999999999}, {"text": "Pilih", "start": 15.982000000000001, "end": 16.622}, {"text": "Pulihkan", "start": 16.622, "end": 17.56}, {"text": "pilihan untuk mengembalikan record", "start": 17.56, "end": 20.248}, {"text": "ke daftar aktif.", "start": 20.248, "end": 21.7138843537415}, {"text": "Hapus permanen menghilangkan record.", "start": 21.888, "end": 24.235000000000003}, {"text": "Konfirmasi, lalu buka Log", "start": 24.235000000000003, "end": 26.368000000000002}, {"text": "Aktivitas untuk memastikan jejaknya", "start": 26.368000000000002, "end": 28.416}, {"text": "tercatat.", "start": 28.416, "end": 29.449000000000005}, {"text": "Menu Sampah hanya dapat", "start": 29.587000000000003, "end": 31.464000000000002}, {"text": "dikelola oleh admin.", "start": 31.464000000000002, "end": 33.182}];
+        cues.forEach((cue, index) => {
+          const node = document.getElementById(`caption-${String(index).padStart(3, "0")}`);
+          const start = Math.max(0.15, cue.start);
+          const end = Math.min(35.520, cue.end);
+          if (!node || end <= start) return;
+          tl.fromTo(node, { opacity: 0, y: 6, visibility: "visible" },
+            { opacity: 1, y: 0, duration: 0.14, ease: "power4.out" }, start);
+          tl.to(node, { opacity: 0, y: -3, duration: 0.12, ease: "power2.in" }, Math.max(start, end - 0.12));
+          tl.set(node, { visibility: "hidden" }, end);
+        });
+        window.__timelines = window.__timelines || {};
+        window.__timelines["guide-captions"] = tl;
+        tl.seek(0);
+      </script>
+    </template>
+  </body>
+</html>
