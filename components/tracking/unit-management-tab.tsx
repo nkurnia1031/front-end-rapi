@@ -24,10 +24,10 @@ import { UnitFormModal, type UnitFormValues } from "./unit-form-modal"
 interface UnitManagementTabProps {
   units: TrackingUnit[]
   busy: boolean
-  onCreateUnit: (values: UnitFormValues) => Promise<void>
-  onUpdateUnit: (unitId: string, values: UnitFormValues) => Promise<void>
+  onCreateUnit: (values: UnitFormValues) => Promise<boolean>
+  onUpdateUnit: (unitId: string, values: UnitFormValues) => Promise<boolean>
   onRequestArchive: (unit: TrackingUnit) => void
-  onReactivateUnit: (unit: TrackingUnit) => Promise<void>
+  onReactivateUnit: (unit: TrackingUnit) => Promise<boolean>
   onRequestPermanentDelete: (unit: TrackingUnit) => void
   onManageRoster: (unitId: string) => void
 }
@@ -76,12 +76,12 @@ export function UnitManagementTab({
   }, [activeFilter, search, typeFilter, units])
 
   const handleFormSubmit = async (values: UnitFormValues) => {
-    if (modalState.mode === "edit" && modalState.unit) {
-      await onUpdateUnit(modalState.unit.id, values)
-    } else {
-      await onCreateUnit(values)
+    const ok = modalState.mode === "edit" && modalState.unit
+      ? await onUpdateUnit(modalState.unit.id, values)
+      : await onCreateUnit(values)
+    if (ok) {
+      setModalState({ open: false, mode: "create", unit: null })
     }
-    setModalState({ open: false, mode: "create", unit: null })
   }
 
   return (

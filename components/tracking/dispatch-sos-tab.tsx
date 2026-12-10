@@ -33,9 +33,9 @@ interface DispatchSosTabProps {
   dispatches: TrackingDispatch[]
   sosAlerts: TrackingSosAlert[]
   busy: boolean
-  onCreateDispatch: (input: { incidentId: string; unitId: string; notes: string }) => Promise<void>
-  onUpdateDispatchStatus: (id: string, status: TrackingDispatch["status"]) => Promise<void>
-  onUpdateSosStatus: (id: string, action: "acknowledge" | "resolve") => Promise<void>
+  onCreateDispatch: (input: { incidentId: string; unitId: string; notes: string }) => Promise<boolean>
+  onUpdateDispatchStatus: (id: string, status: TrackingDispatch["status"]) => Promise<boolean>
+  onUpdateSosStatus: (id: string, action: "acknowledge" | "resolve") => Promise<boolean>
 }
 
 export function DispatchSosTab({
@@ -96,7 +96,8 @@ export function DispatchSosTab({
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (!incidentId || !unitId) return
-    await onCreateDispatch({ incidentId, unitId, notes: notes.trim() })
+    const ok = await onCreateDispatch({ incidentId, unitId, notes: notes.trim() })
+    if (!ok) return
     setIncidentId("")
     setUnitId("")
     setNotes("")

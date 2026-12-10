@@ -467,24 +467,35 @@ export function TrackingDashboard() {
     }
   }, [refreshLive, updateGpsUnavailable])
 
-  const runMutation = async (fn: () => Promise<void>, fallbackMessage: string) => {
-    if (isMutatingRef.current) return
+  const runMutation = async (fn: () => Promise<void>, fallbackMessage: string): Promise<boolean> => {
+    if (isMutatingRef.current) return false
     isMutatingRef.current = true
     setIsMutating(true)
     setActionError(null)
     try {
       await fn()
+      return true
     } catch (mutationError) {
       setActionError(mutationError instanceof Error ? mutationError.message : fallbackMessage)
+      return false
     } finally {
       isMutatingRef.current = false
       setIsMutating(false)
     }
   }
 
+  const refreshAfterAssignmentMutation = async () => {
+    const [nextAssignments] = await Promise.all([
+      getTrackingAssignments({ active: true }),
+      refreshLive(true),
+      refreshManagedUnits(),
+    ])
+    setAssignments(nextAssignments)
+  }
+
   // Unit CRUD handlers
-  const handleCreateUnit = async (values: UnitFormValues) => {
-    await runMutation(async () => {
+  const handleCreateUnit = async (values: UnitFormValues): Promise<boolean> =>
+    runMutation(async () => {
       const created = await createTrackingUnit({
         code: values.code,
         name: values.name,
@@ -496,10 +507,9 @@ export function TrackingDashboard() {
       setNotice({ kind: "success", message: `Unit ${created.code} berhasil ditambahkan.` })
       await Promise.all([refreshLive(true), refreshManagedUnits()])
     }, "Unit belum dapat dibuat.")
-  }
 
-  const handleUpdateUnit = async (unitId: string, values: UnitFormValues) => {
-    await runMutation(async () => {
+  const handleUpdateUnit = async (unitId: string, values: UnitFormValues): Promise<boolean> =>
+    runMutation(async () => {
       const updated = await updateTrackingUnit(unitId, {
         code: values.code,
         name: values.name,
@@ -510,45 +520,31 @@ export function TrackingDashboard() {
       setNotice({ kind: "success", message: `Unit ${updated.code} berhasil diperbarui.` })
       await Promise.all([refreshLive(true), refreshManagedUnits()])
     }, "Unit belum dapat diperbarui.")
-  }
 
-  const handleReactivateUnit = async (unit: TrackingUnit) => {
-    await runMutation(async () => {
+  const handleReactivateUnit = async (unit: TrackingUnit): Promise<boolean> =>
+    runMutation(async () => {
       await reactivateTrackingUnit(unit.id)
       setNotice({ kind: "success", message: `Unit ${unit.code} diaktifkan kembali.` })
       await Promise.all([refreshLive(true), refreshManagedUnits()])
     }, "Unit belum dapat diaktifkan kembali.")
-  }
 
   // Roster & Personnel handlers
-  const handleCreateAssignment = async (input: { unitId: string; userId: string; assignmentRole: string }) => {
-    await runMutation(async () => {
+  const handleCreateAssignment = async (input: { unitId: string; userId: string; assignmentRole: string }): Promise<boolean> =>
+    runMutation(async () => {
       await createTrackingAssignment(input)
       setNotice({ kind: "success", message: "Personel berhasil ditugaskan ke unit." })
-      const [nextAssignments] = await Promise.all([
-        getTrackingAssignments({ active: true }),
-        refreshLive(true),
-        refreshManagedUnits(),
-      ])
-      setAssignments(nextAssignments)
+      await refreshAfterAssignmentMutation()
     }, "Assignment belum dapat dibuat.")
-  }
 
-  const handleUpdateAssignment = async (id: string, input: { unitId?: string; assignmentRole?: string }) => {
-    await runMutation(async () => {
+  const handleUpdateAssignment = async (id: string, input: { unitId?: string; assignmentRole?: string }): Promise<boolean> =>
+    runMutation(async () => {
       await updateTrackingAssignment(id, input)
       setNotice({ kind: "success", message: "Penugasan personel berhasil diperbarui." })
-      const [nextAssignments] = await Promise.all([
-        getTrackingAssignments({ active: true }),
-        refreshLive(true),
-        refreshManagedUnits(),
-      ])
-      setAssignments(nextAssignments)
+      await refreshAfterAssignmentMutation()
     }, "Penugasan belum dapat diperbarui.")
-  }
 
-  const handleCreatePersonnel = async (values: CreatePersonnelValues) => {
-    await runMutation(async () => {
+  const handleCreatePersonnel = async (values: CreatePersonnelValues): Promise<boolean> =>
+    runMutation(async () => {
       const createdUser = await getUserService().createUser({
         name: values.name,
         display_label: values.displayLabel,
@@ -557,21 +553,26 @@ export function TrackingDashboard() {
         role: values.role,
         isActive: true,
       })
+      let assignError: Error | null = null
       if (values.assignUnitId) {
-        await createTrackingAssignment({
-          unitId: values.assignUnitId,
-          userId: createdUser.id,
-          assignmentRole: values.assignmentRole,
-        })
+        try {
+          await createTrackingAssignment({
+            unitId: values.assignUnitId,
+            userId: createdUser.id,
+            assignmentRole: values.assignmentRole,
+          })
+        } catch (error) {
+          assignError = error instanceof Error ? error : new Error("Akun dibuat, namun penugasan ke unit gagal.")
+        }
       }
-      const [loadedUsers, nextAssignments] = await Promise.all([
+      const [loadedUsers] = await Promise.all([
         getUserService().search(""),
-        getTrackingAssignments({ active: true }),
-        refreshLive(true),
-        refreshManagedUnits(),
+        refreshAfterAssignmentMutation(),
       ])
       setUsers(loadedUsers.filter((user) => user.isActive && user.role !== "viewer"))
-      setAssignments(nextAssignments)
+      if (assignError) {
+        throw new Error(`Akun ${values.displayLabel} berhasil dibuat (Standby), namun plot ke unit gagal: ${assignError.message}`)
+      }
       setNotice({
         kind: "success",
         message: values.assignUnitId
@@ -579,41 +580,37 @@ export function TrackingDashboard() {
           : `Akun personel ${values.displayLabel} berhasil dibuat (status Standby).`,
       })
     }, "Personel baru belum dapat dibuat.")
-  }
 
   // Dispatch, Status, & SOS handlers
-  const handleCreateDispatch = async (input: { incidentId: string; unitId: string; notes: string }) => {
-    await runMutation(async () => {
+  const handleCreateDispatch = async (input: { incidentId: string; unitId: string; notes: string }): Promise<boolean> =>
+    runMutation(async () => {
       await createTrackingDispatch(input)
       setNotice({ kind: "success", message: "Dispatch berhasil dikirim ke unit." })
       await refreshLive(true)
     }, "Dispatch belum dapat dibuat.")
-  }
 
-  const handleStatus = async (status: TrackingUnitStatus) => {
-    if (!writableUnit) return
-    await runMutation(async () => {
+  const handleStatus = async (status: TrackingUnitStatus): Promise<boolean> => {
+    if (!writableUnit) return false
+    return runMutation(async () => {
       await updateTrackingUnitStatus(writableUnit.id, status)
       setNotice({ kind: "success", message: `Status ${writableUnit.code} diubah menjadi ${TRACKING_UNIT_STATUS_LABELS[status]}.` })
       await Promise.all([refreshLive(true), refreshManagedUnits()])
     }, "Status unit belum dapat diperbarui.")
   }
 
-  const handleDispatchStatus = async (id: string, status: TrackingDispatch["status"]) => {
-    await runMutation(async () => {
+  const handleDispatchStatus = async (id: string, status: TrackingDispatch["status"]): Promise<boolean> =>
+    runMutation(async () => {
       await updateTrackingDispatchStatus(id, status)
       setNotice({ kind: "success", message: `Dispatch diubah menjadi ${TRACKING_DISPATCH_STATUS_LABELS[status]}.` })
       await refreshLive(true)
     }, "Status dispatch belum dapat diperbarui.")
-  }
 
-  const handleSosStatus = async (id: string, action: "acknowledge" | "resolve") => {
-    await runMutation(async () => {
+  const handleSosStatus = async (id: string, action: "acknowledge" | "resolve"): Promise<boolean> =>
+    runMutation(async () => {
       await updateTrackingSosStatus(id, action)
       setNotice({ kind: "success", message: action === "acknowledge" ? "Alert SOS diakui." : "Alert SOS diselesaikan." })
       await refreshLive(true)
     }, "Status SOS belum dapat diperbarui.")
-  }
 
   const handleRequestSos = () => {
     if (!trackingSession) {
@@ -626,47 +623,45 @@ export function TrackingDashboard() {
   const handleConfirmAction = async () => {
     const target = pendingConfirm
     if (!target) return
-    setPendingConfirm(null)
 
-    if (target.kind === "sos") {
-      if (!trackingSession) return
-      await runMutation(async () => {
-        await triggerTrackingSos(trackingSession.id, "SOS dikirim dari browser tracker")
-        setNotice({ kind: "success", message: "SOS dikirim ke operator." })
-        await refreshLive(true)
-      }, "SOS belum dapat dikirim.")
-      return
-    }
+    try {
+      if (target.kind === "sos") {
+        if (!trackingSession) return
+        await runMutation(async () => {
+          await triggerTrackingSos(trackingSession.id, "SOS dikirim dari browser tracker")
+          setNotice({ kind: "success", message: "SOS dikirim ke operator." })
+          await refreshLive(true)
+        }, "SOS belum dapat dikirim.")
+        return
+      }
 
-    if (target.kind === "archive-unit") {
-      await runMutation(async () => {
-        await archiveTrackingUnit(target.unit.id)
-        setNotice({ kind: "success", message: `Unit ${target.unit.code} berhasil diarsipkan.` })
-        await Promise.all([refreshLive(true), refreshManagedUnits()])
-      }, "Unit belum dapat diarsipkan.")
-      return
-    }
+      if (target.kind === "archive-unit") {
+        await runMutation(async () => {
+          await archiveTrackingUnit(target.unit.id)
+          setNotice({ kind: "success", message: `Unit ${target.unit.code} berhasil diarsipkan.` })
+          await Promise.all([refreshLive(true), refreshManagedUnits()])
+        }, "Unit belum dapat diarsipkan.")
+        return
+      }
 
-    if (target.kind === "delete-unit") {
-      await runMutation(async () => {
-        await deleteTrackingUnitPermanently(target.unit.id)
-        setNotice({ kind: "success", message: `Unit ${target.unit.code} dihapus secara permanen.` })
-        await Promise.all([refreshLive(true), refreshManagedUnits()])
-      }, "Unit belum dapat dihapus permanen.")
-      return
-    }
+      if (target.kind === "delete-unit") {
+        await runMutation(async () => {
+          await deleteTrackingUnitPermanently(target.unit.id)
+          setNotice({ kind: "success", message: `Unit ${target.unit.code} dihapus secara permanen.` })
+          await Promise.all([refreshLive(true), refreshManagedUnits()])
+        }, "Unit belum dapat dihapus permanen.")
+        return
+      }
 
-    if (target.kind === "remove-assignment") {
-      await runMutation(async () => {
-        await removeTrackingAssignment(target.assignment.id)
-        setNotice({ kind: "success", message: `${target.assignment.userLabel || "Personel"} dilepas dari unit.` })
-        const [nextAssignments] = await Promise.all([
-          getTrackingAssignments({ active: true }),
-          refreshLive(true),
-          refreshManagedUnits(),
-        ])
-        setAssignments(nextAssignments)
-      }, "Personel belum dapat dilepas dari unit.")
+      if (target.kind === "remove-assignment") {
+        await runMutation(async () => {
+          await removeTrackingAssignment(target.assignment.id)
+          setNotice({ kind: "success", message: `${target.assignment.userLabel || "Personel"} dilepas dari unit.` })
+          await refreshAfterAssignmentMutation()
+        }, "Personel belum dapat dilepas dari unit.")
+      }
+    } finally {
+      setPendingConfirm(null)
     }
   }
 
@@ -734,6 +729,7 @@ export function TrackingDashboard() {
   ]
 
   const visibleTabs = tabs.filter((tab) => !tab.adminOnly || isAdmin)
+  const effectiveTab: TrackingTab = !isAdmin && (activeTab === "units" || activeTab === "roster") ? "live" : activeTab
 
   return (
     <section className="space-y-4">
@@ -775,7 +771,7 @@ export function TrackingDashboard() {
         <nav aria-label="Navigasi workspace live tracking" className="mt-4 flex flex-wrap gap-1.5 border-t border-border pt-3.5">
           {visibleTabs.map((tab) => {
             const Icon = tab.icon
-            const active = activeTab === tab.id
+            const active = effectiveTab === tab.id
             return (
               <button
                 key={tab.id}
@@ -820,7 +816,7 @@ export function TrackingDashboard() {
               <ShieldAlert className="size-5 text-red-600" />
               <span>{openSos.length} Alert SOS aktif memerlukan respons segera</span>
             </div>
-            {activeTab !== "dispatch" && (
+            {effectiveTab !== "dispatch" && (
               <button
                 type="button"
                 onClick={() => setActiveTab("dispatch")}
@@ -906,7 +902,7 @@ export function TrackingDashboard() {
       )}
 
       {/* TAB 1: PETA LIVE */}
-      {activeTab === "live" && (
+      {effectiveTab === "live" && (
         <>
           <div className="mx-auto grid w-full max-w-[1500px] gap-4 lg:grid-cols-[minmax(0,1fr)_380px]">
             <div className="relative min-h-[460px] overflow-hidden rounded-xl border border-border bg-card shadow-operational lg:h-[620px]">
@@ -1223,7 +1219,7 @@ export function TrackingDashboard() {
       )}
 
       {/* TAB 2: KELOLA UNIT (ADMIN ONLY) */}
-      {activeTab === "units" && isAdmin && (
+      {effectiveTab === "units" && isAdmin && (
         <UnitManagementTab
           units={managedUnits.length > 0 ? managedUnits : units}
           busy={isMutating}
@@ -1240,7 +1236,7 @@ export function TrackingDashboard() {
       )}
 
       {/* TAB 3: ROSTER & PERSONEL (ADMIN ONLY) */}
-      {activeTab === "roster" && isAdmin && (
+      {effectiveTab === "roster" && isAdmin && (
         <RosterManagementTab
           activeUnits={units}
           assignments={assignments}
@@ -1256,7 +1252,7 @@ export function TrackingDashboard() {
       )}
 
       {/* TAB 4: DISPATCH & SOS */}
-      {activeTab === "dispatch" && (
+      {effectiveTab === "dispatch" && (
         <DispatchSosTab
           isAdmin={isAdmin}
           activeUnits={units}

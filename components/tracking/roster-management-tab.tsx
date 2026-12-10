@@ -26,10 +26,10 @@ interface RosterManagementTabProps {
   unitFilter: string
   onUnitFilterChange: (unitId: string) => void
   busy: boolean
-  onCreateAssignment: (input: { unitId: string; userId: string; assignmentRole: string }) => Promise<void>
-  onUpdateAssignment: (id: string, input: { unitId?: string; assignmentRole?: string }) => Promise<void>
+  onCreateAssignment: (input: { unitId: string; userId: string; assignmentRole: string }) => Promise<boolean>
+  onUpdateAssignment: (id: string, input: { unitId?: string; assignmentRole?: string }) => Promise<boolean>
   onRequestRemoveAssignment: (assignment: TrackingUnitAssignment) => void
-  onCreatePersonnel: (values: CreatePersonnelValues) => Promise<void>
+  onCreatePersonnel: (values: CreatePersonnelValues) => Promise<boolean>
 }
 
 const PRESET_VALUES = new Set<string>(TRACKING_ASSIGNMENT_ROLE_PRESETS.map((item) => item.value))
@@ -106,7 +106,8 @@ export function RosterManagementTab({
     if (nextRole !== assignment.assignmentRole) payload.assignmentRole = nextRole
     if (editUnitId && editUnitId !== assignment.unitId) payload.unitId = editUnitId
     if (Object.keys(payload).length > 0) {
-      await onUpdateAssignment(assignment.id, payload)
+      const ok = await onUpdateAssignment(assignment.id, payload)
+      if (!ok) return
     }
     setEditingId(null)
   }
@@ -122,13 +123,13 @@ export function RosterManagementTab({
     event.preventDefault()
     if (!assignUnitId) return
     const nextRole = assignRolePreset === "__custom__" ? assignCustomRole.trim() || "Personel" : assignRolePreset
-    await onCreateAssignment({ unitId: assignUnitId, userId, assignmentRole: nextRole })
-    setAssigningUserId(null)
+    const ok = await onCreateAssignment({ unitId: assignUnitId, userId, assignmentRole: nextRole })
+    if (ok) setAssigningUserId(null)
   }
 
   const handleCreatePersonnelSubmit = async (values: CreatePersonnelValues) => {
-    await onCreatePersonnel(values)
-    setCreatePersonnelOpen(false)
+    const ok = await onCreatePersonnel(values)
+    if (ok) setCreatePersonnelOpen(false)
   }
 
   return (
