@@ -1,13 +1,16 @@
 import assert from "node:assert/strict"
 import { readFile } from "node:fs/promises"
+import path from "node:path"
 import { test } from "node:test"
+import { resolveApiServerRoot } from "./helpers/api-server-root.mjs"
 
+const apiRoot = resolveApiServerRoot()
 const authSource = await readFile(new URL("../api/AuthService.ts", import.meta.url), "utf8")
 const entitySource = await readFile(new URL("../types/entities.ts", import.meta.url), "utf8")
 const managementSource = await readFile(new URL("../components/entity-management-page.tsx", import.meta.url), "utf8")
 const configSource = await readFile(new URL("../components/entity-management-configs.tsx", import.meta.url), "utf8")
 const userManagementSource = await readFile(new URL("../components/user-management.tsx", import.meta.url), "utf8")
-const usersControllerSource = await readFile(new URL("../../api-server/app/Controller/UsersController.php", import.meta.url), "utf8")
+const usersControllerSource = await readFile(path.join(apiRoot, "app", "Controller", "UsersController.php"), "utf8")
 
 test("default admin session remains disabled in the actual auth service", () => {
   assert.match(authSource, /isUsingDefaultSession\(\): boolean \{\s*return false\s*\}/)

@@ -2,9 +2,10 @@ import test from "node:test"
 import assert from "node:assert/strict"
 import fs from "node:fs"
 import path from "node:path"
+import { resolveApiServerRoot } from "./helpers/api-server-root.mjs"
 
 const root = path.resolve(import.meta.dirname, "..")
-const apiRoot = path.resolve(root, "..", "api-server")
+const apiRoot = resolveApiServerRoot()
 
 const unitsController = fs.readFileSync(path.join(apiRoot, "app", "Controller", "TrackingUnitsController.php"), "utf8")
 const assignmentsController = fs.readFileSync(path.join(apiRoot, "app", "Controller", "TrackingAssignmentsController.php"), "utf8")

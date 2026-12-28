@@ -9,10 +9,10 @@ import os
 from urllib.parse import urlparse
 
 from playwright.sync_api import expect, sync_playwright
+from playwright_helpers import launch_headless_chromium
 
 
 BASE_URL = os.environ.get("RAPIGIS_BASE_URL", "http://localhost:3000").rstrip("/")
-CHROME_PATH = os.environ.get("PLAYWRIGHT_CHROMIUM_EXECUTABLE", "/snap/bin/chromium")
 SERIES_GUIDES = [
     ("report-incident", "Buat laporan kejadian"),
     ("manage-incident", "Tinjau kejadian dan perbarui statusnya"),
@@ -40,7 +40,7 @@ if (location.origin !== "null") {{
 
 def test_library_detail_chapter_and_back_preserve_filters():
     with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(headless=True, executable_path=CHROME_PATH)
+        browser = launch_headless_chromium(playwright)
         context = browser.new_context(
             viewport={"width": 390, "height": 844},
             is_mobile=True,

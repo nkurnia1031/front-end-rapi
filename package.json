@@ -5,10 +5,12 @@
   "packageManager": "pnpm@11.24.0",
   "scripts": {
     "dev": "next dev",
+    "dev:tracking": "NEXT_PUBLIC_TRACKING_ENABLED=true TRACKING_ENABLED=true next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "test:contract": "node --experimental-strip-types --test tests/incident-contract.test.mjs tests/boundary-contract.test.mjs tests/auth-contract.test.mjs tests/custom-marker-contract.test.mjs tests/overlay-contract.test.mjs tests/production-gates-11f.test.mjs tests/tracking-contract.test.mjs tests/audit-alignment.test.mjs tests/tracking-management-contract.test.mjs"
+    "test:contract": "node --experimental-strip-types --test tests/incident-contract.test.mjs tests/boundary-contract.test.mjs tests/auth-contract.test.mjs tests/custom-marker-contract.test.mjs tests/overlay-contract.test.mjs tests/production-gates-11f.test.mjs tests/tracking-contract.test.mjs tests/audit-alignment.test.mjs tests/tracking-management-contract.test.mjs",
+    "test:e2e:tracking-scroll": "python3 tests/e2e/tracking_scroll_playwright.py"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.1",

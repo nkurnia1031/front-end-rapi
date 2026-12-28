@@ -9,13 +9,10 @@ import os
 from urllib.parse import urlparse
 
 from playwright.sync_api import expect, sync_playwright
+from playwright_helpers import launch_headless_chromium
 
 
 BASE_URL = os.environ.get("RAPIGIS_BASE_URL", "http://localhost:3000").rstrip("/")
-CHROME_PATH = os.environ.get(
-    "PLAYWRIGHT_CHROMIUM_EXECUTABLE",
-    r"C:\Program Files\Google\Chrome\Application\chrome.exe",
-)
 NOW = "2026-10-16T03:00:00.000Z"
 
 EXPECTED_ICONS = [
@@ -175,13 +172,8 @@ def test_tracking_markers_use_unit_type_icons_and_keep_marker_behaviors(browser)
 
 
 def main():
-    if not os.path.isfile(CHROME_PATH):
-        raise FileNotFoundError(
-            f"Chrome/Chromium executable not found at {CHROME_PATH}; set PLAYWRIGHT_CHROMIUM_EXECUTABLE"
-        )
-
     with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(headless=True, executable_path=CHROME_PATH)
+        browser = launch_headless_chromium(playwright)
         try:
             test_tracking_markers_use_unit_type_icons_and_keep_marker_behaviors(browser)
         finally:

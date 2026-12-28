@@ -1,6 +1,8 @@
 import assert from "node:assert/strict"
 import { readFile } from "node:fs/promises"
+import path from "node:path"
 import { test } from "node:test"
+import { resolveApiServerRoot } from "./helpers/api-server-root.mjs"
 import {
   FACILITY_CATEGORIES,
   FACILITY_DAMAGE_LEVELS,
@@ -10,7 +12,11 @@ import {
   LIVELIHOOD_IMPACT_LEVELS,
 } from "../types/entities.ts"
 
-const readRepoFile = (path) => readFile(new URL(path, import.meta.url), "utf8")
+const apiRoot = resolveApiServerRoot()
+const readRepoFile = (targetPath) =>
+  targetPath.startsWith("../../api-server/")
+    ? readFile(path.join(apiRoot, targetPath.slice("../../api-server/".length)), "utf8")
+    : readFile(new URL(targetPath, import.meta.url), "utf8")
 const impactSource = await readRepoFile("../../api-server/app/IncidentImpact.php")
 const reportsSource = await readRepoFile("../../api-server/app/Controller/IncidentReportsController.php")
 const mediaSource = await readRepoFile("../../api-server/app/Controller/IncidentMediaController.php")

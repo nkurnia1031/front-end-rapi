@@ -9,16 +9,14 @@ import os
 from urllib.parse import urlparse
 
 from playwright.sync_api import expect, sync_playwright
+from playwright_helpers import launch_headless_chromium
 
 
 BASE_URL = os.environ.get("RAPIGIS_BASE_URL", "http://localhost:3000").rstrip("/")
-CHROME_PATH = os.environ.get(
-    "PLAYWRIGHT_CHROMIUM_EXECUTABLE",
-    r"C:\Program Files\Google\Chrome\Application\chrome.exe",
-)
 NOW = "2026-10-16T03:00:00.000Z"
 VIEWPORTS = [(375, 669), (390, 844), (1440, 900)]
 UNIT_COUNT = 24
+HEADING_NAME = "Live Tracking & Manajemen Unit"
 
 UNITS = [
     {
@@ -151,7 +149,7 @@ def test_live_tracking_scrolls_to_bottom_without_breaking_map_or_unit_panel(brow
 
     try:
         page.goto(f"{BASE_URL}/dashboard/tracking", wait_until="domcontentloaded")
-        heading = page.get_by_role("heading", name="Emergency Live Tracking")
+        heading = page.get_by_role("heading", name=HEADING_NAME)
         expect(heading).to_be_visible(timeout=20_000)
         expect(page.locator(".leaflet-marker-icon")).to_have_count(UNIT_COUNT, timeout=20_000)
 
@@ -183,7 +181,7 @@ def test_live_tracking_scrolls_to_bottom_without_breaking_map_or_unit_panel(brow
         assert final_heading_top < initial_heading_top - 20, "Scroll from outside the map did not move the tracking page"
 
         marker = page.locator('.leaflet-marker-icon[title*="UNIT-01"]')
-        page.get_by_role("heading", name="Emergency Live Tracking").scroll_into_view_if_needed()
+        map_container.scroll_into_view_if_needed()
         marker_box_before = marker.bounding_box()
         map_box = map_container.bounding_box()
         assert marker_box_before and map_box
@@ -219,13 +217,8 @@ def test_live_tracking_scrolls_to_bottom_without_breaking_map_or_unit_panel(brow
 
 
 def main():
-    if not os.path.isfile(CHROME_PATH):
-        raise FileNotFoundError(
-            f"Chrome/Chromium executable not found at {CHROME_PATH}; set PLAYWRIGHT_CHROMIUM_EXECUTABLE"
-        )
-
     with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(headless=True, executable_path=CHROME_PATH)
+        browser = launch_headless_chromium(playwright)
         try:
             for viewport in VIEWPORTS:
                 test_live_tracking_scrolls_to_bottom_without_breaking_map_or_unit_panel(browser, viewport)

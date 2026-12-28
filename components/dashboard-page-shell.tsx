@@ -15,6 +15,7 @@ interface DashboardPageShellProps {
   activeMenu?: string
   requireAdmin?: boolean
   allowedRoles?: UserRole[]
+  scrollable?: boolean
 }
 
 export function DashboardPageShell({
@@ -22,6 +23,7 @@ export function DashboardPageShell({
   activeMenu = "dashboard",
   requireAdmin = true,
   allowedRoles,
+  scrollable = false,
 }: DashboardPageShellProps) {
   const router = useRouter()
   const { session, login, logout, isLoggingIn } = useAuth()
@@ -86,7 +88,12 @@ export function DashboardPageShell({
         onLogout={handleLogout}
         isLoggingIn={isLoggingIn}
       />
-      <main id="main-content" className={`app-shell-content${activeMenu === "tracking" ? " flex flex-col" : ""}`}>{children}</main>
+      <main
+        id="main-content"
+        className={`app-shell-content${scrollable ? " overflow-y-auto overscroll-y-contain" : ""}`}
+      >
+        {children}
+      </main>
     </div>
   )
 }

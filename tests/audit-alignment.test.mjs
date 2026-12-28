@@ -3,9 +3,10 @@ import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
 import { resolve } from "node:path"
 import { normalizeShelter, normalizeEvacuationPoint } from "../lib/entity-normalizers.ts"
+import { resolveApiServerRoot } from "./helpers/api-server-root.mjs"
 
 const FE_ROOT = resolve(import.meta.dirname, "..")
-const BE_ROOT = resolve(FE_ROOT, "../api-server")
+const BE_ROOT = resolveApiServerRoot()
 
 const readFe = (p) => readFileSync(resolve(FE_ROOT, p), "utf8")
 const readBe = (p) => readFileSync(resolve(BE_ROOT, p), "utf8")

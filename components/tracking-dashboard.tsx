@@ -732,7 +732,7 @@ export function TrackingDashboard() {
   const effectiveTab: TrackingTab = !isAdmin && (activeTab === "units" || activeTab === "roster") ? "live" : activeTab
 
   return (
-    <section className="space-y-4">
+    <section className="space-y-4 bg-background p-4 md:p-6">
       {/* Header + KPI + Tab Navigation */}
       <div className="mx-auto w-full max-w-[1500px] rounded-xl border border-border bg-card p-5 shadow-operational">
         <div className="flex flex-wrap items-start justify-between gap-4">

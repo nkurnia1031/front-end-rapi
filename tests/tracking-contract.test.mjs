@@ -2,12 +2,13 @@ import test from "node:test"
 import assert from "node:assert/strict"
 import fs from "node:fs"
 import path from "node:path"
+import { resolveApiServerRoot } from "./helpers/api-server-root.mjs"
 
 const root = path.resolve(import.meta.dirname, "..")
 const entities = fs.readFileSync(path.join(root, "types", "entities.ts"), "utf8")
 const config = fs.readFileSync(path.join(root, "lib", "tracking-config.ts"), "utf8")
 const env = fs.readFileSync(path.join(root, ".env.example"), "utf8")
-const apiRoot = path.resolve(root, "..", "api-server")
+const apiRoot = resolveApiServerRoot()
 const apiEnv = fs.readFileSync(path.join(apiRoot, ".env.example"), "utf8")
 const routes = fs.readFileSync(path.join(apiRoot, "Link.php"), "utf8")
 const migration = fs.readFileSync(path.join(apiRoot, "sql", "2026_09_03_tracking_mvp.sql"), "utf8")
