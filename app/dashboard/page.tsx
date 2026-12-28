@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useCallback, useEffect, type ReactNode } from "react"
+import { useState, useCallback, useEffect, useMemo, type ReactNode } from "react"
 import dynamic from "next/dynamic"
 import Image from "next/image"
 import type { Incident, Shelter, EvacuationPoint, CustomMarker, CustomMarkerType, TrackingUnit } from "@/types/entities"
@@ -214,6 +214,25 @@ export default function HomePage() {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
   const [mobilePanelState, setMobilePanelState] = useState<MobilePanelState>("peek")
   const [mapDataError, setMapDataError] = useState<string | null>(null)
+  const [showCompletedIncidents, setShowCompletedIncidents] = useState(false)
+
+  const completedIncidentCount = useMemo(
+    () => incidents.filter((incident) => incident.status === "completed").length,
+    [incidents]
+  )
+  const visibleMapIncidents = useMemo(
+    () => (showCompletedIncidents ? incidents : incidents.filter((incident) => incident.status !== "completed")),
+    [incidents, showCompletedIncidents]
+  )
+  const handleToggleShowCompletedIncidents = useCallback(() => {
+    setShowCompletedIncidents((current) => {
+      const next = !current
+      if (!next) {
+        setSelectedIncident((selected) => (selected?.status === "completed" ? null : selected))
+      }
+      return next
+    })
+  }, [])
 
   // Navigation
   const [activeMenu, setActiveMenu] = useState("dashboard")
@@ -669,7 +688,7 @@ export default function HomePage() {
               </div>
             ) : (
               <DisasterMap
-                incidents={incidents}
+                incidents={visibleMapIncidents}
                 shelters={shelters}
                 evacuationPoints={evacuationPoints}
                 customMarkers={customMarkers}
@@ -713,7 +732,7 @@ export default function HomePage() {
                 </button>
                 <div className="h-px w-6 bg-border" />
                 <div className="flex flex-col items-center gap-1">
-                  <span className="text-xs font-bold text-red-600">{incidents.filter((i) => i.severityLevel === "high").length}</span>
+                  <span className="text-xs font-bold text-red-600">{visibleMapIncidents.filter((i) => i.severityLevel === "high").length}</span>
                   <span className="text-[10px] text-muted-foreground">Kritis</span>
                 </div>
                 <div className="flex flex-col items-center gap-1">
@@ -733,7 +752,7 @@ export default function HomePage() {
             ) : (
               <div className="h-full overflow-hidden rounded-xl shadow-lg">
                 <MapEntitiesPanel
-                  incidents={incidents}
+                  incidents={visibleMapIncidents}
                   shelters={shelters}
                   evacuationPoints={evacuationPoints}
                   customMarkers={customMarkers}
@@ -755,6 +774,9 @@ export default function HomePage() {
                   onCollapse={(c) => setSidebarCollapsed(c)}
                   dataError={mapDataError}
                   onRetry={() => void loadAllMapData()}
+                  showCompletedIncidents={showCompletedIncidents}
+                  completedIncidentCount={completedIncidentCount}
+                  onToggleShowCompletedIncidents={handleToggleShowCompletedIncidents}
                 />
               </div>
             )}
@@ -769,7 +791,7 @@ export default function HomePage() {
             )}
           >
             <MapEntitiesPanel
-              incidents={incidents}
+              incidents={visibleMapIncidents}
               shelters={shelters}
               evacuationPoints={evacuationPoints}
               customMarkers={customMarkers}
@@ -794,6 +816,9 @@ export default function HomePage() {
               onMobileStateChange={setMobilePanelState}
               dataError={mapDataError}
               onRetry={() => void loadAllMapData()}
+              showCompletedIncidents={showCompletedIncidents}
+              completedIncidentCount={completedIncidentCount}
+              onToggleShowCompletedIncidents={handleToggleShowCompletedIncidents}
             />
           </div>
 

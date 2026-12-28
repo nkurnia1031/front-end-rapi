@@ -9,8 +9,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "test:contract": "node --experimental-strip-types --test tests/incident-contract.test.mjs tests/boundary-contract.test.mjs tests/auth-contract.test.mjs tests/custom-marker-contract.test.mjs tests/overlay-contract.test.mjs tests/production-gates-11f.test.mjs tests/tracking-contract.test.mjs tests/audit-alignment.test.mjs tests/tracking-management-contract.test.mjs",
-    "test:e2e:tracking-scroll": "python3 tests/e2e/tracking_scroll_playwright.py"
+    "test:contract": "node --experimental-strip-types --test tests/incident-contract.test.mjs tests/boundary-contract.test.mjs tests/auth-contract.test.mjs tests/custom-marker-contract.test.mjs tests/overlay-contract.test.mjs tests/production-gates-11f.test.mjs tests/tracking-contract.test.mjs tests/audit-alignment.test.mjs tests/tracking-management-contract.test.mjs tests/incident-bulk-and-map-contract.test.mjs",
+    "test:e2e:tracking-scroll": "python3 tests/e2e/tracking_scroll_playwright.py",
+    "test:e2e:incident-bulk-map": "python3 tests/e2e/incident_bulk_and_map_playwright.py"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.1",

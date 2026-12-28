@@ -54,6 +54,7 @@ import { getActivityLogService } from "@/api/ActivityLogApi"
 import { getEvacuationPointService } from "@/api/EvacuationPointApi"
 import { EntityFactory } from "@/api/EntityFactory"
 import { getIncidentService } from "@/api/IncidentApi"
+import { bulkUpdateIncidentStatus } from "@/api/IncidentStatusApi"
 import { getLogService } from "@/api/LogApi"
 import { getNeedDistributionHistoryService, getNeedService } from "@/api/NeedApi"
 import { getPhotoService } from "@/api/PhotoApi"
@@ -734,6 +735,16 @@ export function IncidentsManagement() {
       adminOnlyDelete
       enableBulkDelete
       bulkDeleteRecords={(ids) => moveMapMarkersToTrash("incidents", ids).then((result) => result.affected)}
+      bulkStatusOptions={[
+        { value: "completed", label: INCIDENT_STATUS_LABELS.completed },
+        { value: "on_progress", label: INCIDENT_STATUS_LABELS.on_progress },
+        { value: "verified", label: INCIDENT_STATUS_LABELS.verified },
+        { value: "urgent", label: INCIDENT_STATUS_LABELS.urgent },
+        { value: "reported", label: INCIDENT_STATUS_LABELS.reported },
+      ]}
+      bulkUpdateStatus={(ids, status) =>
+        bulkUpdateIncidentStatus(ids, status as IncidentStatus).then((result) => result.affected)
+      }
       renderDetail={(row, _onClose, onUpdated) => <IncidentDetailView incident={row} onUpdated={onUpdated} />}
     />
   )

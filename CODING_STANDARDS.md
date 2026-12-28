@@ -12,3 +12,7 @@ Judgement-call rules for code review (`/code-review`). Mechanical rules belong i
 
 - When changing page headings, accessible button names, or above-the-fold layout height on a page covered by `tests/e2e/*_playwright.py`, update and run the matching Playwright script in the same change.
 - New Playwright scripts under `tests/e2e/` must launch Chromium through `launch_headless_chromium` from `tests/e2e/playwright_helpers.py` rather than hardcoding OS-specific browser paths.
+
+## API POST FormData contract
+
+- `apiFetch` serializes JSON `POST` bodies into bracket-notation `FormData` (see `docs/adr/0001-role-ownership-and-formdata-contract.md`). New `POST` endpoints that accept arrays or nested objects must wrap the payload in `{ input: ... }` on the frontend and read it via `TrackingSupport::input($Request)` in PHP.
