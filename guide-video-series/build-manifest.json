@@ -1,0 +1,74 @@
+[
+  {
+    "id": "report-incident",
+    "title": "Buat laporan kejadian",
+    "project": "projects/report-incident",
+    "duration": 39.64,
+    "voiceDuration": 37.84,
+    "screenshots": 3,
+    "vtt": "public/videos/panduan-report-incident.vtt"
+  },
+  {
+    "id": "manage-incident",
+    "title": "Tinjau kejadian dan perbarui statusnya",
+    "project": "projects/manage-incident",
+    "duration": 38.445,
+    "voiceDuration": 36.6453,
+    "screenshots": 2,
+    "vtt": "public/videos/panduan-manage-incident.vtt"
+  },
+  {
+    "id": "member-tracking",
+    "title": "Mulai Live Tracking di lapangan",
+    "project": "projects/member-tracking",
+    "duration": 40.429,
+    "voiceDuration": 38.6293,
+    "screenshots": 2,
+    "vtt": "public/videos/panduan-member-tracking.vtt"
+  },
+  {
+    "id": "operator-tracking",
+    "title": "Kelola unit, roster, dispatch, dan SOS",
+    "project": "projects/operator-tracking",
+    "duration": 38.403,
+    "voiceDuration": 36.6027,
+    "screenshots": 2,
+    "vtt": "public/videos/panduan-operator-tracking.vtt"
+  },
+  {
+    "id": "map-resources",
+    "title": "Kelola Posko dan Titik Evakuasi",
+    "project": "projects/map-resources",
+    "duration": 37.187,
+    "voiceDuration": 35.3867,
+    "screenshots": 4,
+    "vtt": "public/videos/panduan-map-resources.vtt"
+  },
+  {
+    "id": "custom-markers",
+    "title": "Buat marker kustom dan atur jenisnya",
+    "project": "projects/custom-markers",
+    "duration": 32.621,
+    "voiceDuration": 30.8213,
+    "screenshots": 3,
+    "vtt": "public/videos/panduan-custom-markers.vtt"
+  },
+  {
+    "id": "members-access",
+    "title": "Kelola akun anggota dan akses",
+    "project": "projects/members-access",
+    "duration": 33.261,
+    "voiceDuration": 31.4613,
+    "screenshots": 2,
+    "vtt": "public/videos/panduan-members-access.vtt"
+  },
+  {
+    "id": "logs-reports",
+    "title": "Baca Log Sistem dan ekspor laporan kejadian",
+    "project": "projects/logs-reports",
+    "duration": 36.419,
+    "voiceDuration": 34.6187,
+    "screenshots": 2,
+    "vtt": "public/videos/panduan-logs-reports.vtt"
+  }
+]

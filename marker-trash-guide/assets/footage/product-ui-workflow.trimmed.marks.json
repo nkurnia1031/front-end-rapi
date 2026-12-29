@@ -1,0 +1,65 @@
+{
+  "incident_list": {
+    "t": 1.732
+  },
+  "incident_checkbox": {
+    "t": 4.011,
+    "box": {
+      "x": 41,
+      "y": 286,
+      "width": 13,
+      "height": 13
+    }
+  },
+  "bulk_delete_button": {
+    "t": 5.054,
+    "box": {
+      "x": 1441.765625,
+      "y": 86,
+      "width": 162.8125,
+      "height": 36
+    }
+  },
+  "moved_to_trash": {
+    "t": 8.416
+  },
+  "kelola_menu": {
+    "t": 8.416,
+    "box": {
+      "x": 1125.25,
+      "y": 11.5,
+      "width": 86.921875,
+      "height": 40
+    }
+  },
+  "trash_list": {
+    "t": 13.007
+  },
+  "restore_button": {
+    "t": 13.633,
+    "box": {
+      "x": 1584.515625,
+      "y": 161,
+      "width": 148.078125,
+      "height": 40
+    }
+  },
+  "restored": {
+    "t": 16.753
+  },
+  "permanent_button": {
+    "t": 17.43,
+    "box": {
+      "x": 1740.59375,
+      "y": 161,
+      "width": 155.40625,
+      "height": 40
+    }
+  },
+  "permanently_deleted": {
+    "t": 20.502
+  },
+  "activity_log": {
+    "t": 26.173
+  }
+}

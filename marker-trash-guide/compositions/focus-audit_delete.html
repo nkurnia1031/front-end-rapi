@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="id" data-resolution="landscape">
+  <head><meta charset="utf-8"><meta name="viewport" content="width=1920,height=1080"></head>
+  <body>
+    <template>
+      <style>
+        #root { position: absolute; inset: 0; pointer-events: none; }
+        .callout { position: absolute; z-index: 1; border: 3px solid #276749; border-radius: 8px; box-shadow: 0 0 0 5px rgba(205,255,65,.36), 0 0 22px rgba(137,191,35,.28); opacity: 0; transform-origin: center; }
+      </style>
+      <div id="root" data-composition-id="focus-audit_delete" data-width="1920" data-height="1080">
+        <div id="focus-permanent_checkbox" class="callout clip" data-start="23.754" data-duration="0.900" data-track-index="1" style="left:31.00px;top:293.00px;width:33.00px;height:33.00px"></div><div id="focus-permanent_button" class="callout clip" data-start="24.443" data-duration="1.200" data-track-index="1" style="left:1732.59px;top:153.00px;width:171.41px;height:56.00px"></div>
+      </div>
+      <script>
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#focus-permanent_checkbox", { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, duration: 0.16, ease: "power3.out" }, 23.754); tl.to("#focus-permanent_checkbox", { opacity: 0, duration: 0.12, ease: "power2.in" }, 24.534);tl.fromTo("#focus-permanent_button", { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, duration: 0.16, ease: "power3.out" }, 24.443); tl.to("#focus-permanent_button", { opacity: 0, duration: 0.12, ease: "power2.in" }, 25.523);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["focus-audit_delete"] = tl;
+        tl.seek(0);
+      </script>
+    </template>
+  </body>
+</html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="id" data-resolution="landscape">
+  <head><meta charset="utf-8"><meta name="viewport" content="width=1920,height=1080"></head>
+  <body><template>
+    <style>#root { position: absolute; inset: 0; pointer-events: none; font-family: Inter, Arial, sans-serif; }
+.prompt-clip { position: absolute; left: 64px; top: 625px; width: 540px; height: 250px; z-index: 50; pointer-events: none; }
+.prompt-card { width: 100%; min-height: 176px; padding: 22px 28px 30px; border: 2px solid #CFFF42; border-radius: 20px; background: #102B22; color: #F5FAF6; box-shadow: 0 16px 40px rgba(9,31,22,.28); opacity: 0; transform-origin: left center; }
+.prompt-clip[data-tone="amber"] .prompt-card { border-color: #F0A32A; background: #FFF4D8; color: #30250E; }
+.prompt-eyebrow { color: #D8FF4F; font-size: 28px; font-weight: 800; line-height: 1.12; letter-spacing: .08em; }
+.prompt-clip[data-tone="amber"] .prompt-eyebrow { color: #9A5600; }
+.prompt-title { margin-top: 8px; font-size: 42px; font-weight: 800; line-height: 1.02; letter-spacing: -.04em; }
+.prompt-body, .prompt-answer { margin-top: 9px; font-size: 30px; font-weight: 600; line-height: 1.22; }
+#restore-question-card { min-height: 240px; }
+.prompt-answer { position: absolute; left: 28px; bottom: 31px; color: #D8FF4F; opacity: 0; }
+.prompt-clip[data-tone="amber"] .prompt-answer { color: #8D5000; }
+.prompt-progress { position: absolute; left: 28px; right: 28px; bottom: 16px; height: 4px; border-radius: 9px; background: rgba(255,255,255,.22); overflow: hidden; }
+.prompt-clip[data-tone="amber"] .prompt-progress { background: rgba(48,37,14,.16); }
+.prompt-progress > div { width: 100%; height: 100%; border-radius: inherit; background: #D8FF4F; transform: scaleX(0); transform-origin: left center; }
+.prompt-clip[data-tone="amber"] .prompt-progress > div { background: #C77800; }</style>
+    <div id="root" data-composition-id="prompt-guide" data-width="1920" data-height="1080">
+      <div id="soft-delete-prompt" class="prompt-clip clip" data-layout-allow-occlusion data-start="7.845" data-duration="2.100" data-track-index="1" data-tone="lime"><div id="soft-delete-prompt-card" class="prompt-card"><div class="prompt-eyebrow">STATUS</div><div class="prompt-title">Belum permanen.</div><div id="soft-delete-prompt-body" class="prompt-body">Datanya masuk Sampah dulu.</div><div class="prompt-progress"><div id="soft-delete-prompt-progress-fill"></div></div></div></div><div id="restore-question" class="prompt-clip clip" data-layout-allow-occlusion data-start="13.010" data-duration="2.750" data-track-index="1" data-tone="lime"><div id="restore-question-card" class="prompt-card"><div class="prompt-eyebrow">TEBAK DULU</div><div class="prompt-title">Bisa balik?</div><div id="restore-question-body" class="prompt-body">Pikirin sebentar…</div><div id="restore-question-answer" class="prompt-answer">Bisa. Tinggal pulihkan.</div><div class="prompt-progress"><div id="restore-question-progress-fill"></div></div></div></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#soft-delete-prompt-card", { opacity: 0, x: -30, scale: 0.93 }, { opacity: 1, x: 0, scale: 1, duration: 0.28, ease: "back.out(1.4)" }, 7.845);tl.to("#soft-delete-prompt-card", { opacity: 0, y: -5, duration: 0.15, ease: "power2.in" }, 9.795);tl.fromTo("#soft-delete-prompt-progress-fill", { scaleX: 0 }, { scaleX: 1, duration: 1.85, ease: "none" }, 8.145);tl.fromTo("#restore-question-card", { opacity: 0, y: 18, rotation: -2.5, scale: 0.94 }, { opacity: 1, y: 0, rotation: 0, scale: 1, duration: 0.30, ease: "back.out(1.5)" }, 13.010);tl.to("#restore-question-card", { opacity: 0, y: -5, duration: 0.15, ease: "power2.in" }, 15.610);tl.fromTo("#restore-question-progress-fill", { scaleX: 0 }, { scaleX: 1, duration: 1.20, ease: "none" }, 13.310);tl.fromTo("#restore-question-answer", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.18, ease: "power3.out" }, 14.350);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["prompt-guide"] = tl;
+      tl.seek(0);
+    </script>
+  </template></body>
+</html>
