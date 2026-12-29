@@ -105,12 +105,6 @@ const markerTrashChapters: GuideChapter[] = [
   { time: 27.18, label: "Pulihkan" },
   { time: 36.3, label: "Hapus permanen" },
   { time: 43.32, label: "Cek Log" },
-] = [
-  { time: 4.3, label: "Hapus ke Sampah" },
-  { time: 10.95, label: "Buka Sampah" },
-  { time: 15.8, label: "Pulihkan" },
-  { time: 23.95, label: "Hapus permanen" },
-  { time: 31.65, label: "Cek Log" },
 ]
 
 const guides: GuideEntry[] = [
