@@ -64,6 +64,7 @@ export interface EntityColumn<T> {
 
 export interface EntityMobileRowActions {
   canMutate: boolean
+  canDelete: boolean
   openDetail: () => void
   openEdit: () => void
   deleteRow: () => Promise<void>
@@ -105,6 +106,11 @@ export interface EntityManagementPageProps<T> {
   canCreate?: boolean
   canUpdate?: boolean
   canDelete?: boolean
+  enableBulkDelete?: boolean
+  adminOnlyDelete?: boolean
+  bulkDeleteRecords?: (ids: string[]) => Promise<number>
+  bulkStatusOptions?: EntityOption[]
+  bulkUpdateStatus?: (ids: string[], status: string) => Promise<number>
   getRowId: (row: T) => string
   getRowTitle?: (row: T) => string
   toFormValues?: (row?: T | null) => EntityFormState
@@ -239,6 +245,11 @@ export function EntityManagementPage<T>({
   canCreate = true,
   canUpdate = true,
   canDelete = false,
+  enableBulkDelete = false,
+  adminOnlyDelete = false,
+  bulkDeleteRecords,
+  bulkStatusOptions,
+  bulkUpdateStatus,
   getRowId,
   getRowTitle,
   toFormValues,
@@ -261,6 +272,10 @@ export function EntityManagementPage<T>({
   const { limit, meta, queryParams, setLimit, setMeta, setPage, setSearch } = listQuery
 
   const [rows, setRows] = useState<T[]>([])
+  const [selectedRowIds, setSelectedRowIds] = useState<Set<string>>(new Set())
+  const [isBulkDeleting, setIsBulkDeleting] = useState(false)
+  const [bulkStatusTarget, setBulkStatusTarget] = useState<string>(() => bulkStatusOptions?.[0]?.value || "")
+  const [isBulkUpdatingStatus, setIsBulkUpdatingStatus] = useState(false)
   const [searchInput, setSearchInput] = useState(persisted.search || "")
   const [filterValues, setFilterValues] = useState<Record<string, string>>(
     () => {
@@ -639,6 +654,10 @@ export function EntityManagementPage<T>({
 
   const requestDelete = (row: T) => {
     if (!service.delete) return
+    if (adminOnlyDelete && session?.user.role !== "admin") {
+      toast.error("Hanya admin yang dapat menghapus marker.")
+      return
+    }
     if (!canMutateRow(row)) {
       toast.error("Anda hanya bisa menghapus data yang dibuat atau ditag ke Anda.")
       return
@@ -654,7 +673,7 @@ export function EntityManagementPage<T>({
   }, [focusReturnId])
 
   const confirmDelete = async () => {
-    if (!deleteTarget || !service.delete) return
+    if (!deleteTarget || (!service.delete && !bulkDeleteRecords)) return
     if (deleteInFlightRef.current) return
 
     const label = getRowTitle?.(deleteTarget) || getRowId(deleteTarget)
@@ -662,9 +681,19 @@ export function EntityManagementPage<T>({
     setIsDeleting(true)
 
     try {
-      await service.delete(getRowId(deleteTarget))
-      toast.success(`${label} berhasil dihapus`)
+      const targetId = getRowId(deleteTarget)
+      if (adminOnlyDelete && bulkDeleteRecords) {
+        await bulkDeleteRecords([targetId])
+      } else if (service.delete) {
+        await service.delete(targetId)
+      }
+      toast.success(adminOnlyDelete ? `${label} dipindahkan ke Sampah` : `${label} berhasil dihapus`)
       setDeleteTarget(null)
+      setSelectedRowIds((current) => {
+        const next = new Set(current)
+        next.delete(targetId)
+        return next
+      })
       await loadRows()
       window.setTimeout(() => {
         const visibleRow = Array.from(document.querySelectorAll<HTMLElement>("[data-management-row]"))
@@ -691,7 +720,82 @@ export function EntityManagementPage<T>({
   const canGoPrevious = meta.page > 1 && !isLoading
   const canGoNext = meta.limit !== "all" && meta.page < meta.totalPages && !isLoading
   const showActions = renderDetail || canUpdate || canDelete
+  const canBulkDelete = enableBulkDelete && canDelete && Boolean(bulkDeleteRecords) && session?.user.role === "admin"
+  const canBulkUpdateStatus = Boolean(bulkUpdateStatus && bulkStatusOptions?.length) && session?.user.role === "admin"
+  const canBulkSelect = canBulkDelete || canBulkUpdateStatus
+  const isBulkBusy = isBulkDeleting || isBulkUpdatingStatus
+  const allRowsSelected = rows.length > 0 && rows.every((row) => selectedRowIds.has(getRowId(row)))
   const activeFilterCount = Object.keys(requestFilters).length + (searchInput.trim() ? 1 : 0)
+
+  const toggleRowSelection = (id: string, checked: boolean) => {
+    if (checked && !selectedRowIds.has(id) && selectedRowIds.size >= 500) {
+      toast.error("Pilih maksimal 500 record sekaligus.")
+      return
+    }
+    setSelectedRowIds((current) => {
+      const next = new Set(current)
+      if (checked) next.add(id)
+      else next.delete(id)
+      return next
+    })
+  }
+
+  const toggleAllRows = (checked: boolean) => {
+    const additionalRows = rows.filter((row) => !selectedRowIds.has(getRowId(row)))
+    if (checked && selectedRowIds.size + additionalRows.length > 500) {
+      toast.error("Batas pilihan 500 record. Hapus pilihan yang ada sebelum memilih lebih banyak.")
+    }
+    setSelectedRowIds((current) => {
+      const next = new Set(current)
+      rows.forEach((row) => {
+        const id = getRowId(row)
+        if (checked) {
+          if (!next.has(id) && next.size < 500) next.add(id)
+        } else {
+          next.delete(id)
+        }
+      })
+      return next
+    })
+  }
+
+  const confirmBulkDelete = async () => {
+    if (!canBulkDelete || !bulkDeleteRecords || isBulkBusy || selectedRowIds.size === 0) return
+    const ids = Array.from(selectedRowIds)
+    if (!window.confirm(`Pindahkan ${ids.length} record terpilih ke Sampah? Admin dapat memulihkannya atau menghapusnya permanen dari menu Sampah marker.`)) return
+
+    setIsBulkDeleting(true)
+    try {
+      const deletedCount = await bulkDeleteRecords(ids)
+      setSelectedRowIds(new Set())
+      toast.success(`${deletedCount} record dipindahkan ke Sampah.`)
+      await loadRows()
+    } catch (deleteError) {
+      toast.error(deleteError instanceof Error ? deleteError.message : "Record terpilih gagal dipindahkan ke Sampah.")
+    } finally {
+      setIsBulkDeleting(false)
+    }
+  }
+
+  const confirmBulkStatusUpdate = async () => {
+    if (!canBulkUpdateStatus || !bulkUpdateStatus || !bulkStatusOptions?.length || isBulkBusy || selectedRowIds.size === 0) return
+    const targetStatus = bulkStatusTarget || bulkStatusOptions[0].value
+    const targetLabel = bulkStatusOptions.find((option) => option.value === targetStatus)?.label || targetStatus
+    const ids = Array.from(selectedRowIds)
+    if (!window.confirm(`Ubah status ${ids.length} data terpilih menjadi "${targetLabel}"?`)) return
+
+    setIsBulkUpdatingStatus(true)
+    try {
+      const updatedCount = await bulkUpdateStatus(ids, targetStatus)
+      setSelectedRowIds(new Set())
+      toast.success(`Status ${updatedCount} data diubah menjadi ${targetLabel}.`)
+      await loadRows()
+    } catch (updateError) {
+      toast.error(updateError instanceof Error ? updateError.message : "Status data terpilih gagal diperbarui.")
+    } finally {
+      setIsBulkUpdatingStatus(false)
+    }
+  }
 
   return (
     <div className="flex h-full min-h-0 flex-col bg-background">
@@ -700,7 +804,44 @@ export function EntityManagementPage<T>({
           <h1 className="text-lg font-bold text-foreground">{title}</h1>
           <p className="text-sm text-muted-foreground">{description}</p>
         </div>
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 flex-wrap items-center gap-2">
+          {canBulkUpdateStatus && selectedRowIds.size > 0 && bulkStatusOptions && (
+            <div className="flex items-center gap-1.5">
+              <select
+                aria-label="Pilih status massal"
+                value={bulkStatusTarget || bulkStatusOptions[0]?.value || ""}
+                onChange={(event) => setBulkStatusTarget(event.target.value)}
+                disabled={isBulkBusy || isLoading}
+                className="h-9 rounded-lg border border-input bg-background px-2.5 text-sm font-medium text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-ring disabled:opacity-50"
+              >
+                {bulkStatusOptions.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+              <button
+                type="button"
+                onClick={() => void confirmBulkStatusUpdate()}
+                disabled={isBulkBusy || isLoading}
+                className="flex h-9 items-center gap-2 rounded-lg border border-primary/30 bg-primary/10 px-3 text-sm font-semibold text-primary transition-colors hover:bg-primary/15 disabled:opacity-50"
+              >
+                {isBulkUpdatingStatus && <Loader2 className="size-4 animate-spin" />}
+                Ubah status ({selectedRowIds.size})
+              </button>
+            </div>
+          )}
+          {canBulkDelete && selectedRowIds.size > 0 && (
+            <button
+              type="button"
+              onClick={() => void confirmBulkDelete()}
+              disabled={isBulkBusy || isLoading}
+              className="flex h-9 items-center gap-2 rounded-lg border border-red-200 bg-red-50 px-3 text-sm font-semibold text-red-700 transition-colors hover:bg-red-100 disabled:opacity-50"
+            >
+              {isBulkDeleting ? <Loader2 className="size-4 animate-spin" /> : <Trash2 className="size-4" />}
+              Hapus pilihan ({selectedRowIds.size})
+            </button>
+          )}
           <button
             type="button"
             onClick={loadRows}
@@ -847,6 +988,17 @@ export function EntityManagementPage<T>({
             <caption className="sr-only">{title}</caption>
             <thead className="bg-muted/70 text-xs uppercase text-muted-foreground">
               <tr>
+                {canBulkSelect && (
+                  <th className="w-12 px-4 py-3">
+                    <input
+                      type="checkbox"
+                      aria-label="Pilih semua record di halaman ini"
+                      checked={allRowsSelected}
+                      onChange={(event) => toggleAllRows(event.target.checked)}
+                      disabled={rows.length === 0 || isBulkBusy}
+                    />
+                  </th>
+                )}
                 {columns.map((column) => (
                   <th key={column.key} className={cn("px-4 py-3 font-semibold", column.className)}>
                     {column.label}
@@ -859,14 +1011,14 @@ export function EntityManagementPage<T>({
               {isLoading && !hasLoadedOnce ? (
                 [1, 2, 3, 4].map((item) => (
                   <tr key={item}>
-                    <td colSpan={columns.length + (showActions ? 1 : 0)} className="px-4 py-4">
+                    <td colSpan={columns.length + (showActions ? 1 : 0) + (canBulkSelect ? 1 : 0)} className="px-4 py-4">
                       <div className="h-10 animate-pulse rounded bg-muted" />
                     </td>
                   </tr>
                 ))
               ) : error && rows.length === 0 ? (
                 <tr>
-                  <td colSpan={columns.length + (showActions ? 1 : 0)} className="px-4 py-14 text-center">
+                  <td colSpan={columns.length + (showActions ? 1 : 0) + (canBulkSelect ? 1 : 0)} className="px-4 py-14 text-center">
                     <AlertCircle className="mx-auto mb-2 h-8 w-8 text-red-500" />
                     <p className="text-sm font-medium text-red-600">{error}</p>
                     <button
@@ -881,7 +1033,7 @@ export function EntityManagementPage<T>({
                 </tr>
               ) : rows.length === 0 ? (
                 <tr>
-                  <td colSpan={columns.length + (showActions ? 1 : 0)} className="px-4 py-14 text-center">
+                  <td colSpan={columns.length + (showActions ? 1 : 0) + (canBulkSelect ? 1 : 0)} className="px-4 py-14 text-center">
                     <p className="text-sm font-medium text-foreground">{emptyMessage}</p>
                     <p className="mt-1 text-sm text-muted-foreground">Ubah pencarian/filter atau buat data baru bila diperlukan.</p>
                   </td>
@@ -889,6 +1041,17 @@ export function EntityManagementPage<T>({
               ) : (
                 rows.map((row) => (
                   <tr key={getRowId(row)} id={`management-row-${getRowId(row)}`} data-management-row tabIndex={-1} className="hover:bg-muted/40 focus:outline-none focus:ring-2 focus:ring-ring">
+                    {canBulkSelect && (
+                      <td className="px-4 py-3 align-top">
+                        <input
+                          type="checkbox"
+                          aria-label={`Pilih ${getRowTitle?.(row) || getRowId(row)}`}
+                          checked={selectedRowIds.has(getRowId(row))}
+                          onChange={(event) => toggleRowSelection(getRowId(row), event.target.checked)}
+                          disabled={isBulkBusy}
+                        />
+                      </td>
+                    )}
                     {columns.map((column) => (
                       <td key={column.key} className={cn("px-4 py-3 align-top", column.className)}>
                         {column.render(row)}
@@ -922,7 +1085,7 @@ export function EntityManagementPage<T>({
                               <Edit2 className="h-4 w-4" />
                             </button>
                           )}
-                          {canDelete && canMutate && (
+                          {canDelete && canMutate && (!adminOnlyDelete || session?.user.role === "admin") && (
                             <button
                               type="button"
                               onClick={() => requestDelete(row)}
@@ -946,6 +1109,23 @@ export function EntityManagementPage<T>({
         </div>
         {renderMobileRow && (
           <div className="space-y-3 md:hidden">
+            {canBulkSelect && rows.length > 0 && (
+              <div className="flex items-center justify-between rounded-lg border border-border bg-card px-4 py-2.5">
+                <label className="flex items-center gap-2 text-xs font-semibold text-foreground">
+                  <input
+                    type="checkbox"
+                    aria-label="Pilih semua record di halaman ini (mobile)"
+                    checked={allRowsSelected}
+                    onChange={(event) => toggleAllRows(event.target.checked)}
+                    disabled={rows.length === 0 || isBulkBusy}
+                  />
+                  Pilih semua di halaman ini ({rows.length})
+                </label>
+                {selectedRowIds.size > 0 && (
+                  <span className="text-xs font-medium text-primary">{selectedRowIds.size} dipilih</span>
+                )}
+              </div>
+            )}
             {isLoading && !hasLoadedOnce ? (
               [1, 2, 3].map((item) => (
                 <div key={item} className="rounded-lg border border-border bg-card p-4">
@@ -978,8 +1158,21 @@ export function EntityManagementPage<T>({
 
                 return (
                   <article id={`management-row-${getRowId(row)}`} data-management-row key={getRowId(row)} tabIndex={-1} className="rounded-lg border border-border bg-card p-4 shadow-sm focus:outline-none focus:ring-2 focus:ring-ring">
+                    {canBulkSelect && (
+                      <label className="mb-3 flex items-center gap-2 text-xs font-medium text-muted-foreground">
+                        <input
+                          type="checkbox"
+                          aria-label={`Pilih ${getRowTitle?.(row) || getRowId(row)}`}
+                          checked={selectedRowIds.has(getRowId(row))}
+                          onChange={(event) => toggleRowSelection(getRowId(row), event.target.checked)}
+                          disabled={isBulkBusy}
+                        />
+                        Pilih record
+                      </label>
+                    )}
                     {renderMobileRow(row, {
                       canMutate,
+                      canDelete: canMutate && (!adminOnlyDelete || session?.user.role === "admin"),
                       openDetail: () => setDetailRow(row),
                       openEdit: () => openEdit(row),
                       deleteRow: async () => requestDelete(row),
@@ -1251,16 +1444,21 @@ export function EntityManagementPage<T>({
 
       {detailRow && renderDetail && (
         <div className="fixed inset-0 z-[1050] flex items-start justify-end bg-foreground/40 p-0 backdrop-blur-sm md:items-center md:p-4">
-          <div ref={detailDialogRef} className="relative h-full max-h-[100dvh] w-full max-w-3xl overflow-hidden bg-card shadow-2xl md:max-h-[92vh] md:rounded-xl" role="dialog" aria-modal="true" aria-label="Detail data">
-            <button
-              type="button"
-              onClick={() => setDetailRow(null)}
-              className="absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground shadow-sm transition-colors hover:bg-muted hover:text-foreground"
-              aria-label="Tutup detail"
-            >
-              <X className="h-4 w-4" />
-            </button>
-            {renderDetail(detailRow, () => setDetailRow(null), loadRows)}
+          <div ref={detailDialogRef} className="relative flex h-full max-h-[100dvh] w-full max-w-3xl flex-col overflow-hidden bg-card shadow-2xl md:max-h-[92vh] md:rounded-xl" role="dialog" aria-modal="true" aria-label="Detail data">
+            <div className="flex shrink-0 items-center justify-between border-b border-border bg-card px-4 py-2.5">
+              <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Detail data</span>
+              <button
+                type="button"
+                onClick={() => setDetailRow(null)}
+                className="flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                aria-label="Tutup detail"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="min-h-0 flex-1 overflow-y-auto">
+              {renderDetail(detailRow, () => setDetailRow(null), loadRows)}
+            </div>
           </div>
         </div>
       )}
@@ -1277,7 +1475,9 @@ export function EntityManagementPage<T>({
           >
             <h2 id="management-delete-title" className="text-base font-bold text-foreground">Hapus data ini?</h2>
             <p id="management-delete-description" className="mt-2 text-sm text-muted-foreground">
-              <span className="font-semibold text-foreground">{getRowTitle?.(deleteTarget) || getRowId(deleteTarget)}</span> akan dihapus dan tidak dapat dipulihkan.
+              <span className="font-semibold text-foreground">{getRowTitle?.(deleteTarget) || getRowId(deleteTarget)}</span>{adminOnlyDelete
+                ? " akan dipindahkan ke Sampah. Admin dapat memulihkannya atau menghapusnya permanen dari menu Sampah marker."
+                : " akan dihapus."}
             </p>
             <div className="mt-5 flex justify-end gap-2">
               <button

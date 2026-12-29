@@ -351,7 +351,7 @@ export default function UserManagement({ session: _session }: UserManagementProp
     }
   }, [loadUsers])
 
-  const isFormDirty = mobileView === "form" && JSON.stringify(form) !== JSON.stringify(initialForm)
+  const isFormDirty = JSON.stringify(form) !== JSON.stringify(initialForm)
 
   const closeUserForm = useCallback(() => {
     if (isFormDirty && !window.confirm("Perubahan belum disimpan. Tutup form dan buang perubahan?")) return
@@ -376,6 +376,7 @@ export default function UserManagement({ session: _session }: UserManagementProp
   }
 
   const startEdit = (user: EnrichedUser) => {
+    if (isFormDirty && !window.confirm("Perubahan belum disimpan. Beralih ke user lain dan buang perubahan?")) return
     setMode("edit")
     setMobileView("form")
     setSelectedUser(user)
@@ -437,13 +438,14 @@ export default function UserManagement({ session: _session }: UserManagementProp
 
     setIsSaving(true)
     try {
+      const trimmedMemberId = form.memberId.trim()
       const payload: Partial<User> = {
         name: form.name.trim(),
         display_label: form.display_label.trim(),
         email: form.email.trim(),
         role: form.role,
         avatar: form.avatar.trim() || null,
-        memberId: form.memberId.trim() || undefined,
+        memberId: (trimmedMemberId || null) as unknown as string | undefined,
         isActive: form.isActive,
       }
 
@@ -461,9 +463,26 @@ export default function UserManagement({ session: _session }: UserManagementProp
         setInitialForm(emptyForm)
         setMobileView("list")
       } else if (selectedUser) {
-        await getUserService().update(selectedUser.id, payload)
+        const updated = await getUserService().update(selectedUser.id, payload)
         toast.success("Data user berhasil diperbarui")
-        setInitialForm(form)
+        const savedForm: UserForm = {
+          ...form,
+          memberId: trimmedMemberId,
+          password: "",
+        }
+        setForm(savedForm)
+        setInitialForm(savedForm)
+        setSelectedUser({
+          ...selectedUser,
+          ...(updated || {}),
+          name: savedForm.name,
+          display_label: savedForm.display_label,
+          email: savedForm.email,
+          role: savedForm.role,
+          avatar: savedForm.avatar || null,
+          memberId: trimmedMemberId || undefined,
+          isActive: savedForm.isActive,
+        })
       }
 
       await loadUsers()

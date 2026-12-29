@@ -8,6 +8,7 @@ import Image from "next/image"
 import {
   AlertCircle,
   Bell,
+  BookOpen,
   ChartNoAxesCombined,
   ChevronDown,
   ClipboardList,
@@ -23,6 +24,7 @@ import {
   Radio,
   ScrollText,
   Signpost,
+  Trash2,
   User,
   Users,
 } from "lucide-react"
@@ -91,6 +93,12 @@ const aboutItem: NavItem = {
   icon: Info,
 }
 
+const guideItem: NavItem = {
+  label: "Panduan",
+  href: "/dashboard/panduan",
+  icon: BookOpen,
+}
+
 const reportItem: NavItem = { label: "LAPORAN", href: "/dashboard/kejadian", icon: FileSpreadsheet, displayLabel: "Laporan" }
 
 const incidentItem: NavItem = {
@@ -141,8 +149,14 @@ const markersItem: NavItem = {
   icon: MapPinned,
 }
 
+const trashItem: NavItem = {
+  label: "Sampah marker",
+  href: "/dashboard/trash",
+  icon: Trash2,
+}
+
 function isRouteActive(pathname: string, href: string) {
-  return pathname === href
+  return pathname === href || (href !== "/" && href !== "/dashboard" && pathname.startsWith(`${href}/`))
 }
 
 function navigationItemClass(active: boolean, compact = false) {
@@ -287,12 +301,12 @@ export default function Navbar({
   const isAdmin = session?.user.role === "admin"
   const isViewer = session?.user.role === "viewer"
 
-  const mainItems = isLoggedIn ? [dashboardItem, aboutItem] : [aboutItem]
+  const mainItems = isLoggedIn ? [dashboardItem, guideItem, aboutItem] : [aboutItem]
   const reportItems = isLoggedIn && !isViewer ? [reportItem] : []
   const operationalItems = isLoggedIn
-    ? [trackingItem, ...(isViewer ? [] : [incidentItem, ...(isAdmin ? [operationsItem] : []), shelterItem, evacuationItem])]
+    ? [trackingItem, ...(isViewer ? [] : [incidentItem, ...(isAdmin ? [operationsItem] : []), shelterItem, evacuationItem, markersItem])]
     : []
-  const administrationItems = isAdmin ? [logsItem, usersItem, markersItem] : []
+  const administrationItems = isAdmin ? [logsItem, usersItem, trashItem] : []
   const managementGroups: NavGroup[] = [
     { label: "Operasional", items: operationalItems },
     ...(administrationItems.length > 0

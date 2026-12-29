@@ -16,6 +16,7 @@ import {
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
+  AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
@@ -27,13 +28,18 @@ import { CustomMarkerTypePreview } from "./custom-marker-type-preview"
 import { CustomMarkerPreview } from "./custom-marker-preview"
 import customMarkerTypeService from "@/api/CustomMarkerTypeApi"
 import customMarkerService from "@/api/CustomMarkerApi"
+import { moveMapMarkersToTrash } from "@/api/MapMarkersTrashApi"
 import type { CustomMarkerType, CustomMarker } from "@/types/entities"
 import { createEntityDraftId } from "@/api/EntityFactory"
 import { useListQuery } from "@/hooks/use-list-query"
+import { useAuth } from "@/hooks/use-auth"
 import { toast } from "sonner"
 import { Plus } from "lucide-react"
 
 export function CustomMarkerManagement() {
+  const { session } = useAuth()
+  const isAdmin = session?.user.role === "admin"
+  const currentUserId = session?.user.id || "USR-001"
   const markerListQuery = useListQuery({ initialLimit: 10, sortBy: "id", sortWith: "DESC" })
   const {
     limit: markerLimit,
@@ -52,6 +58,7 @@ export function CustomMarkerManagement() {
 
   // Custom Markers State
   const [customMarkers, setCustomMarkers] = useState<CustomMarker[]>([])
+  const [selectedMarkerIds, setSelectedMarkerIds] = useState<Set<string>>(new Set())
   const [loadingMarkers, setLoadingMarkers] = useState(true)
   const [markerSearchInput, setMarkerSearchInput] = useState("")
   const [markerListError, setMarkerListError] = useState("")
@@ -96,6 +103,7 @@ export function CustomMarkerManagement() {
     try {
       setLoadingMarkers(true)
       setMarkerListError("")
+      setSelectedMarkerIds(new Set())
       const result = await customMarkerService.list(markerQueryParams)
       if (!isActive()) return
 
@@ -230,7 +238,7 @@ export function CustomMarkerManagement() {
       await customMarkerService.delete(deleteConfirmMarker.id)
       await loadCustomMarkers()
       setDeleteConfirmMarker(undefined)
-      toast.success("Marker berhasil dihapus")
+      toast.success("Marker dipindahkan ke Sampah")
     } catch (error) {
       console.error("Gagal menghapus marker:", error)
       toast.error("Gagal menghapus marker")
@@ -239,10 +247,28 @@ export function CustomMarkerManagement() {
     }
   }
 
+  const handleBulkDeleteMarkers = async () => {
+    const ids = Array.from(selectedMarkerIds)
+    if (ids.length === 0 || isSubmitting) return
+    if (!window.confirm(`Pindahkan ${ids.length} marker terpilih ke Sampah? Marker dapat dipulihkan atau dihapus permanen oleh admin.`)) return
+
+    try {
+      setIsSubmitting(true)
+      const result = await moveMapMarkersToTrash("custom_markers", ids)
+      toast.success(`${result.affected} marker dipindahkan ke Sampah.`)
+      setSelectedMarkerIds(new Set())
+      await loadCustomMarkers()
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Marker terpilih gagal dipindahkan ke Sampah.")
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
+
   const handleDuplicateMarker = async (marker: CustomMarker) => {
     try {
       setIsSubmitting(true)
-      await customMarkerService.duplicate(marker.id, "USR-001")
+      await customMarkerService.duplicate(marker.id, currentUserId)
       await loadCustomMarkers()
       toast.success("Marker berhasil diduplikasi")
     } catch (error) {
@@ -262,13 +288,14 @@ export function CustomMarkerManagement() {
 
   return (
     <div className="space-y-6">
-      <Tabs defaultValue="types" className="w-full">
-        <TabsList className="grid w-full grid-cols-2">
-          <TabsTrigger value="types">Jenis marker</TabsTrigger>
+      <Tabs defaultValue={isAdmin ? "types" : "markers"} className="w-full">
+        <TabsList className={`grid w-full ${isAdmin ? "grid-cols-2" : "grid-cols-1"}`}>
+          {isAdmin && <TabsTrigger value="types">Jenis marker</TabsTrigger>}
           <TabsTrigger value="markers">Marker</TabsTrigger>
         </TabsList>
 
-        {/* Marker Types Tab */}
+        {/* Marker Types Tab (Admin only) */}
+        {isAdmin && (
         <TabsContent value="types" className="space-y-4">
           <div className="flex items-center justify-between">
             <div>
@@ -297,6 +324,7 @@ export function CustomMarkerManagement() {
             isLoading={loadingTypes}
           />
         </TabsContent>
+        )}
 
         {/* Markers Tab */}
         <TabsContent value="markers" className="space-y-4">
@@ -329,6 +357,25 @@ export function CustomMarkerManagement() {
           ) : (
             <CustomMarkersList
               markers={customMarkers}
+              selectedIds={selectedMarkerIds}
+              onSelectionChange={(marker, checked) => {
+                if (checked && !selectedMarkerIds.has(marker.id) && selectedMarkerIds.size >= 500) {
+                  toast.error("Pilih maksimal 500 marker sekaligus.")
+                  return
+                }
+                setSelectedMarkerIds((current) => {
+                  const next = new Set(current)
+                  if (checked) next.add(marker.id)
+                  else next.delete(marker.id)
+                  return next
+                })
+              }}
+              onSelectAll={(checked) => {
+                if (checked && customMarkers.length > 500) toast.error("Hanya 500 marker pertama yang dipilih.")
+                setSelectedMarkerIds(checked ? new Set(customMarkers.slice(0, 500).map((marker) => marker.id)) : new Set())
+              }}
+              onBulkDelete={() => void handleBulkDeleteMarkers()}
+              isBulkDeleting={isSubmitting}
               markerTypes={markerTypeMap}
               meta={markerMeta}
               limit={markerLimit}
@@ -413,13 +460,14 @@ export function CustomMarkerManagement() {
                 setEditingMarker(undefined)
               }}
               isLoading={isSubmitting}
+              userId={currentUserId}
             />
           )}
         </DialogContent>
       </Dialog>
 
       {/* Delete Type Confirmation */}
-      <AlertDialog open={!!deleteConfirmType} onOpenChange={(open) => !open && setDeleteConfirmType(undefined)}>
+      <AlertDialog open={!!deleteConfirmType} onOpenChange={(open) => !open && !isSubmitting && setDeleteConfirmType(undefined)}>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Hapus jenis marker?</AlertDialogTitle>
@@ -428,34 +476,44 @@ export function CustomMarkerManagement() {
               Marker yang masih merujuk tipe ini akan tetap tersimpan, tetapi perlu tipe pengganti agar tampil dengan benar.
             </AlertDialogDescription>
           </AlertDialogHeader>
-          <AlertDialogCancel disabled={isSubmitting}>Batal</AlertDialogCancel>
-          <AlertDialogAction
-            onClick={handleDeleteType}
-            disabled={isSubmitting}
-            className="bg-red-600 hover:bg-red-700"
-          >
-            {isSubmitting ? "Menghapus..." : "Hapus"}
-          </AlertDialogAction>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={isSubmitting}>Batal</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={(event) => {
+                event.preventDefault()
+                void handleDeleteType()
+              }}
+              disabled={isSubmitting}
+              className="bg-red-600 hover:bg-red-700"
+            >
+              {isSubmitting ? "Menghapus..." : "Hapus"}
+            </AlertDialogAction>
+          </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
 
       {/* Delete Marker Confirmation */}
-      <AlertDialog open={!!deleteConfirmMarker} onOpenChange={(open) => !open && setDeleteConfirmMarker(undefined)}>
+      <AlertDialog open={!!deleteConfirmMarker} onOpenChange={(open) => !open && !isSubmitting && setDeleteConfirmMarker(undefined)}>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Hapus marker?</AlertDialogTitle>
             <AlertDialogDescription>
-              Marker &quot;{deleteConfirmMarker?.title}&quot; akan dihapus dan tidak dapat dipulihkan.
+              Marker &quot;{deleteConfirmMarker?.title}&quot; akan dipindahkan ke Sampah. Admin dapat memulihkannya atau menghapusnya permanen dari menu Sampah marker.
             </AlertDialogDescription>
           </AlertDialogHeader>
-          <AlertDialogCancel disabled={isSubmitting}>Batal</AlertDialogCancel>
-          <AlertDialogAction
-            onClick={handleDeleteMarker}
-            disabled={isSubmitting}
-            className="bg-red-600 hover:bg-red-700"
-          >
-            {isSubmitting ? "Menghapus..." : "Hapus"}
-          </AlertDialogAction>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={isSubmitting}>Batal</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={(event) => {
+                event.preventDefault()
+                void handleDeleteMarker()
+              }}
+              disabled={isSubmitting}
+              className="bg-red-600 hover:bg-red-700"
+            >
+              {isSubmitting ? "Menghapus..." : "Hapus"}
+            </AlertDialogAction>
+          </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
 

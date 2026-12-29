@@ -2,6 +2,7 @@ import { apiFetch, bffFetch, type ApiEnvelope, type CrudPayload, type IndexApiPa
 import type {
   TrackingDispatch,
   TrackingLivePayload,
+  TrackingNearestUnit,
   TrackingPosition,
   TrackingSession,
   TrackingSosAlert,
@@ -30,6 +31,14 @@ export async function getTrackingAssignments(params: Record<string, string | num
   return unwrapList(await bffFetch<ApiEnvelope<IndexApiPayload<TrackingUnitAssignment>>>("TrackingAssignments", { method: "GET", params: { limit: 1000, ...params } }))
 }
 
+export async function getNearestTrackingUnits(params: { incidentId?: string; latitude?: number; longitude?: number }): Promise<TrackingNearestUnit[]> {
+  const envelope = await bffFetch<ApiEnvelope<{ data?: TrackingNearestUnit[] }>>("TrackingNearest", {
+    method: "GET",
+    params,
+  })
+  return Array.isArray(envelope?.data?.data) ? envelope.data.data : []
+}
+
 export async function createTrackingUnit(input: Partial<TrackingUnit>): Promise<TrackingUnit> {
   const envelope = await apiFetch<ApiEnvelope<CrudPayload<TrackingUnit>>>("TrackingUnits-CRUD", { method: "POST", body: JSON.stringify({ input }) })
   return requireCrudData(envelope, "pembuatan unit tracking")
@@ -42,6 +51,17 @@ export async function updateTrackingUnit(id: string, input: Partial<TrackingUnit
 
 export async function archiveTrackingUnit(id: string): Promise<void> {
   await apiFetch<ApiEnvelope<CrudPayload<unknown>>>("TrackingUnits-CRUD", { method: "DELETE", body: JSON.stringify({ key: id }) })
+}
+
+export async function reactivateTrackingUnit(id: string): Promise<TrackingUnit> {
+  return updateTrackingUnit(id, { isActive: true })
+}
+
+export async function deleteTrackingUnitPermanently(id: string): Promise<void> {
+  await apiFetch<ApiEnvelope<CrudPayload<unknown>>>("TrackingUnits-CRUD", {
+    method: "DELETE",
+    body: JSON.stringify({ key: id, permanent: true }),
+  })
 }
 
 export async function createTrackingAssignment(input: Pick<TrackingUnitAssignment, "unitId" | "userId"> & Partial<TrackingUnitAssignment>): Promise<TrackingUnitAssignment> {

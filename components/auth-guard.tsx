@@ -9,7 +9,7 @@ interface AuthGuardProps {
   children: React.ReactNode
 }
 
-const PUBLIC_ROUTES = ["/", "/login"]
+const PUBLIC_ROUTES = ["/", "/login", "/tentang"]
 
 function getSafeCallbackUrl(value: string | null): string {
   if (!value || !value.startsWith("/") || value.startsWith("//")) return "/dashboard"

@@ -77,6 +77,8 @@ export function CustomMarkerForm({
   )
 
   const [errors, setErrors] = useState<Record<string, string>>({})
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const effectiveLoading = Boolean(isLoading || isSubmitting)
   const selectedMarkerType = markerTypes.find((t) => t.id === formData.markerTypeId)
 
   const validate = (): boolean => {
@@ -123,6 +125,7 @@ export function CustomMarkerForm({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (effectiveLoading) return
     if (!validate()) {
       toast.error("Periksa kembali isian yang ditandai")
       window.setTimeout(() => {
@@ -134,12 +137,15 @@ export function CustomMarkerForm({
       return
     }
 
+    setIsSubmitting(true)
     try {
       await onSubmit(formData as any)
       toast.success(marker ? "Marker berhasil diperbarui" : "Marker berhasil dibuat")
     } catch (error) {
       toast.error("Gagal menyimpan marker")
       console.error(error)
+    } finally {
+      setIsSubmitting(false)
     }
   }
 
@@ -361,7 +367,7 @@ export function CustomMarkerForm({
               <Input
                 id="latitude"
                 type="number"
-                step="0.0001"
+                step="any"
                 placeholder="e.g., 1.6745"
                 value={formData.location?.latitude ?? ""}
                 onChange={(e) =>
@@ -373,7 +379,7 @@ export function CustomMarkerForm({
                     },
                   })
                 }
-                disabled={isLoading}
+                disabled={effectiveLoading}
                 className={errors.latitude ? "border-red-500" : ""}
               />
               {errors.latitude && <p className="text-sm text-red-500">{errors.latitude}</p>}
@@ -384,7 +390,7 @@ export function CustomMarkerForm({
               <Input
                 id="longitude"
                 type="number"
-                step="0.0001"
+                step="any"
                 placeholder="e.g., 101.4420"
                 value={formData.location?.longitude ?? ""}
                 onChange={(e) =>
@@ -396,7 +402,7 @@ export function CustomMarkerForm({
                     },
                   })
                 }
-                disabled={isLoading}
+                disabled={effectiveLoading}
                 className={errors.longitude ? "border-red-500" : ""}
               />
               {errors.longitude && <p className="text-sm text-red-500">{errors.longitude}</p>}

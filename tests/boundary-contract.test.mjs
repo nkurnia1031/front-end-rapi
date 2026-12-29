@@ -1,25 +1,30 @@
 import assert from "node:assert/strict"
 import { readFile } from "node:fs/promises"
+import path from "node:path"
 import { test } from "node:test"
+import { resolveApiServerRoot } from "./helpers/api-server-root.mjs"
+
+const apiRoot = resolveApiServerRoot()
+const readApiFile = (...segments) => readFile(path.join(apiRoot, ...segments), "utf8")
 
 const routeSource = await readFile(new URL("../app/api/bff/[entity]/route.ts", import.meta.url), "utf8")
 const frontendPermissionSource = await readFile(new URL("../components/entity-management-page.tsx", import.meta.url), "utf8")
-const serverPermissionSource = await readFile(new URL("../../api-server/app/Controller/RapiEntityController.php", import.meta.url), "utf8")
-const serverCrudSource = await readFile(new URL("../../api-server/app/Controller.php", import.meta.url), "utf8")
-const serverRouteSource = await readFile(new URL("../../api-server/Link.php", import.meta.url), "utf8")
-const serverFrontControllerSource = await readFile(new URL("../../api-server/index.php", import.meta.url), "utf8")
-const incidentReportControllerSource = await readFile(new URL("../../api-server/app/Controller/IncidentReportsController.php", import.meta.url), "utf8")
+const serverPermissionSource = await readApiFile("app", "Controller", "RapiEntityController.php")
+const serverCrudSource = await readApiFile("app", "Controller.php")
+const serverRouteSource = await readApiFile("Link.php")
+const serverFrontControllerSource = await readApiFile("index.php")
+const incidentReportControllerSource = await readApiFile("app", "Controller", "IncidentReportsController.php")
 const incidentReportApiSource = await readFile(new URL("../api/IncidentReportApi.ts", import.meta.url), "utf8")
 const incidentMutationsSource = await readFile(new URL("../lib/incident-report-form-mutations.ts", import.meta.url), "utf8")
-const incidentExportControllerSource = await readFile(new URL("../../api-server/app/Controller/IncidentsController.php", import.meta.url), "utf8")
+const incidentExportControllerSource = await readApiFile("app", "Controller", "IncidentsController.php")
 const navbarSource = await readFile(new URL("../components/navbar.tsx", import.meta.url), "utf8")
 const incidentReportPageSource = await readFile(new URL("../app/dashboard/kejadian/page.tsx", import.meta.url), "utf8")
 const incidentReportSource = await readFile(new URL("../components/incident-report.tsx", import.meta.url), "utf8")
 const asyncUtilsSource = await readFile(new URL("../lib/async-utils.ts", import.meta.url), "utf8")
-const serverDbSource = await readFile(new URL("../../api-server/app/DB.php", import.meta.url), "utf8")
-const serverModelNewSource = await readFile(new URL("../../api-server/app/Model/ModelNew.php", import.meta.url), "utf8")
-const serverCrudSourceLegacy = await readFile(new URL("../../api-server/app/Crud.php", import.meta.url), "utf8")
-const serverModelSourceLegacy = await readFile(new URL("../../api-server/app/Model/Model.php", import.meta.url), "utf8")
+const serverDbSource = await readApiFile("app", "DB.php")
+const serverModelNewSource = await readApiFile("app", "Model", "ModelNew.php")
+const serverCrudSourceLegacy = await readApiFile("app", "Crud.php")
+const serverModelSourceLegacy = await readApiFile("app", "Model", "Model.php")
 
 for (const method of ["POST", "PUT", "DELETE"]) {
   test(`BFF ${method} remains disabled for writes`, () => {

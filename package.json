@@ -5,10 +5,13 @@
   "packageManager": "pnpm@11.24.0",
   "scripts": {
     "dev": "next dev",
+    "dev:tracking": "NEXT_PUBLIC_TRACKING_ENABLED=true TRACKING_ENABLED=true next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "test:contract": "node --experimental-strip-types --test tests/incident-contract.test.mjs tests/boundary-contract.test.mjs tests/auth-contract.test.mjs tests/custom-marker-contract.test.mjs tests/overlay-contract.test.mjs tests/production-gates-11f.test.mjs tests/tracking-contract.test.mjs"
+    "test:contract": "node --experimental-strip-types --test tests/incident-contract.test.mjs tests/boundary-contract.test.mjs tests/auth-contract.test.mjs tests/custom-marker-contract.test.mjs tests/overlay-contract.test.mjs tests/production-gates-11f.test.mjs tests/tracking-contract.test.mjs tests/audit-alignment.test.mjs tests/tracking-management-contract.test.mjs tests/incident-bulk-and-map-contract.test.mjs",
+    "test:e2e:tracking-scroll": "python3 tests/e2e/tracking_scroll_playwright.py",
+    "test:e2e:incident-bulk-map": "python3 tests/e2e/incident_bulk_and_map_playwright.py"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.1",
@@ -50,7 +53,7 @@
     "input-otp": "1.4.2",
     "leaflet": "^1.9.4",
     "lucide-react": "^0.564.0",
-    "next": "16.4.2",
+    "next": "16.5.1",
     "next-themes": "^0.4.6",
     "react": "19.2.4",
     "react-day-picker": "9.13.2",
@@ -62,17 +65,17 @@
     "sonner": "^1.7.1",
     "tailwind-merge": "^3.3.1",
     "vaul": "^1.1.2",
-    "zod": "^3.24.1"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.1.13",
+    "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^22",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
     "eslint": "^9.39.5",
-    "eslint-config-next": "16.4.2",
-    "postcss": "^8.5.30",
-    "tailwindcss": "^4.1.9",
+    "eslint-config-next": "16.5.1",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^4.3.5",
     "tw-animate-css": "1.3.3",
     "typescript": "5.7.3"
   }

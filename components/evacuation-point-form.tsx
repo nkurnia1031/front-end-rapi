@@ -220,42 +220,14 @@ export function EvacuationPointForm({ point, onSubmit, onDelete, onClose, initia
     }
   }
 
+  const dialogRef = useModalA11y<HTMLDivElement>(
+    requestClose,
+    { enabled: !deleteConfirmOpen },
+  )
   const deleteDialogRef = useModalA11y<HTMLDivElement>(
     () => setDeleteConfirmOpen(false),
     { enabled: deleteConfirmOpen },
   )
-
-  useEffect(() => {
-    const focusFirst = window.setTimeout(() => {
-      formRef.current?.querySelector<HTMLElement>("input, select, textarea, button:not([disabled])")?.focus()
-    }, 0)
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        event.preventDefault()
-        requestClose()
-        return
-      }
-
-      if (event.key !== "Tab" || !formRef.current) return
-      const focusable = Array.from(formRef.current.querySelectorAll<HTMLElement>("button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled])"))
-      if (focusable.length === 0) return
-      const first = focusable[0]
-      const last = focusable[focusable.length - 1]
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault()
-        last.focus()
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault()
-        first.focus()
-      }
-    }
-
-    document.addEventListener("keydown", handleKeyDown)
-    return () => {
-      window.clearTimeout(focusFirst)
-      document.removeEventListener("keydown", handleKeyDown)
-    }
-  }, [requestClose])
 
   const accessibilityItems = [
     { key: "vehicleAccess" as const, label: "Akses Kendaraan" },
@@ -266,7 +238,7 @@ export function EvacuationPointForm({ point, onSubmit, onDelete, onClose, initia
 
   return (
     <div className="fixed inset-0 z-[1100] flex items-center justify-center bg-black/50 p-4" role="presentation">
-      <div className="flex max-h-[90dvh] w-full max-w-lg flex-col rounded-xl bg-card shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="evacuation-form-title">
+      <div ref={dialogRef} className="flex max-h-[90dvh] w-full max-w-lg flex-col rounded-xl bg-card shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="evacuation-form-title">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-border px-6 py-4">
           <h2 id="evacuation-form-title" className="text-lg font-bold text-foreground">
@@ -467,7 +439,7 @@ export function EvacuationPointForm({ point, onSubmit, onDelete, onClose, initia
         <div className="fixed inset-0 z-[1200] flex items-center justify-center bg-foreground/50 p-4" role="presentation">
           <div ref={deleteDialogRef} role="alertdialog" aria-modal="true" aria-labelledby="evacuation-delete-title" aria-describedby="evacuation-delete-description" className="w-full max-w-md rounded-xl border border-border bg-card p-5 shadow-2xl">
             <h2 id="evacuation-delete-title" className="text-base font-bold text-foreground">Hapus Titik Evakuasi?</h2>
-            <p id="evacuation-delete-description" className="mt-2 text-sm text-muted-foreground"><span className="font-semibold text-foreground">{point.name}</span> akan dihapus dan tidak dapat dipulihkan.</p>
+            <p id="evacuation-delete-description" className="mt-2 text-sm text-muted-foreground"><span className="font-semibold text-foreground">{point.name}</span> akan dipindahkan ke Sampah marker dan dapat dipulihkan oleh admin.</p>
             <div className="mt-5 flex justify-end gap-2">
               <Button type="button" variant="outline" onClick={() => setDeleteConfirmOpen(false)} disabled={isDeleting}>Batal</Button>
               <Button type="button" variant="destructive" onClick={() => void confirmDelete()} disabled={isDeleting}>{isDeleting ? "Menghapus..." : "Hapus"}</Button>

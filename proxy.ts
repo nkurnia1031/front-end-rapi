@@ -10,7 +10,7 @@ import type { NextRequest } from "next/server"
  * or JWT tokens, this proxy should be extended with an optimistic
  * server-side redirect check. API/BFF authorization remains authoritative.
  */
-const PUBLIC_ROUTES = ["/", "/login"]
+const PUBLIC_ROUTES = ["/", "/login", "/tentang"]
 
 function isPublicRoute(pathname: string): boolean {
   return PUBLIC_ROUTES.some(

@@ -78,6 +78,9 @@ interface MapEntitiesPanelProps {
   onMobileStateChange?: (state: MobilePanelState) => void
   dataError?: string | null
   onRetry?: () => void
+  showCompletedIncidents?: boolean
+  completedIncidentCount?: number
+  onToggleShowCompletedIncidents?: () => void
 }
 
 function getSeverityColor(severity: SeverityLevel): string {
@@ -156,6 +159,9 @@ export function MapEntitiesPanel({
   onMobileStateChange,
   dataError,
   onRetry,
+  showCompletedIncidents = false,
+  completedIncidentCount = 0,
+  onToggleShowCompletedIncidents,
 }: MapEntitiesPanelProps) {
   const [activeTab, setActiveTab] = useState<EntityType>("incidents")
   const [searchQuery, setSearchQuery] = useState("")
@@ -369,6 +375,31 @@ export function MapEntitiesPanel({
             <Badge variant="outline" className="bg-warning-bg text-warning-text">Penanganan</Badge>
             <Badge variant="outline" className="bg-success-bg text-success-text">Selesai</Badge>
           </div>
+          {activeTab === "incidents" && onToggleShowCompletedIncidents && (
+            <button
+              type="button"
+              role="switch"
+              aria-checked={showCompletedIncidents}
+              onClick={onToggleShowCompletedIncidents}
+              className={cn(
+                "focus-ring flex w-full items-center justify-between rounded-lg border px-3 py-2 text-xs font-medium transition-colors",
+                showCompletedIncidents
+                  ? "border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200"
+                  : "border-border bg-surface-subtle text-muted-foreground hover:text-foreground"
+              )}
+            >
+              <span>Tampilkan selesai ({completedIncidentCount})</span>
+              <span
+                className={cn(
+                  "inline-flex h-4 w-7 items-center rounded-full p-0.5 transition-colors",
+                  showCompletedIncidents ? "bg-emerald-600 justify-end" : "bg-muted-foreground/30 justify-start"
+                )}
+                aria-hidden="true"
+              >
+                <span className="h-3 w-3 rounded-full bg-white shadow-xs" />
+              </span>
+            </button>
+          )}
         </div>
 
         {/* Incidents Tab */}

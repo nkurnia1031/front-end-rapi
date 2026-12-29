@@ -287,7 +287,7 @@ export async function apiFetch<T>(
 
   if (!response.ok || payload?.status === false) {
     if (response.status === 401) {
-      setAuthToken(null)
+      invalidateAuthToken()
     }
 
     throw new ApiRequestError(
@@ -298,6 +298,22 @@ export async function apiFetch<T>(
   }
 
   return payload as T
+}
+
+const authInvalidationListeners = new Set<() => void>()
+
+export function subscribeAuthInvalidation(listener: () => void): () => void {
+  authInvalidationListeners.add(listener)
+  return () => {
+    authInvalidationListeners.delete(listener)
+  }
+}
+
+function invalidateAuthToken() {
+  setAuthToken(null)
+  for (const listener of authInvalidationListeners) {
+    listener()
+  }
 }
 
 export async function bffFetch<T>(
@@ -335,7 +351,7 @@ export async function bffFetch<T>(
 
   if (!response.ok || payload?.status === false) {
     if (response.status === 401) {
-      setAuthToken(null)
+      invalidateAuthToken()
     }
 
     throw new ApiRequestError(

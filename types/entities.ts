@@ -157,11 +157,33 @@ export interface TrackingPosition {
   source: "browser_geolocation" | string
 }
 
+export const TRACKING_ASSIGNMENT_ROLE_PRESETS = [
+  { value: "Komandan Regu", label: "Komandan Regu (Leader)" },
+  { value: "Pengemudi", label: "Pengemudi (Driver)" },
+  { value: "Medis / Paramedis", label: "Medis / Paramedis" },
+  { value: "Operator Radio", label: "Operator Radio / Komunikasi" },
+  { value: "Tim SAR", label: "Tim SAR / Evakuasi" },
+  { value: "Personel", label: "Personel Lapangan" },
+] as const
+
+export interface TrackingNearestUnit {
+  unitId: string
+  code: string
+  name: string
+  type: TrackingUnitType
+  status: TrackingUnitStatus
+  distanceM: number
+  lastSeenAt?: string | null
+}
+
 export interface TrackingUnitAssignment {
   id: string
   unitId: string
+  unitCode?: string | null
+  unitName?: string | null
   userId: string
   userLabel?: string
+  userEmail?: string | null
   assignmentRole: string
   isActive: boolean
   startsAt: string
